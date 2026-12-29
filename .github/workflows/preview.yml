@@ -1,0 +1,25 @@
+name: preview
+on:
+  push:
+    paths: [pipeline/scene.py, pipeline/voice.py, episodes/**, .github/workflows/preview.yml]
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update && sudo apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0
+          pip install bpy==4.2.0 kokoro-onnx soundfile
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fLO $base/kokoro-v1.0.onnx && curl -fLO $base/voices-v1.0.bin
+          mkdir -p build && python pipeline/voice.py episodes/002.json
+          python pipeline/scene.py -- build/timing.json stills 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: |
+            build/stills
+            build/timing.json
