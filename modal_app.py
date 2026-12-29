@@ -1,7 +1,7 @@
 """Daily renderer. Cron renders the next QUEUE episodes; quality steps down only when a video costs more than its share of the budget."""
 import json,os,pathlib,subprocess,time
 import modal
-MONTHLY_BUDGET=float(os.environ.get("CRA_BUDGET","30")); PER_DAY=3; SHARE=MONTHLY_BUDGET*.9/(31*PER_DAY)
+MONTHLY_BUDGET=float(os.environ.get("CRA_BUDGET","30")); PER_DAY=1; SHARE=MONTHLY_BUDGET*.9/(31*PER_DAY)
 RATE=(.80+4*.0472+8*.008)/3600   # L4 + 4 cores + 8 GiB, dollars per second
 KOKORO="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 FONT="https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf"
@@ -27,3 +27,22 @@ def make(name):
 def daily():
     todo=[p.stem for p in sorted(pathlib.Path("/app/episodes").glob("*.json")) if int(p.stem)>=3 and not pathlib.Path(f"/out/{p.stem}.mp4").exists()][:PER_DAY]
     for n in todo: print(make.remote(n))
+
+def _bench():
+    w="/work"; subprocess.run(f"rm -rf {w} && cp -r /app {w} && mkdir -p {w}/build && ln -s /m/*.onnx /m/*.bin {w}/",shell=True,check=True)
+    subprocess.run(["python","pipeline/voice.py","episodes/003.json"],cwd=w,check=True)
+    t0=time.time(); subprocess.run(["python","pipeline/scene.py","--","build/timing.json","0","160"],cwd=w,env={**os.environ,"GPU":"1","QUALITY":"0"},check=True)
+    m=sorted(p.stat().st_mtime for p in pathlib.Path(w,"build/frames").glob("*.jpg")); n=json.load(open(f"{w}/build/timing.json"))["frames"]
+    return {"frames_in_video":n,"setup_and_first":round(m[0]-t0,1),"sec_per_frame":round((m[-1]-m[0])/(len(m)-1),2)}
+@app.function(gpu="L4",cpu=4,memory=8192,timeout=1500)
+def bench_l4(): return _bench()
+@app.function(gpu="A10",cpu=4,memory=8192,timeout=1500)
+def bench_a10(): return _bench()
+@app.function(gpu="L40S",cpu=4,memory=8192,timeout=1500)
+def bench_l40s(): return _bench()
+@app.local_entrypoint()
+def bench():
+    for (f,name,price) in ((bench_l4,"L4",.80),(bench_a10,"A10",1.10),(bench_l40s,"L40S",1.95)):
+        try:
+            r=f.remote(); print("BENCH",name,r,"est $/video",round((r["setup_and_first"]+r["sec_per_frame"]*r["frames_in_video"])*(price+.253)/3600,2),flush=True)
+        except Exception as e: print("BENCH",name,"FAILED",repr(e)[:500],flush=True)

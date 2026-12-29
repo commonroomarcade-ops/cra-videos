@@ -261,9 +261,13 @@ C.samples=SAMPLES; C.use_denoising=True; C.use_adaptive_sampling=True; C.adaptiv
 R.resolution_x,R.resolution_y=1080,1920; R.fps=FPS; R.use_persistent_data=True
 R.resolution_percentage=SCALE; R.use_motion_blur=BLUR; R.image_settings.file_format="JPEG"; R.image_settings.quality=95
 if os.environ.get("GPU"):
-    cp=bpy.context.preferences.addons["cycles"].preferences; cp.compute_device_type="OPTIX"; cp.get_devices()
-    for d in cp.devices: d.use=d.type=="OPTIX"
-    assert any(d.use for d in cp.devices),"no GPU found"
+    cp=bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX","CUDA"):
+        cp.compute_device_type=kind; cp.get_devices()
+        for d in cp.devices: d.use=d.type==kind
+        if any(d.use for d in cp.devices): break
+    else: raise SystemExit("no GPU found")
+    print("rendering with",kind,flush=True)
     C.device="GPU"
 def render(f,name):
     S.frame_set(f); R.filepath=f"{ROOT}/build/{name}"; bpy.ops.render.render(write_still=True)
