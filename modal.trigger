@@ -1,4 +1,7 @@
-# collect 1798578027
-modal volume ls cra-out
-modal volume get cra-out 005.mp4 005.mp4 --force && gh release upload ep-005 005.mp4 --clobber
-modal volume get cra-out state.json s.json --force && cat s.json
+# final looks 1798578283
+set -e
+modal deploy modal_app.py
+python -c "
+import modal
+f=modal.Function.from_name('cra-videos','make')
+for n in ('005','006','007','008'): print(n,f.spawn(n).object_id)"

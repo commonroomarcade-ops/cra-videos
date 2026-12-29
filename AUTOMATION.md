@@ -27,6 +27,8 @@ Kinds:
 - `cups` follow the ball (example 006). `start` and `answer` are 0 to 2, `swaps` are pairs of positions, 5 to 8 of them. Say "cup N". Pads as in 006: the threat beat is the shuffle, so it needs the longer pad.
 - `spot` odd one out of 12 (example 007). `items` ducks (one faces the other way), clocks (one says nine, the rest three), dice (one shows five, the rest six), cupcakes (one has no cherry). `answer` and `guess` are 0 to 11; the rival wrongly blames `guess` in the threat beat. Say "number N".
 
+Set `"eaten": true` if the rival eats the prize in the gag: it then disappears. In `cups`, end on a different cup from the start.
+
 Copy the shape of the example. Same beat ids. `python3 tools/puzzle.py check` must pass before pushing.
 
 What can be seen: Pinky (pink chess knight, hops and spins), the rival (shakes; something on its head pops up), the prize on a plate, the puzzle. Anything else may be talked about but not shown.

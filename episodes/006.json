@@ -31,15 +31,15 @@
    1
   ],
   [
-   1,
+   0,
    2
   ],
   [
-   0,
+   1,
    2
   ]
  ],
- "answer": 1,
+ "answer": 0,
  "beats": [
   {
    "id": "hook",
@@ -73,8 +73,8 @@
   },
   {
    "id": "reveal",
-   "say": "It's cup two! There it is.",
-   "cap": "Cup 2! There it is.",
+   "say": "It's cup one! There it is.",
+   "cap": "Cup 1! There it is.",
    "pad": 0.8
   },
   {
@@ -95,5 +95,6 @@
    "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
    "pad": 0.9
   }
- ]
+ ],
+ "eaten": true
 }

@@ -192,14 +192,14 @@ if KIND=="drop":
     beam.rotation_euler=(0,-math.atan2(bz,bx),0); show(beam,r1-6)
 
 elif KIND=="cups":
-    SY,SZ=4.3,2.6; CX=(-2.25,0,2.25); cy=-.9
-    cube((0,2.0,1.3),(7.6,2.7,2.6),ROSE,.14); cube((0,.62,2.42),(7.7,.12,.2),GOLD,.04)
+    SY,SZ=5.4,2.6; CX=(-2.25,0,2.25); cy=-1.2
+    cube((0,3.1,1.3),(7.6,2.7,2.6),ROSE,.14); cube((0,1.72,2.42),(7.7,.12,.2),GOLD,.04)
     cups=[]
     for i in range(3):
         c=cone((CX[i],cy,.98),.86,.6,1.9,DARK); 
         for z,r in ((.28,.85),(1.78,.66)): adopt(torus((CX[i],cy,z),r,.05,CREAM,(0,0,0)),c)
         cups.append(c)
-        cube((CX[i],-3.1,.2),(.7,.1,.4),CREAM,.04); text(str(i+1),(CX[i],-3.17,.2),.38,INK,.02)
+        cube((CX[i],-4.3,.2),(.7,.1,.4),CREAM,.04); text(str(i+1),(CX[i],-4.37,.2),.38,INK,.02)
     bl=ball((CX[T["start"]],cy,.36),.44,mat("FFD23F",.2,coat=1))
     def lift(c,x,a,b_,h=1.55):
         for f,z,t in ((a,0,0),(a+7,h,.32),(b_-6,h,.32),(b_,0,0)): key(c,f,"location",Vector((x,cy,.98+z))); key(c,f,"rotation_euler",(t,0,0))
@@ -212,8 +212,8 @@ elif KIND=="cups":
         f0=th0+8+i*d
         ia=[k for k in range(3) if pos[k]==a][0]; ib=[k for k in range(3) if pos[k]==b_][0]
         for q in range(9):
-            u=q/8; e=u*u*(3-2*u); f=round(f0+u*(d-1.5)); arc=math.sin(math.pi*u)*1.15
-            pa=Vector((CX[a]+(CX[b_]-CX[a])*e,cy-arc,.98)); pb=Vector((CX[b_]+(CX[a]-CX[b_])*e,cy+arc*.75,.98))
+            u=q/8; e=u*u*(3-2*u); f=round(f0+u*(d-1.5)); arc=math.sin(math.pi*u)*(1.8 if abs(a-b_)==2 else 1.15)
+            pa=Vector((CX[a]+(CX[b_]-CX[a])*e,cy-arc,.98)); pb=Vector((CX[b_]+(CX[a]-CX[b_])*e,cy+arc*(1 if abs(a-b_)==2 else .8),.98))
             key(cups[ia],f,"location",pa); key(cups[ib],f,"location",pb)
             for idx,pp in ((ia,pa),(ib,pb)):
                 if idx==st: key(bl,f,"location",Vector((pp.x,pp.y,.36)))
@@ -374,6 +374,8 @@ hop(pinky,PX,PY,.22,B["stakes"][0],B["stakes"][0]+28,.3)
 for i,f in enumerate(range(s0,s1-16,16)):
     key(cake,f,"rotation_euler",(0,0,(f-s0)/(s1-s0)*math.tau))
 key(cake,s1,"rotation_euler",(0,0,math.tau))
+if T.get("eaten"):
+    for o in P[1:]: key(o,1,"hide_render",False); key(o,g0-2,"hide_render",True)
 hop(pinky,PX,PY,.22,burst,r1,.8)
 key(pinky,burst,"rotation_euler",(0,0,0)); key(pinky,burst+28,"rotation_euler",(0,0,math.tau))
 for i in range(20): key(toast,g0+i*2,"rotation_euler",(0,(-1)**i*.11,0))
@@ -423,7 +425,7 @@ for loc,en,sz,col,look in (((-7,-8,11),1600,2.2,KEYC,(0,-1,2)),((9,-7,4),300,6,(
     o.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat("-Z","Y").to_euler()
 S.world=bpy.data.worlds.new("w"); S.world.use_nodes=True
 bg=S.world.node_tree.nodes["Background"]; bg.inputs[0].default_value=lin(WORLD); bg.inputs[1].default_value=WS
-S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure={"parlour":.15,"night":.25,"kitchen":-.3,"garden":-.4,"beach":-.6,"snow":-.5}[THEME]
+S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure={"parlour":.15,"night":.25,"kitchen":-.05,"garden":-.2,"beach":-.3,"snow":-.2}[THEME]
 
 R=S.render; R.engine="CYCLES"; C=S.cycles
 Q=int(os.environ.get('QUALITY','0')); SAMPLES,SCALE,BLUR=((48,100,True),(36,100,True),(28,100,True),(24,85,True),(20,75,True),(16,67,False))[Q]
