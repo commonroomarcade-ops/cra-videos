@@ -93,7 +93,7 @@ def text(body,loc,size,m,ext=.04):
     cu=bpy.data.curves.new("t","FONT"); cu.body=body; cu.size=size; cu.align_x="CENTER"; cu.align_y="CENTER"; cu.extrude=ext; cu.bevel_depth=.008
     o=bpy.data.objects.new("t",cu); S.collection.objects.link(o); o.location=loc; o.rotation_euler=(math.pi/2,0,0); cu.materials.append(m); return o
 for c in range(7):
-    cyl((X(c),-.12,7.34),.25,.1,CREAM); text(str(c+1),(X(c),-.2,7.34),.34,DARK)
+    cyl((X(c),-.18,7.66),.27,.14,CREAM); text(str(c+1),(X(c),-.3,7.66),.38,DARK)
 def disc(c,r,m):
     o=cyl((X(c),0,Z(r)),.325,.3,m,bev=.08)
     ring=torus((X(c),-.155,Z(r)),.19,.018,m); adopt(ring,o); return o,ring
@@ -110,7 +110,7 @@ line=T["line"]; tline=T["threat_line"]
 h0,h1,_=B["hook"]; ru0,ru1,ruL=B["rules"]; th0,th1,_=B["threat"]; p0,p1,pL=B["puzzle"]; r0,r1,rL=B["reveal"]
 # hook + threat: the toaster's three, and the gap it wants
 for a,b in ((h0,h1),(th0,p0)):
-    for i,(c,r) in enumerate(tline): pulse(halo(c,r,RED,a+i*4,b),a+i*4,b)
+    for i,(c,r) in enumerate(tline): pulse(halo(c,r,RED,a+i,b),a+i,b)
 # rules: show across, up, diagonal
 step=ruL//3
 demos=([(1,4),(2,4),(3,4),(4,4)],[(6,2),(6,3),(6,4),(6,5)],[(0,2),(1,3),(2,4),(3,5)])
@@ -118,16 +118,16 @@ for i,cells in enumerate(demos):
     a=ru0+int(ruL*.45)+i*int(ruL*.18)
     for j,(c,r) in enumerate(cells): halo(c,r,CYAN,a+j*2,a+int(ruL*.18))
 # puzzle: a ghost disc tries each column
-ghost,gring=disc(3,6,PINK); ghost.location=(X(0),0,7.95); show(ghost,p0,r0); show(gring,p0,r0)
+ghost,gring=disc(3,6,PINK); ghost.location=(X(0),0,8.3); show(ghost,p0,r0); show(gring,p0,r0)
 span=p1-p0
 for i,c in enumerate((0,1,2,3,4,5,6,5,4,3,2,1,0,3)):
-    f=p0+i*span//14; key(ghost,f,"location",Vector((X(c),0,7.95))); key(ghost,f+span//28,"location",Vector((X(c),0,7.95)))
+    f=p0+i*span//14; key(ghost,f,"location",Vector((X(c),0,8.3))); key(ghost,f+span//28,"location",Vector((X(c),0,8.3)))
 # reveal: drop, then light the four in turn
 win,wring=disc(ac,ar,PINK); show(win,r0,None); show(wring,r0,None)
 base=Vector((X(ac),0,Z(ar)))
 drop=r0+int(rL*.18)
-key(win,r0,"location",base+Vector((0,0,7.95-base.z)))
-for df,dz in ((0,7.95-base.z),(10,0),(13,.35),(16,0),(18,.1),(20,0)): key(win,drop+df,"location",base+Vector((0,0,dz)))
+key(win,r0,"location",base+Vector((0,0,8.3-base.z)))
+for df,dz in ((0,8.3-base.z),(10,0),(13,.35),(16,0),(18,.1),(20,0)): key(win,drop+df,"location",base+Vector((0,0,dz)))
 count=r0+int(rL*.45)
 for i,(c,r) in enumerate(line):
     a=count+i*int(rL*.09)
@@ -231,10 +231,10 @@ t=cam.constraints.new("TRACK_TO"); t.target=target; t.track_axis="TRACK_NEGATIVE
 def shot(f,pos,look,foc=None):
     key(cam,f,"location",Vector(pos)); key(target,f,"location",Vector(look)); key(focus,f,"location",Vector(foc or look))
 WIDE=((0,-21,4.9),(0,-.5,4.2),(0,-.6,3.6))
-shot(1,(5.5,-9,1.6),(1.9,-2,1.9),(2,-2.9,1)); shot(12,(4,-10,2.2),(1.7,-1.5,2.2),(2,-2.9,1))
+shot(1,(5,-13,2.6),(1.5,-1,3),(1.8,-2,1.5)); shot(12,(4,-13.5,3),(1.2,-.8,3.1),(1.6,-1.5,2))
 shot(h1-20,(2.5,-14,3.8),(1.2,0,3.4),(1.2,0,3.4))
 s0,s1,_=B["stakes"]
-shot(s0+6,(0,-11,2.6),(0,-2.9,1.5),(0,-3.2,.6)); shot(s1-20,(-1,-10,2.4),(-.3,-2.9,1.4),(0,-3.2,.6))
+shot(s0+6,(0,-14,3.2),(0,-2.5,2),(0,-3.2,.6)); shot(s1-20,(-1,-13,3),(-.3,-2.5,1.9),(0,-3.2,.6))
 shot(s1-8,(-5,-10,2.2),(-1.8,-2.3,1.7),(-2,-2.5,1.5))
 shot(ru0+14,*WIDE); shot(ru1,(.8,-20,4.9),(0,-.5,4.2),(0,-.3,4))
 shot(th0+14,(3,-16,4.2),(.8,0,4),(1.6,0,3.7)); shot(th1,(2.6,-15,4.2),(.8,0,4),(1.6,0,3.7))
