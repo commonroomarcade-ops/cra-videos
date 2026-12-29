@@ -133,8 +133,9 @@ for i,(c,r) in enumerate(line):
     a=count+i*int(rL*.09)
     o=halo(c,r,GLOW,a,None,.39,.075); pulse(o,a,r1+40,12)
     n=text(str(i+1),(X(c),-.45,Z(r)),.42,DARK if True else CREAM,.02); show(n,a,r1+20)
-beam=cube(((X(1)+X(4))/2,-.42,(Z(0)+Z(3))/2),(math.hypot(2.4,2.4)+.5,.07,.09),GLOW,.03)
-beam.rotation_euler=(0,-math.pi/4,0); show(beam,r1-6)
+(ca,ra),(cb,rb)=line[0],line[-1]; bx,bz=X(cb)-X(ca),Z(rb)-Z(ra)
+beam=cube(((X(ca)+X(cb))/2,-.42,(Z(ra)+Z(rb))/2),(math.hypot(bx,bz)+.5,.07,.09),GLOW,.03)
+beam.rotation_euler=(0,-math.atan2(bz,bx),0); show(beam,r1-6)
 # confetti
 cms=[mat(h,.35,emit=.6) for h in ("FF83BC","FFD166","7FE8FF","FAF7EF","912343")]
 burst=count+4*int(rL*.09)
@@ -255,9 +256,15 @@ bg=S.world.node_tree.nodes["Background"]; bg.inputs[0].default_value=lin("C99AAE
 S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure=.15
 
 R=S.render; R.engine="CYCLES"; C=S.cycles
-C.samples=48; C.use_denoising=True; C.use_adaptive_sampling=True; C.adaptive_threshold=.02; C.max_bounces=6
+Q=int(os.environ.get('QUALITY','0')); SAMPLES,SCALE,BLUR=((48,100,True),(36,100,True),(28,100,True),(24,85,True),(20,75,True),(16,67,False))[Q]
+C.samples=SAMPLES; C.use_denoising=True; C.use_adaptive_sampling=True; C.adaptive_threshold=.02; C.max_bounces=6
 R.resolution_x,R.resolution_y=1080,1920; R.fps=FPS; R.use_persistent_data=True
-R.use_motion_blur=True; R.image_settings.file_format="JPEG"; R.image_settings.quality=95
+R.resolution_percentage=SCALE; R.use_motion_blur=BLUR; R.image_settings.file_format="JPEG"; R.image_settings.quality=95
+if os.environ.get("GPU"):
+    cp=bpy.context.preferences.addons["cycles"].preferences; cp.compute_device_type="OPTIX"; cp.get_devices()
+    for d in cp.devices: d.use=d.type=="OPTIX"
+    assert any(d.use for d in cp.devices),"no GPU found"
+    C.device="GPU"
 def render(f,name):
     S.frame_set(f); R.filepath=f"{ROOT}/build/{name}"; bpy.ops.render.render(write_still=True)
 if STILLS:

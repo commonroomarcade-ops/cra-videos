@@ -43,7 +43,7 @@ out=np.tanh(out*.9)
 with wave.open("build/mix.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32000).astype(np.int16).tobytes())
 # captions: short phrases, timed to the voice
-F="build/font.ttf"; filters=["vignette=angle=PI/5"]; n=0
+F="build/font.ttf"; filters=["scale=1080:1920:flags=lanczos","vignette=angle=PI/5"]; n=0
 def draw(text,t0,t1,size,y,color="white",box="0x912343@0.94"):
     global n
     fn=f"build/c{n}.txt"; n+=1; open(fn,"w").write(text)

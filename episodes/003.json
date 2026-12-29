@@ -1,0 +1,109 @@
+{
+ "voice": "af_heart",
+ "speed": 1.02,
+ "title": "The toaster brought a lawyer (Part 1)",
+ "caption": "The toaster wants a rematch. Which column wins for pink? Part 1 of 3.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "board": [
+  "DP",
+  "PP",
+  "",
+  "PDPD",
+  "P",
+  "DDD",
+  "DP"
+ ],
+ "answer": 2,
+ "threat": 5,
+ "line": [
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   4,
+   0
+  ]
+ ],
+ "threat_line": [
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This toaster lost one game, and now it's back with a lawyer.",
+   "cap": "The toaster is back. With a lawyer.",
+   "pad": 0.15
+  },
+  {
+   "id": "stakes",
+   "say": "The lawyer is a kettle. It isn't here, because it's still warming up. So Pinky puts the cake back on the table.",
+   "cap": "The lawyer is a kettle. It's still warming up.",
+   "pad": 0.2
+  },
+  {
+   "id": "rules",
+   "say": "You're playing for Pinky, so you're pink. Four in a row wins: across, up, or diagonally.",
+   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "say": "The toaster has stacked three in column six. One more on top, and the cake is gone.",
+   "cap": "The toaster needs one more in column 6.",
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "say": "But it was so busy looking up, it forgot to look down. Where does pink win? You've got five seconds.",
+   "cap": "It forgot to look down. Where does pink win?",
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "say": "Column three! Right along the bottom. One, two, three, four.",
+   "cap": "Column 3! Four along the bottom.",
+   "pad": 0.8
+  },
+  {
+   "id": "lesson",
+   "say": "A gap in the middle still counts. Three don't have to be touching to be dangerous.",
+   "cap": "Check the gaps, not just the ends.",
+   "pad": 0.4
+  },
+  {
+   "id": "gag",
+   "say": "The toaster objects. It overrules itself, sustains itself, and demands best of three. Part two gets personal.",
+   "cap": "Objection! Best of three. Part 2 gets personal.",
+   "pad": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "Think you'd beat a toaster? Try three free puzzles at common room arcade dot com.",
+   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
+   "pad": 1.4
+  }
+ ]
+}

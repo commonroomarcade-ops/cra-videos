@@ -1,0 +1,109 @@
+{
+ "voice": "af_heart",
+ "speed": 1.02,
+ "title": "The toaster practised all night (Part 2)",
+ "caption": "It hid a diagonal. Did you spot pink's answer? Part 2 of 3.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "board": [
+  "",
+  "DPD",
+  "PPDP",
+  "PDPD",
+  "DPD",
+  "",
+  "PD"
+ ],
+ "answer": 5,
+ "threat": 1,
+ "line": [
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   0
+  ]
+ ],
+ "threat_line": [
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   0
+  ]
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Nobody told Pinky that the toaster has been practising all night.",
+   "cap": "The toaster practised all night.",
+   "pad": 0.15
+  },
+  {
+   "id": "stakes",
+   "say": "It's lost once, it's lost twice, and it hasn't made toast in a week. If it wins today, it takes the cake and Pinky's chair.",
+   "cap": "Now it wants the cake AND the chair.",
+   "pad": 0.2
+  },
+  {
+   "id": "rules",
+   "say": "You're pink again. Four in a row wins: across, up, or diagonally.",
+   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "say": "This time it's hidden a diagonal. Three dark discs, sliding down to the right, and column two finishes it.",
+   "cap": "A hidden diagonal! It wants column 2.",
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "say": "Sneaky. But pink has a diagonal of its own. Can you find it? You've got five seconds.",
+   "cap": "Pink has a diagonal too. Which column?",
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "say": "Column six! Follow it down the slope. One, two, three, four.",
+   "cap": "Column 6! Four down the slope.",
+   "pad": 0.8
+  },
+  {
+   "id": "lesson",
+   "say": "Diagonals run both ways. Most people only check one.",
+   "cap": "Diagonals run both ways. Check both.",
+   "pad": 0.4
+  },
+  {
+   "id": "gag",
+   "say": "The toaster goes very quiet. Then it whispers three words. Double or nothing. Part three is for everything.",
+   "cap": "\"Double or nothing.\" Part 3 is for everything.",
+   "pad": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "Found it before the timer? Try three free puzzles at common room arcade dot com.",
+   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
+   "pad": 1.4
+  }
+ ]
+}

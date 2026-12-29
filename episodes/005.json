@@ -1,0 +1,109 @@
+{
+ "voice": "af_heart",
+ "speed": 1.02,
+ "title": "Why does a toaster want cake? (Part 3)",
+ "caption": "The final game, and the truth about the cake. Part 3 of 3.\n\nPlay with your friends at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "board": [
+  "PD",
+  "",
+  "DPDP",
+  "PDP",
+  "PDDP",
+  "P",
+  "DD"
+ ],
+ "answer": 1,
+ "threat": 5,
+ "line": [
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "threat_line": [
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   1
+  ]
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "If the toaster loses this one, it has to tell the truth about the cake.",
+   "cap": "If it loses, it has to tell the truth.",
+   "pad": 0.15
+  },
+  {
+   "id": "stakes",
+   "say": "Because something's been bothering Pinky. Why would a toaster want cake? It can't even eat.",
+   "cap": "Why does a toaster want cake?",
+   "pad": 0.2
+  },
+  {
+   "id": "rules",
+   "say": "Last time, you're pink. Four in a row wins: across, up, or diagonally.",
+   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "say": "The toaster's row has one gap left, in column six. Drop it there, and we never find out.",
+   "cap": "The toaster needs the gap in column 6.",
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "say": "One move wins it for pink. It's the final game, so make it count. You've got five seconds.",
+   "cap": "One move wins the final. Which column?",
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "say": "Column two! All the way up. One, two, three, four!",
+   "cap": "Column 2! Four up the diagonal.",
+   "pad": 0.8
+  },
+  {
+   "id": "lesson",
+   "say": "The winning move was at the very bottom of an empty column. Always check the empty ones.",
+   "cap": "Always check the empty columns.",
+   "pad": 0.4
+  },
+  {
+   "id": "gag",
+   "say": "So the toaster confesses. It's never been invited to a party, and it thought you had to bring a cake. Pinky cuts two slices.",
+   "cap": "It just wanted to be invited. Pinky cuts two slices.",
+   "pad": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "There's always room for one more. Play with your friends at common room arcade dot com.",
+   "cap": "Bring your friends. commonroomarcade.com",
+   "pad": 1.4
+  }
+ ]
+}
