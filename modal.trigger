@@ -1,7 +1,3 @@
-# final looks 1798578283
-set -e
-modal deploy modal_app.py
-python -c "
-import modal
-f=modal.Function.from_name('cra-videos','make')
-for n in ('005','006','007','008'): print(n,f.spawn(n).object_id)"
+# collect 1798580010
+modal volume get cra-out state.json s.json --force; cat s.json; echo
+for n in 005 006 007 008; do modal volume get cra-out $n.mp4 $n.mp4 --force && gh release upload ep-$n $n.mp4 --clobber; done
