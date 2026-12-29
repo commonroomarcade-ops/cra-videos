@@ -1,3 +1,2 @@
-set -e
-modal deploy modal_app.py
-python -c "import modal; print(modal.Function.from_name('cra-videos','daily').spawn().object_id)"
+# fetch finished videos 1798570582
+true
