@@ -2,7 +2,7 @@
 import json,os,pathlib,subprocess,time
 import modal
 MONTHLY_BUDGET=float(os.environ.get("CRA_BUDGET","30")); PER_DAY=1; SHARE=MONTHLY_BUDGET*.9/(31*PER_DAY)
-RATE=(.80+4*.0472+8*.008)/3600   # L4 + 4 cores + 8 GiB, dollars per second
+RATE=(1.95+4*.0472+8*.008)/3600   # L40S + 4 cores + 8 GiB, dollars per second
 KOKORO="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 FONT="https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf"
 image=(modal.Image.debian_slim(python_version="3.11")
@@ -11,10 +11,10 @@ image=(modal.Image.debian_slim(python_version="3.11")
  .run_commands(f"mkdir /m && cd /m && curl -fLO {KOKORO}/kokoro-v1.0.onnx && curl -fLO {KOKORO}/voices-v1.0.bin && curl -fL -o font.ttf {FONT}")
  .add_local_dir("pipeline","/app/pipeline").add_local_dir("assets","/app/assets").add_local_dir("episodes","/app/episodes"))
 app=modal.App("cra-videos",image=image); vol=modal.Volume.from_name("cra-out",create_if_missing=True)
-@app.function(gpu="L4",cpu=4,memory=8192,timeout=7200,volumes={"/out":vol},max_containers=1)
+@app.function(gpu=["L40S","A10"],cpu=4,memory=8192,timeout=7200,volumes={"/out":vol},max_containers=1)
 def make(name):
     t0=time.time(); w=pathlib.Path("/work"); subprocess.run(f"rm -rf {w} && cp -r /app {w} && mkdir -p {w}/build && cp /m/font.ttf {w}/build/ && ln -s /m/*.onnx /m/*.bin {w}/",shell=True,check=True)
-    vol.reload(); sp=pathlib.Path("/out/state.json"); st=json.loads(sp.read_text()) if sp.exists() else {"quality":0,"log":[]}
+    vol.reload(); sp=pathlib.Path("/out/state.json"); st=json.loads(sp.read_text()) if sp.exists() else {"quality":2,"log":[]}
     env={**os.environ,"GPU":"1","QUALITY":str(st["quality"])}
     for c in (["pipeline/voice.py",f"episodes/{name}.json"],["pipeline/scene.py","--","build/timing.json","0","1"],["pipeline/assemble.py"]):
         subprocess.run(["python",*c],cwd=w,env=env,check=True)
