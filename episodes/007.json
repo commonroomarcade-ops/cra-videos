@@ -59,7 +59,7 @@
   },
   {
    "id": "stakes",
-   "say": "But Pinky isn't a horse. Pinky is a chess piece. The toaster did not read the small print.",
+   "say": "But Pinky isn't a horse. Pinky is a chess piece. The toaster skipped the small print.",
    "cap": "Pinky isn't a horse. Pinky is a chess piece.",
    "pad": 0.2
   },
@@ -95,7 +95,7 @@
   },
   {
    "id": "gag",
-   "say": "The toaster demands an official ruling on what counts as a horse. The cake refuses to comment.",
+   "say": "The toaster wants a ruling on what counts as a horse. The cake refuses to comment.",
    "cap": "What counts as a horse? The cake refuses to comment.",
    "pad": 0.4
   },
