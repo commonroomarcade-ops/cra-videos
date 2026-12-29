@@ -38,14 +38,15 @@ def empty(loc):
 def adopt(child,parent):
     bpy.context.view_layer.update(); child.parent=parent; child.matrix_parent_inverse=parent.matrix_world.inverted()
 
-# floor, wall and board (holes are dark sockets on a rose slab)
+# floor, wall and board (cream empty holes; board raised clear of the characters)
 cube((0,0,-.25),(60,60,.5),CREAM,0); cube((0,9,8),(60,.5,30),PALE,0)
-X=lambda c:(c-3)*.9
-Z=lambda r:1.0+r*.9
-cube((0,.3,Z(2.5)),(6.8,.3,5.9),ROSE,.25)
+X=lambda c:(c-3)*.8
+Z=lambda r:2.95+r*.8
+cube((0,.3,Z(2.5)),(6.1,.3,5.2),ROSE,.25)
+for x in (-2.7,2.7): cube((x,.3,1.3),(.3,.3,2.6),ROSE,.08)
 for c in range(7):
-    for r in range(6): cyl((X(c),.12,Z(r)),.39,.08,mat("19121F",.6,coat=0))
-def disc(c,r,m): return cyl((X(c),-.05,Z(r)),.38,.22,m)
+    for r in range(6): cyl((X(c),.12,Z(r)),.345,.08,CREAM)
+def disc(c,r,m): return cyl((X(c),-.05,Z(r)),.34,.22,m)
 for c,col in enumerate(T["board"]):
     for r,v in enumerate(col): disc(c,r,PINK if v=="P" else DARK)
 
@@ -124,10 +125,10 @@ def shot(f,pos,look):
     key(cam,f,"location",Vector(pos)); key(target,f,"location",Vector(look))
 shot(1,(-3,-8,2),(-1.6,-2.2,1.8)); shot(14,(-2,-11,3),(-1.2,-2.2,2))
 shot(B["story"][0]+10,(2.5,-11,2.5),(1.1,-2.2,1.6))
-shot(B["puzzle"][0]+12,(0,-19,4.2),(0,-.5,2.9)); shot(B["puzzle"][1],(0,-17.5,3.8),(0,-.5,2.9))
-shot(r0+30,(-2,-15,4),(0,-.5,2.8))
+shot(B["puzzle"][0]+12,(0,-19,4.4),(0,-.5,4.2)); shot(B["puzzle"][1],(0,-18,4.2),(0,-.5,4.2))
+shot(r0+30,(-2,-16,4.5),(0,-.5,4.2))
 shot(g+12,(1.8,-10,2.2),(1.3,-2.2,1.5))
-shot(B["cta"][0]+14,(0,-20,4),(0,-.5,3.1)); shot(N,(0,-18.5,4),(0,-.5,3.1))
+shot(B["cta"][0]+14,(0,-20,4.4),(0,-.5,4.2)); shot(N,(0,-19,4.4),(0,-.5,4.2))
 
 for loc,en,sz,col in (((-6,-7,9),900,4,(1,.95,.92)),((7,-5,4),350,5,(1,.7,.85)),((0,4,9),700,3,(1,.55,.75))):
     L=bpy.data.lights.new("a","AREA"); L.energy=en; L.size=sz; L.color=col
