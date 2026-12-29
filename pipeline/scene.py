@@ -268,7 +268,7 @@ if os.environ.get("GPU"):
         if any(d.use for d in cp.devices): break
     else: raise SystemExit("no GPU found")
     print("rendering with",kind,flush=True)
-    C.device="GPU"
+    C.device="GPU"; C.denoising_use_gpu=True
 def render(f,name):
     S.frame_set(f); R.filepath=f"{ROOT}/build/{name}"; bpy.ops.render.render(write_still=True)
 if STILLS:
