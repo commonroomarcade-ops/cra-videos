@@ -59,51 +59,51 @@
   },
   {
    "id": "stakes",
-   "say": "Because something's been bothering Pinky. Why would a toaster want cake? It can't even eat.",
+   "say": "Because why would a toaster want cake? It can't even eat.",
    "cap": "Why does a toaster want cake?",
    "pad": 0.2
   },
   {
    "id": "rules",
-   "say": "Last time, you're pink. Four in a row wins: across, up, or diagonally.",
+   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
    "cap": "You're PINK. Get four in a row: across, up or diagonal.",
    "pad": 0.3
   },
   {
    "id": "threat",
-   "say": "The toaster's row has one gap left, in column six. Drop it there, and we never find out.",
+   "say": "The toaster needs the gap in column six.",
    "cap": "The toaster needs the gap in column 6.",
    "pad": 0.3
   },
   {
    "id": "puzzle",
-   "say": "One move wins it for pink. It's the final game, so make it count. You've got five seconds.",
+   "say": "One move wins it for pink. Final game. Five seconds.",
    "cap": "One move wins the final. Which column?",
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "Column two! All the way up. One, two, three, four!",
+   "say": "Column two! Four, up the diagonal.",
    "cap": "Column 2! Four up the diagonal.",
    "pad": 0.8
   },
   {
    "id": "lesson",
-   "say": "The winning move was at the very bottom of an empty column. Always check the empty ones.",
+   "say": "Always check the empty columns.",
    "cap": "Always check the empty columns.",
    "pad": 0.4
   },
   {
    "id": "gag",
-   "say": "So the toaster confesses. It's never been invited to a party, and it thought you had to bring a cake. Pinky cuts two slices.",
+   "say": "So it confesses. It's never been to a party, and thought you had to bring a cake. Pinky cuts two slices.",
    "cap": "It just wanted to be invited. Pinky cuts two slices.",
    "pad": 0.4
   },
   {
    "id": "cta",
-   "say": "There's always room for one more. Play with your friends at common room arcade dot com.",
+   "say": "There's room for your friends too, at common room arcade dot com.",
    "cap": "Bring your friends. commonroomarcade.com",
-   "pad": 1.4
+   "pad": 0.9
   }
  ]
 }

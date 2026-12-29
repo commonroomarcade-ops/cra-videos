@@ -59,51 +59,51 @@
   },
   {
    "id": "stakes",
-   "say": "The lawyer is a kettle. It isn't here, because it's still warming up. So Pinky puts the cake back on the table.",
+   "say": "The lawyer is a kettle. It's still warming up. So the cake goes back on the table.",
    "cap": "The lawyer is a kettle. It's still warming up.",
    "pad": 0.2
   },
   {
    "id": "rules",
-   "say": "You're playing for Pinky, so you're pink. Four in a row wins: across, up, or diagonally.",
+   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
    "cap": "You're PINK. Get four in a row: across, up or diagonal.",
    "pad": 0.3
   },
   {
    "id": "threat",
-   "say": "The toaster has stacked three in column six. One more on top, and the cake is gone.",
+   "say": "The toaster needs one more in column six.",
    "cap": "The toaster needs one more in column 6.",
    "pad": 0.3
   },
   {
    "id": "puzzle",
-   "say": "But it was so busy looking up, it forgot to look down. Where does pink win? You've got five seconds.",
+   "say": "But it forgot to look down. Where does pink win? Five seconds.",
    "cap": "It forgot to look down. Where does pink win?",
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "Column three! Right along the bottom. One, two, three, four.",
+   "say": "Column three! Right along the bottom.",
    "cap": "Column 3! Four along the bottom.",
    "pad": 0.8
   },
   {
    "id": "lesson",
-   "say": "A gap in the middle still counts. Three don't have to be touching to be dangerous.",
+   "say": "Always check the gaps, not just the ends.",
    "cap": "Check the gaps, not just the ends.",
    "pad": 0.4
   },
   {
    "id": "gag",
-   "say": "The toaster objects. It overrules itself, sustains itself, and demands best of three. Part two gets personal.",
+   "say": "The toaster objects, and demands best of three. Part two gets personal.",
    "cap": "Objection! Best of three. Part 2 gets personal.",
    "pad": 0.4
   },
   {
    "id": "cta",
-   "say": "Think you'd beat a toaster? Try three free puzzles at common room arcade dot com.",
+   "say": "Three free puzzles, at common room arcade dot com.",
    "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
-   "pad": 1.4
+   "pad": 0.9
   }
  ]
 }

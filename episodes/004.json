@@ -53,57 +53,57 @@
  "beats": [
   {
    "id": "hook",
-   "say": "Nobody told Pinky that the toaster has been practising all night.",
+   "say": "Nobody told Pinky the toaster has been practising all night.",
    "cap": "The toaster practised all night.",
    "pad": 0.15
   },
   {
    "id": "stakes",
-   "say": "It's lost once, it's lost twice, and it hasn't made toast in a week. If it wins today, it takes the cake and Pinky's chair.",
+   "say": "It hasn't made toast in a week. Now it wants the cake, and Pinky's chair.",
    "cap": "Now it wants the cake AND the chair.",
    "pad": 0.2
   },
   {
    "id": "rules",
-   "say": "You're pink again. Four in a row wins: across, up, or diagonally.",
+   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
    "cap": "You're PINK. Get four in a row: across, up or diagonal.",
    "pad": 0.3
   },
   {
    "id": "threat",
-   "say": "This time it's hidden a diagonal. Three dark discs, sliding down to the right, and column two finishes it.",
+   "say": "It's hidden a diagonal, and column two finishes it.",
    "cap": "A hidden diagonal! It wants column 2.",
    "pad": 0.3
   },
   {
    "id": "puzzle",
-   "say": "Sneaky. But pink has a diagonal of its own. Can you find it? You've got five seconds.",
+   "say": "But pink has a diagonal too. Can you find it? Five seconds.",
    "cap": "Pink has a diagonal too. Which column?",
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "Column six! Follow it down the slope. One, two, three, four.",
+   "say": "Column six! Four, down the slope.",
    "cap": "Column 6! Four down the slope.",
    "pad": 0.8
   },
   {
    "id": "lesson",
-   "say": "Diagonals run both ways. Most people only check one.",
+   "say": "Diagonals run both ways. Check both.",
    "cap": "Diagonals run both ways. Check both.",
    "pad": 0.4
   },
   {
    "id": "gag",
-   "say": "The toaster goes very quiet. Then it whispers three words. Double or nothing. Part three is for everything.",
+   "say": "The toaster whispers three words. Double or nothing. Part three is for everything.",
    "cap": "\"Double or nothing.\" Part 3 is for everything.",
    "pad": 0.4
   },
   {
    "id": "cta",
-   "say": "Found it before the timer? Try three free puzzles at common room arcade dot com.",
+   "say": "Three free puzzles, at common room arcade dot com.",
    "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
-   "pad": 1.4
+   "pad": 0.9
   }
  ]
 }

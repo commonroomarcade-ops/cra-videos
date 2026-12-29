@@ -276,4 +276,17 @@ if STILLS:
     for i,f in enumerate((12,(B["stakes"][0]+B["stakes"][1])//2,ru0+int(ruL*.55),th0+30,p0+span//2,burst+14,g0+int((g1-g0)*.8),N-5)):
         render(min(f,N),f"stills/{i}.jpg")
 else:
-    for f in range(1+int(part),N+1,int(parts)): render(f,f"frames/{f:05d}.jpg")
+    todo=range(1+int(part),N+1,int(parts))
+    if os.environ.get("TWOS") and int(parts)==1:
+        import shutil
+        pop=g0+int((g1-g0)*.72); L0=B["lesson"][0]; C0=B["cta"][0]
+        fast=[(1,32),(s0-2,s0+30),(s1-20,ru0+16),(ru1-2,th0+16),(th1-2,p0+16),(r0-2,count+4),(burst-2,burst+46),(L0-2,L0+16),(g0-2,g0+46),(pop-2,pop+18),(C0-2,C0+18)]
+        full=lambda f: any(a<=f<=b for a,b in fast)
+        last=None; drawn=0
+        for f in todo:
+            n=f"{ROOT}/build/frames/{f:05d}.jpg"
+            if last==f-1 and not full(f): shutil.copy(f"{ROOT}/build/frames/{last:05d}.jpg",n)
+            else: render(f,f"frames/{f:05d}.jpg"); last=f; drawn+=1
+        print("DREW",drawn,"of",N,flush=True)
+    else:
+        for f in todo: render(f,f"frames/{f:05d}.jpg")

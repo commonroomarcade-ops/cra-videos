@@ -2,15 +2,30 @@ name: modal
 on:
   push:
     paths: [modal.trigger]
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     env:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install modal && modal $(cat modal.trigger)
+      - run: pip install -q modal
+      - if: github.event_name == 'push'
+        run: bash modal.trigger
+      - name: Publish finished videos
+        run: |
+          modal volume ls cra-out || exit 0
+          modal volume get cra-out state.json state.json --force && cat state.json || true
+          for f in episodes/*.json; do n=$(basename $f .json)
+            gh release view ep-$n >/dev/null 2>&1 && continue
+            modal volume get cra-out $n.mp4 $n.mp4 --force 2>/dev/null && gh release create ep-$n $n.mp4 --title "Episode $n" --notes "" || true
+          done
