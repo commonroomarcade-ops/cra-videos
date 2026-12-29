@@ -43,23 +43,25 @@ out=np.tanh(out*.9)
 with wave.open("build/mix.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32000).astype(np.int16).tobytes())
 # captions: short phrases, timed to the voice
-F="build/font.ttf"; filters=["scale=1080:1920:flags=lanczos","vignette=angle=PI/5"]; n=0
+F="build/font.ttf"; filters=["scale=1080:1920:flags=lanczos","vignette=angle=PI/9"]; n=0
+def wrap(text,w):
+    k=len(textwrap.wrap(text,w)); return next(l for l in (textwrap.wrap(text,i) for i in range(6,w+1)) if len(l)==k and max(map(len,l))<=w)
 def draw(text,t0,t1,size,y,color="white",box="0x912343@0.94"):
     global n
     fn=f"build/c{n}.txt"; n+=1; open(fn,"w").write(text)
     filters.append(f"drawtext=fontfile={F}:textfile={fn}:expansion=none:fontsize={size}:fontcolor={color}:box=1:boxcolor={box}:boxborderw=22:x=(w-tw)/2:y={y}:enable='between(t,{t0:.3f},{t1:.3f})'")
 for b in T["beats"]:
-    big=b["id"]=="hook"; lines=textwrap.wrap(b["cap"],18 if big else 24)
+    big=b["id"]=="hook"; lines=wrap(b["cap"],18 if big else 25)
     groups=[lines[i:i+2] for i in range(0,len(lines),2)]; tot=sum(len(" ".join(g)) for g in groups); t=b["start"]
     for g in groups:
         d=(b["end"]-b["start"])*len(" ".join(g))/tot
-        for j,line in enumerate(g): draw(line,t,t+d,82 if big else 62,190+j*(128 if big else 104))
+        for j,line in enumerate(g): draw(line,t,t+d,82 if big else 62,(150 if big else 125)+j*(128 if big else 104))
         t+=d
 ru=B["rules"]
-draw("YOU ARE PINK  •  YOUR TURN",ru["start"],p["end"],44,1440,"0x29252A","0xF2B8CF@0.95")
+draw("YOU ARE PINK",ru["start"],p["start"],44,1275,"0x29252A","0xF2B8CF@0.95")
 for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,1560)
-draw("Comment your column: 1 to 7",p["start"],cs,46,1590,"0x29252A","0xFAF7EF@0.95")
-draw("Did you get it?",r["start"]+rl*.85,r["end"],54,1500,"0x29252A","0xFAF7EF@0.95")
+draw("Comment your column: 1 to 7",p["start"],p["end"],42,1275,"0x29252A","0xFAF7EF@0.95")
+draw("Did you get it?",r["start"]+rl*.85,r["end"],48,1275,"0x29252A","0xFAF7EF@0.95")
 subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i","build/frames/%05d.jpg","-i","build/mix.wav",
  "-vf",",".join(filters),"-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",
  "-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],check=True)
