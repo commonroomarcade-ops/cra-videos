@@ -1,0 +1,109 @@
+{
+ "voice": "af_heart",
+ "speed": 1.02,
+ "title": "The toaster never loses on a Wednesday",
+ "caption": "It never loses on a Wednesday. Can pink fix that? Comment your column, 1 to 7.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "board": [
+  "DP",
+  "PDP",
+  "DPP",
+  "DPDP",
+  "P",
+  "DDD",
+  "DP"
+ ],
+ "answer": 1,
+ "threat": 5,
+ "line": [
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   0
+  ]
+ ],
+ "threat_line": [
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This toaster says it has never lost on a Wednesday. Today is Wednesday.",
+   "cap": "It never loses on a Wednesday.",
+   "pad": 0.15
+  },
+  {
+   "id": "stakes",
+   "say": "It's wearing its lucky crumbs. If it wins, Pinky has to laugh at its jokes for a week.",
+   "cap": "If it wins, Pinky laughs at its jokes for a week.",
+   "pad": 0.2
+  },
+  {
+   "id": "rules",
+   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
+   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "say": "It's stacked three in column six. One more, and the jokes begin.",
+   "cap": "One more in column 6, and the jokes begin.",
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "say": "But pink can end this right now. Where? You've got five seconds.",
+   "cap": "Pink can win right now. Where?",
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "say": "Column two! Four, sliding down the slope.",
+   "cap": "Column 2! Four down the slope.",
+   "pad": 0.8
+  },
+  {
+   "id": "lesson",
+   "say": "Look up high, not just down low.",
+   "cap": "Look up high, not just low.",
+   "pad": 0.4
+  },
+  {
+   "id": "gag",
+   "say": "The toaster checks the calendar. It says it's already Thursday in Australia, so this doesn't count.",
+   "cap": "It's already Thursday in Australia. Doesn't count.",
+   "pad": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "Three free puzzles, at common room arcade dot com.",
+   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
+   "pad": 0.9
+  }
+ ]
+}

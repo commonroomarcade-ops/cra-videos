@@ -1,2 +1,2 @@
-# fetch finished videos 1798570582
-true
+# deploy 1798570808
+modal deploy modal_app.py

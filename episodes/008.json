@@ -1,0 +1,109 @@
+{
+ "voice": "af_heart",
+ "speed": 1.02,
+ "title": "The toaster's New Year's resolution",
+ "caption": "New year, same toaster. Can you spot pink's win? Comment your column, 1 to 7.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "board": [
+  "P",
+  "DP",
+  "PD",
+  "DPD",
+  "DPP",
+  "PDD",
+  ""
+ ],
+ "answer": 5,
+ "threat": 4,
+ "line": [
+  [
+   2,
+   0
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "threat_line": [
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "The toaster has a New Year's resolution. Stop losing to Pinky.",
+   "cap": "Resolution: stop losing to Pinky.",
+   "pad": 0.15
+  },
+  {
+   "id": "stakes",
+   "say": "It had one other job this year, and that was toast. But tonight, it finally has a plan.",
+   "cap": "This time, it has a plan.",
+   "pad": 0.2
+  },
+  {
+   "id": "rules",
+   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
+   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "say": "It's built a sneaky diagonal, and column five finishes it.",
+   "cap": "A sneaky diagonal! It wants column 5.",
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "say": "Now look right beside it. Where does pink win? You've got five seconds.",
+   "cap": "Look right beside it. Where does pink win?",
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "say": "Column six! Four, climbing up to the right.",
+   "cap": "Column 6! Four up the diagonal.",
+   "pad": 0.8
+  },
+  {
+   "id": "lesson",
+   "say": "When they build a diagonal, check for yours next door.",
+   "cap": "They built a diagonal? Check for yours.",
+   "pad": 0.4
+  },
+  {
+   "id": "gag",
+   "say": "The toaster updates its resolution. Next year, it will blame the bread.",
+   "cap": "New resolution: blame the bread.",
+   "pad": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "Three free puzzles, at common room arcade dot com.",
+   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
+   "pad": 0.9
+  }
+ ]
+}
