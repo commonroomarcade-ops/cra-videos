@@ -1,1 +1,1 @@
-run modal_diag.py
+run modal_app.py::bench

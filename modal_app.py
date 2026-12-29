@@ -29,20 +29,23 @@ def daily():
     for n in todo: print(make.remote(n))
 
 def _bench():
+    print("bench start",flush=True)
     w="/work"; subprocess.run(f"rm -rf {w} && cp -r /app {w} && mkdir -p {w}/build && ln -s /m/*.onnx /m/*.bin {w}/",shell=True,check=True)
     subprocess.run(["python","pipeline/voice.py","episodes/003.json"],cwd=w,check=True)
     t0=time.time(); subprocess.run(["python","pipeline/scene.py","--","build/timing.json","0","160"],cwd=w,env={**os.environ,"GPU":"1","QUALITY":"0"},check=True)
     m=sorted(p.stat().st_mtime for p in pathlib.Path(w,"build/frames").glob("*.jpg")); n=json.load(open(f"{w}/build/timing.json"))["frames"]
     return {"frames_in_video":n,"setup_and_first":round(m[0]-t0,1),"sec_per_frame":round((m[-1]-m[0])/(len(m)-1),2)}
-@app.function(gpu="L4",cpu=4,memory=8192,timeout=1500)
-def bench_l4(): return _bench()
-@app.function(gpu="A10",cpu=4,memory=8192,timeout=1500)
+@app.function(gpu="T4",cpu=4,memory=8192,timeout=1200)
+def bench_t4(): return _bench()
+@app.function(gpu="A10",cpu=4,memory=8192,timeout=1200)
 def bench_a10(): return _bench()
-@app.function(gpu="L40S",cpu=4,memory=8192,timeout=1500)
+@app.function(gpu="L40S",cpu=4,memory=8192,timeout=1200)
 def bench_l40s(): return _bench()
 @app.local_entrypoint()
 def bench():
-    for (f,name,price) in ((bench_l4,"L4",.80),(bench_a10,"A10",1.10),(bench_l40s,"L40S",1.95)):
+    calls=[(f.spawn(),n,p) for f,n,p in ((bench_t4,"T4",.59),(bench_a10,"A10",1.10),(bench_l40s,"L40S",1.95))]
+    end=time.time()+1000
+    for c,name,price in calls:
         try:
-            r=f.remote(); print("BENCH",name,r,"est $/video",round((r["setup_and_first"]+r["sec_per_frame"]*r["frames_in_video"])*(price+.253)/3600,2),flush=True)
-        except Exception as e: print("BENCH",name,"FAILED",repr(e)[:500],flush=True)
+            r=c.get(timeout=max(5,end-time.time())); print("BENCH",name,r,"est $/video",round((r["setup_and_first"]+r["sec_per_frame"]*r["frames_in_video"])*(price+.253)/3600,2),flush=True)
+        except Exception as e: print("BENCH",name,"FAILED",repr(e)[:500],flush=True); c.cancel()
