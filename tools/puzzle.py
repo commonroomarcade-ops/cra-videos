@@ -1,5 +1,5 @@
 """new SEED [N]: print N fresh verified puzzles.   check: verify every episode from 003 on (exit 1 on any problem)."""
-import glob,json,random,re,sys
+import difflib,glob,json,random,re,sys
 DIRS=((1,0),(0,1),(1,1),(1,-1))
 EMPTY={(1,4),(2,4),(3,4),(4,4),(6,2),(6,3),(6,4),(6,5),(0,2),(1,3),(2,4),(3,5)}  # cells the rules demo lights up
 WORDS="one two three four five six seven".split()
@@ -29,11 +29,21 @@ def make(rnd):
             (a,al),(h,hl)=*w.items(),*t.items()
             if len(al)==len(hl)==1: return {"board":["".join(x) for x in b],"answer":a,"threat":h,"line":al[0],"threat_line":hl[0]}
 def check():
-    bad=[]; seen={}
+    bad=[]; seen={}; said=[]
+    def fresh(n,e):
+        B={x["id"]:x["say"] for x in e["beats"]}
+        for key in ("/".join(e["board"]),"/".join(e["board"][::-1]),B["hook"],e.get("title") or n):
+            if seen.get(key,n)!=n: bad.append(f"{n}: repeats {seen[key]}")
+            seen[key]=n
+        for k in ("hook","stakes","gag"):
+            for m,j,t in said:
+                if j==k and difflib.SequenceMatcher(None,t.lower(),B[k].lower()).ratio()>.62: bad.append(f"{n}: {k} is too close to {m}")
+            said.append((n,k,B[k]))
     for p in sorted(glob.glob("episodes/*.json")):
         n=p[-8:-5]
+        e=json.load(open(p)); fresh(n,e)
         if n<"003": continue
-        e=json.load(open(p)); b=[list(x) for x in e["board"]]; err=lambda m: bad.append(f"{n}: {m}")
+        b=[list(x) for x in e["board"]]; err=lambda m: bad.append(f"{n}: {m}")
         w,t=wins(b,"P"),wins(b,"D"); T=lambda l:[tuple(x) for x in l]
         if list(w)!=[e["answer"]] or w.get(e["answer"])!=[T(e["line"])]: err("pink's winning move is wrong or not the only one")
         if list(t)!=[e["threat"]] or t.get(e["threat"])!=[T(e["threat_line"])]: err("toaster's threat is wrong or not the only one")
@@ -54,9 +64,6 @@ def check():
         if "common room arcade dot com" not in B["cta"]["say"].lower() or "commonroomarcade.com" not in B["cta"]["cap"]: err("call to action must name the site")
         if "commonroomarcade.com" not in e["caption"] or not 10<=len(e["title"])<=90: err("title or caption problem")
         if re.search(BANNED,(say+e["title"]+e["caption"]).lower()): err("uses a word the brand avoids")
-        for key in ("".join(e["board"])+"|"+"/".join(e["board"]),B["hook"]["say"],e["title"]):
-            if key in seen: err(f"repeats {seen[key]}")
-            seen[key]=n
     print("\n".join(bad) or "all episodes pass"); sys.exit(bool(bad))
 if sys.argv[1]=="check": check()
 rnd=random.Random(sys.argv[2])

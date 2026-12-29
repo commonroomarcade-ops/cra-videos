@@ -6,9 +6,15 @@
 - Fetch now: put `true` plus a comment with the time in `modal.trigger` and push.
 - Render now: put `python -c "import modal; print(modal.Function.from_name('cra-videos','daily').spawn().object_id)"` there and push. Three videos take about 25 minutes. Then fetch.
 - After changing `pipeline/` or `modal_app.py`, or adding episodes, the deployed copy is stale: put `modal deploy modal_app.py` in `modal.trigger` and push. **New episodes are only rendered after a deploy.**
-- Never render on GitHub's machines. Never use `render.trigger`.
+- Never render on GitHub's machines.
 
 **Before posting a video:** check length 30-60 s, 1080x1920, has sound (mean volume about -15 dB), and look at a sheet of 12 frames: captions readable, board clear, right column lit.
+
+## No repeats
+`posted.json` is the record of what went where. Before posting an episode to a platform, check BOTH `posted.json` and the live post lists (Buffer list_posts, vidIQ vidiq_social_post_list). If it is in either, do not post it there again. If a post's result is unknown, treat it as posted until proven otherwise. After scheduling, add the episode, title and time per platform to `posted.json` and push. Each episode number is used once, ever.
+
+## Keep it tidy
+Only files the pipeline uses belong in this repo. No test videos, drafts or notes. Never delete a published post, release or episode file.
 
 ## Writing episodes
 1. `python3 tools/puzzle.py new <today's date> 12` and pick three different kinds of win. Copy board, answer, threat, line, threat_line exactly.
