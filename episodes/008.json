@@ -1,8 +1,8 @@
 {
  "voice": "af_heart",
  "speed": 1.02,
- "title": "The toaster's New Year's resolution",
- "caption": "New year, same toaster. Can you spot pink's win? Comment your column, 1 to 7.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "title": "The snowman's New Year's resolution",
+ "caption": "New year, new rival, same trouble. Which column wins for pink? 1 to 7.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
  "board": [
   "P",
   "DP",
@@ -53,14 +53,14 @@
  "beats": [
   {
    "id": "hook",
-   "say": "The toaster has a New Year's resolution. Stop losing to Pinky.",
-   "cap": "Resolution: stop losing to Pinky.",
+   "say": "This snowman has one New Year's resolution. Stop losing to a horse.",
+   "cap": "Resolution: stop losing to a horse.",
    "pad": 0.15
   },
   {
    "id": "stakes",
-   "say": "It had one other job this year, and that was toast. But tonight, it finally has a plan.",
-   "cap": "This time, it has a plan.",
+   "say": "Pinky is a chess piece, not a horse. The snowman says that's exactly what a horse would say.",
+   "cap": "\"That's what a horse would say.\"",
    "pad": 0.2
   },
   {
@@ -71,7 +71,7 @@
   },
   {
    "id": "threat",
-   "say": "It's built a sneaky diagonal, and column five finishes it.",
+   "say": "The snowman has built a sneaky diagonal, and column five finishes it.",
    "cap": "A sneaky diagonal! It wants column 5.",
    "pad": 0.3
   },
@@ -95,8 +95,8 @@
   },
   {
    "id": "gag",
-   "say": "The toaster updates its resolution. Next year, it will blame the bread.",
-   "cap": "New resolution: blame the bread.",
+   "say": "The snowman takes it well. It says it's having a complete meltdown.",
+   "cap": "It's having a complete meltdown.",
    "pad": 0.4
   },
   {
@@ -105,5 +105,13 @@
    "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
    "pad": 0.9
   }
- ]
+ ],
+ "look": {
+  "theme": "snow",
+  "foe": "snowman",
+  "stake": "crown",
+  "mirror": false,
+  "cam": 1,
+  "music": 0
+ }
 }

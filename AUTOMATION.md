@@ -17,11 +17,21 @@
 Only files the pipeline uses belong in this repo. No test videos, drafts or notes. Never delete a published post, release or episode file.
 
 ## Writing episodes
-1. `python3 tools/puzzle.py new <today's date> 12` and pick three different kinds of win. Copy board, answer, threat, line, threat_line exactly.
-2. Copy the shape of `episodes/007.json`. Same beat ids and pads.
-3. `python3 tools/puzzle.py check` must pass before pushing.
+**Videos must never look like copies of each other.** Each day uses all three kinds of puzzle, and every video that day has a different set, rival, prize, opening shot and usually voice. The checker enforces this.
 
-What the camera can show: the board, Pinky (pink chess knight, hops and spins), a grumpy chrome toaster (shakes, pops toast), one slice of cake on a plate. The story must fit those. Anything else may be talked about but is never seen.
+`look`: `theme` parlour, kitchen, night, garden, beach, snow. `foe` toaster, duck, clock, cactus, kettle, snowman. `stake` cake, trophy, icecream, donut, crown. `mirror` true/false swaps sides. `cam` 0 board and rival, 1 rival's face, 2 Pinky then rival, 3 from above. `music` 0 to 3.
+`voice`: af_heart, bf_emma, bm_george, am_michael, bm_fable, af_bella.
 
-Voice: warm, dry, playful, British. Short sentences that sound natural aloud. The hook is one odd, specific claim. The gag pays off the hook, not a random joke. The toaster is proud and hopeless, never cruel. Read the last ten episodes first and don't reuse a premise, joke or lesson. About once a week make a day's three videos one story in parts, only if each part has its own hook, puzzle and laugh.
+Kinds:
+- `drop` four in a row (example 008). `python3 tools/puzzle.py new <date> 12` makes puzzles; copy board, answer, threat, line, threat_line exactly. Say "column N".
+- `cups` follow the ball (example 006). `start` and `answer` are 0 to 2, `swaps` are pairs of positions, 5 to 8 of them. Say "cup N". Pads as in 006: the threat beat is the shuffle, so it needs the longer pad.
+- `spot` odd one out of 12 (example 007). `items` ducks (one faces the other way), clocks (one says nine, the rest three), dice (one shows five, the rest six), cupcakes (one has no cherry). `answer` and `guess` are 0 to 11; the rival wrongly blames `guess` in the threat beat. Say "number N".
+
+Copy the shape of the example. Same beat ids. `python3 tools/puzzle.py check` must pass before pushing.
+
+What can be seen: Pinky (pink chess knight, hops and spins), the rival (shakes; something on its head pops up), the prize on a plate, the puzzle. Anything else may be talked about but not shown.
+
+Voice: warm, dry, playful, British. Short sentences that sound natural aloud. The hook is one odd, specific claim. The gag pays off the hook. The rival is proud and hopeless, never cruel. Give each rival its own personality: the toaster is a sore loser, the duck a cheat, the clock anxious, the cactus touchy, the kettle dramatic, the snowman doomed. Read the last ten episodes first and don't reuse a premise, joke or lesson. A story in parts may keep its rival across days, but each part needs its own hook, puzzle, laugh and set.
 Avoid: addictive, elite, genius, unbeatable, revolutionary; claims about prizes, player numbers or features the site doesn't have; real people and brands.
+
+If you add a new set, rival or puzzle kind, preview it first: bpy 4.2.0 installs with pip under Python 3.11, then `scene.py -- build/timing.json stills 1` draws eight stills.

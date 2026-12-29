@@ -1,6 +1,8 @@
 import json,re,subprocess,numpy as np,wave,textwrap
 T=json.load(open("build/timing.json")); SR=48000; FPS=T["fps"]; DUR=T["frames"]/FPS; L=int(DUR*SR)
 B={b["id"]:b for b in T["beats"]}; rng=np.random.default_rng(1)
+KIND=T.get("kind","drop"); LK=T.get("look",{}); MIX=LK.get("music",0)
+BOX={"parlour":"0x912343","kitchen":"0x2B4C8C","night":"0x7A4A08","garden":"0x5B3A8C","beach":"0x17566B","snow":"0x1E6B4B"}[LK.get("theme","parlour")]+"@0.94"
 # music and effects are synthesised here, so no third-party licence is involved
 music=np.zeros(L); fx=np.zeros(L); voice=np.zeros(L)
 def add(buf,t,x,g):
@@ -13,7 +15,8 @@ def noise(d,decay):
     t,e=env(d,.002,decay); x=rng.standard_normal(len(t)); return np.diff(x,prepend=0)*e
 def kick():
     t,e=env(.25,.002,16); return np.sin(2*np.pi*(48*t+50*(1-np.exp(-t*30))/30))*e
-beat=60/104; chords=[(220,261.6,329.6),(174.6,220,261.6),(261.6,329.6,392),(196,246.9,293.7)]
+KEYS=[[(220,261.6,329.6),(174.6,220,261.6),(261.6,329.6,392),(196,246.9,293.7)],[(261.6,329.6,392),(220,261.6,329.6),(174.6,220,261.6),(196,246.9,293.7)],[(146.8,174.6,220),(196,233.1,293.7),(174.6,220,261.6),(220,277.2,329.6)],[(196,246.9,293.7),(164.8,196,246.9),(130.8,164.8,196),(146.8,185,220)]]
+beat=60/(104,118,92,126)[MIX%4]; chords=KEYS[MIX%4]
 for i in range(int(DUR/beat)+1):
     t=i*beat; ch=chords[(i//4)%4]
     if i%4==0:
@@ -25,6 +28,9 @@ def whoosh(t):
     n=int(.5*SR); x=np.convolve(rng.standard_normal(n),np.ones(24)/24,"same")*np.sin(np.linspace(0,np.pi,n))**3; add(fx,t-.25,x,.35)
 def clack(t,g=.6): add(fx,t,tone(150,.18,26),g); add(fx,t,noise(.06,70),g*.3)
 for b in T["beats"][1:]: whoosh(b["start"])
+if KIND=="cups":
+    a,z=B["threat"]["start"]+8/FPS,B["puzzle"]["start"]-6/FPS; k=len(T["swaps"])
+    for i in range(k): whoosh(a+(i+.5)*(z-a)/k); clack(a+(i+1)*(z-a)/k,.3)
 add(fx,0,kick(),.9); add(fx,0,tone(55,.9,3),.5)
 p=B["puzzle"]; cs=p["end"]-5
 for i in range(5): add(fx,cs+i,tone(988 if i==4 else 740,.1,25),.22); add(fx,cs+i+.5,tone(520,.06,40),.1)
@@ -49,7 +55,8 @@ def wrap(text,w):
     if len(sent)>1 and max(map(len,sent))<=w: return sent
     f=lambda i: textwrap.wrap(text,i,break_long_words=False); k=len(f(w))
     return next(l for l in map(f,range(6,w+1)) if len(l)==k and max(map(len,l))<=max(w,max(map(len,text.split()))))
-def draw(text,t0,t1,size,y,color="white",box="0x912343@0.94"):
+def draw(text,t0,t1,size,y,color="white",box=None):
+    box=box or BOX
     global n
     fn=f"build/c{n}.txt"; n+=1; open(fn,"w").write(text)
     filters.append(f"drawtext=fontfile={F}:textfile={fn}:expansion=none:fontsize={size}:fontcolor={color}:box=1:boxcolor={box}:boxborderw=22:x=(w-tw)/2:y={y}:enable='between(t,{t0:.3f},{t1:.3f})'")
@@ -61,10 +68,11 @@ for b in T["beats"]:
         for j,line in enumerate(g): draw(line,t,t+d,82 if big else 62,(150 if big else 125)+j*(128 if big else 104))
         t+=d
 ru=B["rules"]
-draw("YOU ARE PINK",ru["start"],p["start"],44,1275,"0x29252A","0xF2B8CF@0.95")
+LOW={"drop":1275,"cups":1450,"spot":1275}[KIND]
+draw({"drop":"YOU ARE PINK","cups":"WATCH THE BALL","spot":"FIND THE ODD ONE OUT"}[KIND],ru["start"],p["start"],44,LOW,"0x29252A","0xF2B8CF@0.95")
 for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,1560)
-draw("Comment your column: 1 to 7",p["start"],p["end"],42,1275,"0x29252A","0xFAF7EF@0.95")
-draw("Did you get it?",r["start"]+rl*.85,r["end"],48,1275,"0x29252A","0xFAF7EF@0.95")
+draw({"drop":"Comment your column: 1 to 7","cups":"Comment your cup: 1, 2 or 3","spot":"Comment your number: 1 to 12"}[KIND],p["start"],p["end"],42,LOW,"0x29252A","0xFAF7EF@0.95")
+draw("Did you get it?",r["start"]+rl*.85,r["end"],48,LOW,"0x29252A","0xFAF7EF@0.95")
 subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i","build/frames/%05d.jpg","-i","build/mix.wav",
  "-vf",",".join(filters),"-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",
  "-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],check=True)

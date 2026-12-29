@@ -105,5 +105,13 @@
    "cap": "Bring your friends. commonroomarcade.com",
    "pad": 0.9
   }
- ]
+ ],
+ "look": {
+  "theme": "night",
+  "foe": "toaster",
+  "stake": "cake",
+  "mirror": true,
+  "cam": 2,
+  "music": 2
+ }
 }

@@ -1,102 +1,67 @@
 {
- "voice": "af_heart",
+ "voice": "bf_emma",
  "speed": 1.02,
- "title": "Never play a horse at board games",
- "caption": "The toaster has one rule. Pinky found the small print. Comment your column, 1 to 7.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
- "board": [
-  "P",
-  "DDD",
-  "PPDP",
-  "",
-  "PP",
-  "PD",
-  "DD"
- ],
- "answer": 3,
- "threat": 1,
- "line": [
-  [
-   2,
-   0
-  ],
-  [
-   3,
-   0
-  ],
-  [
-   4,
-   0
-  ],
-  [
-   5,
-   0
-  ]
- ],
- "threat_line": [
-  [
-   1,
-   0
-  ],
-  [
-   1,
-   1
-  ],
-  [
-   1,
-   2
-  ],
-  [
-   1,
-   3
-  ]
- ],
+ "title": "One of these clocks is lying",
+ "caption": "Eleven clocks agree. One is lying. Which number, 1 to 12?\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #animation #oddoneout",
+ "look": {
+  "theme": "kitchen",
+  "foe": "clock",
+  "stake": "donut",
+  "mirror": true,
+  "cam": 1,
+  "music": 3
+ },
+ "kind": "spot",
+ "items": "clocks",
+ "answer": 7,
+ "guess": 3,
  "beats": [
   {
    "id": "hook",
-   "say": "This toaster has one rule. Never play a horse at board games.",
-   "cap": "Never play a horse at board games.",
+   "say": "Somebody in this kitchen is lying about the time.",
+   "cap": "Someone here is lying about the time.",
    "pad": 0.15
   },
   {
    "id": "stakes",
-   "say": "But Pinky isn't a horse. Pinky is a chess piece. The toaster skipped the small print.",
-   "cap": "Pinky isn't a horse. Pinky is a chess piece.",
+   "say": "If Pinky finds out who, there's a doughnut in it. If not, it's early mornings forever.",
+   "cap": "Find the liar, win the doughnut.",
    "pad": 0.2
   },
   {
    "id": "rules",
-   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
-   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "say": "Twelve little clocks. Eleven agree, and one is different.",
+   "cap": "12 clocks. 11 agree. One doesn't.",
    "pad": 0.3
   },
   {
    "id": "threat",
-   "say": "It's stacked three in column two, and it's already humming the victory song.",
-   "cap": "It needs one more in column 2.",
+   "say": "The big clock blames number four. The big clock is very nervous.",
+   "cap": "The big clock blames number 4.",
    "pad": 0.3
   },
   {
    "id": "puzzle",
-   "say": "There's a gap with pink's name on it. Can you see it? Five seconds.",
-   "cap": "There's a gap for pink. Which column?",
+   "say": "It isn't number four. So who is it? You've got five seconds.",
+   "cap": "It isn't number 4. Who is it?",
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "Column four! Straight along the bottom.",
-   "cap": "Column 4! Straight along the bottom.",
+   "say": "Number eight! It says nine o'clock. Everyone else says three.",
+   "cap": "Number 8! Nine o'clock, not three.",
    "pad": 0.8
   },
   {
    "id": "lesson",
-   "say": "An empty column can hide the winning move.",
-   "cap": "Empty columns can hide the winning move.",
+   "say": "Don't read every clock. Look for the shape that breaks the pattern.",
+   "cap": "Look for what breaks the pattern.",
    "pad": 0.4
   },
   {
    "id": "gag",
-   "say": "The toaster wants a ruling on what counts as a horse. The cake refuses to comment.",
-   "cap": "What counts as a horse? The cake refuses to comment.",
+   "say": "The big clock confesses. It put number eight up to it, because it wanted a lie-in.",
+   "cap": "It just wanted a lie-in.",
    "pad": 0.4
   },
   {
