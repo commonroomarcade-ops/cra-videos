@@ -1,4 +1,4 @@
-import json,subprocess,numpy as np,wave,textwrap
+import json,re,subprocess,numpy as np,wave,textwrap
 T=json.load(open("build/timing.json")); SR=48000; FPS=T["fps"]; DUR=T["frames"]/FPS; L=int(DUR*SR)
 B={b["id"]:b for b in T["beats"]}; rng=np.random.default_rng(1)
 # music and effects are synthesised here, so no third-party licence is involved
@@ -45,7 +45,10 @@ with wave.open("build/mix.wav","wb") as w:
 # captions: short phrases, timed to the voice
 F="build/font.ttf"; filters=["scale=1080:1920:flags=lanczos","vignette=angle=PI/9"]; n=0
 def wrap(text,w):
-    k=len(textwrap.wrap(text,w)); return next(l for l in (textwrap.wrap(text,i) for i in range(6,w+1)) if len(l)==k and max(map(len,l))<=w)
+    sent=re.split(r"(?<=[.?!]) ",text)
+    if len(sent)>1 and max(map(len,sent))<=w: return sent
+    f=lambda i: textwrap.wrap(text,i,break_long_words=False); k=len(f(w))
+    return next(l for l in map(f,range(6,w+1)) if len(l)==k and max(map(len,l))<=max(w,max(map(len,text.split()))))
 def draw(text,t0,t1,size,y,color="white",box="0x912343@0.94"):
     global n
     fn=f"build/c{n}.txt"; n+=1; open(fn,"w").write(text)
