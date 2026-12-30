@@ -8,6 +8,8 @@
 - After changing `pipeline/` or `modal_app.py`, or adding episodes, the deployed copy is stale: put `modal deploy modal_app.py` in `modal.trigger` and push. **New episodes are only rendered after a deploy.**
 - Never render on GitHub's machines.
 
+**Costs and render times:** `python3 tools/costs.py` prints them. The `modal` workflow refreshes `costs.json` each time it runs.
+
 **Before posting a video:** check length 30-60 s, 1080x1920, has sound (mean volume about -15 dB), and look at a sheet of 12 frames: captions readable, board clear, right column lit.
 
 ## No repeats

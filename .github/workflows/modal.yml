@@ -24,8 +24,14 @@ jobs:
       - name: Publish finished videos
         run: |
           modal volume ls cra-out || exit 0
-          modal volume get cra-out state.json state.json --force && cat state.json || true
           for f in episodes/*.json; do n=$(basename $f .json)
             gh release view ep-$n >/dev/null 2>&1 && continue
             modal volume get cra-out $n.mp4 $n.mp4 --force 2>/dev/null && gh release create ep-$n $n.mp4 --title "Episode $n" --notes "" || true
           done
+      - name: Record costs
+        run: |
+          modal volume get cra-out state.json /tmp/state.json --force || exit 0
+          git pull -q --rebase --autostash || true
+          python tools/costs.py /tmp/state.json
+          git config user.name "CRA bot"; git config user.email "bot@users.noreply.github.com"
+          git add costs.json && git diff --cached --quiet || (git commit -qm "Record render costs [skip ci]" && git push -q)

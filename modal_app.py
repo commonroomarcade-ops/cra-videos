@@ -19,7 +19,7 @@ def make(name):
     for c in (["pipeline/voice.py",f"episodes/{name}.json"],["pipeline/scene.py","--","build/timing.json","0","1"],["pipeline/assemble.py"]):
         subprocess.run(["python",*c],cwd=w,env=env,check=True)
     subprocess.run(["cp",f"{w}/build/reel.mp4",f"/out/{name}.mp4"],check=True)
-    cost=(time.time()-t0)*RATE; print("COST",name,"quality",st["quality"],round(cost,3),flush=True); st["log"].append({"ep":name,"q":st["quality"],"cost":round(cost,3)})
+    cost=(time.time()-t0)*RATE; print("COST",name,"quality",st["quality"],round(cost,3),flush=True); st["log"].append({"ep":name,"q":st["quality"],"cost":round(cost,3),"mins":round((time.time()-t0)/60,1),"day":time.strftime("%Y-%m-%d")})
     if cost>SHARE: st["quality"]=min(5,st["quality"]+1)
     elif cost<SHARE*.5: st["quality"]=max(0,st["quality"]-1)
     sp.write_text(json.dumps(st)); vol.commit(); return st["log"][-1]
