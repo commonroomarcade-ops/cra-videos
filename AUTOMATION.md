@@ -1,25 +1,39 @@
 # Daily run
 
-**Which episodes post on a day:** first = 5 + 3 x (days since 2026-12-30), then the next two. 30 Dec: 005 006 007. 31 Dec: 008 009 010. Always keep at least one spare day's worth written ahead.
+**Which episodes post on a day:** first = 5 + 3 x (days since 2026-12-30), then the next two. 30 Dec: 005 006 007. 31 Dec: 008 009 010. 
 
-**Pipeline:** `episodes/NNN.json` pushed to main -> Modal renders the next 3 unrendered at 02:00 UTC -> the `modal` workflow publishes each as release `ep-NNN` at about 06:17 UTC (`https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-NNN/NNN.mp4`).
+**Pipeline:** `episodes/NNN.json` pushed to main and deployed -> Modal renders the next 3 at 02:00 UTC, checks each one, retries a failure once, and tries again at 05:00 -> the `modal` workflow publishes good ones as release `ep-NNN` (video and a contact sheet `NNN.jpg`) by about 07:00.
+- Modal stops by itself when the month's estimated spend nears $28, and lowers or raises picture quality to keep each video near 29 cents.
 - Fetch now: put `true` plus a comment with the time in `modal.trigger` and push.
-- Render now: put `python -c "import modal; print(modal.Function.from_name('cra-videos','daily').spawn().object_id)"` there and push. Three videos take about 25 minutes. Then fetch.
+- Render now: put `python -c "import modal; print(modal.Function.from_name('cra-videos','daily').spawn(extra=3).object_id)"` there and push. Three videos take about 25 minutes. Then fetch.
 - After changing `pipeline/` or `modal_app.py`, or adding episodes, the deployed copy is stale: put `modal deploy modal_app.py` in `modal.trigger` and push. **New episodes are only rendered after a deploy.**
+- Try pipeline changes away from the live volume first: `CRA_APP=cra-videos-test modal run modal_app.py::make --name NNN --quality 5`.
 - Never render on GitHub's machines.
 
-**Costs and render times:** `python3 tools/costs.py` prints them. The `modal` workflow refreshes `costs.json` each time it runs.
-
-**Before posting a video:** check length 30-60 s, 1080x1920, has sound (mean volume about -15 dB), and look at a sheet of 12 frames: captions readable, board clear, right column lit.
+## The registry
+`registry.json` is the record of every video: id, game, solution, render, file, and for each platform the post id, time, state, link and stats. Never edit it by hand. `python3 tools/registry.py` explains the commands; they need no AI:
+- `sync FILES` reads saved Buffer and vidIQ results. `plan` prints exactly what to schedule and skips anything already posted. `report`, `missing` and `insights` print finished text.
+- States: scripted, rendered, ready, scheduled, published, verified. Published means the service says so. Verified means the public link opened (YouTube, TikTok) or the platform reported views (Instagram, Facebook).
+- One writer per file. Claude writes `registry.json` and `episodes/`. The workflows write `checks.json`, `costs.json`, `calendar.json` and `CALENDAR.md`: don't commit those.
+- `calendar.json` and `CALENDAR.md` are the public feed that Dot and the website team read.
 
 ## No repeats
-`posted.json` is the record of what went where. Before posting an episode to a platform, check BOTH `posted.json` and the live post lists (Buffer list_posts, vidIQ vidiq_social_post_list). If it is in either, do not post it there again. If a post's result is unknown, treat it as posted until proven otherwise. After scheduling, add the episode, title and time per platform to `posted.json` and push. Each episode number is used once, ever.
+`plan` never offers a video twice for a platform, but only knows what `sync` has read. So always sync fresh lists straight before planning, make each call in the plan once, and if a result is unknown treat it as posted until a new list proves otherwise. `sync` prints PROBLEM if two posts look like the same video. Each episode number is used once, ever.
 
-## Morning report
-`stats.json` holds the latest totals per episode per platform, e.g. {"005":{"tiktok":{"views":0,"likes":0,"comments":0,"shares":0},"youtube":{...}}} plus "updated". Read it, fetch new totals, report the change, save it.
-- TikTok, Instagram, Facebook: one Buffer `list_posts` call with includeMetrics true, status sent, saved to a file and read with a script. Buffer refreshes about once a day, so new posts can still show 0 or nothing: say "not in yet" rather than 0 when metrics are missing or were last updated before the post went out.
-- YouTube: one `vidiq_get_videos_by_ids` call with all recent ids together (5 vidIQ credits; the free plan has 150 a month, so one call a day at most). Ids are in `posted.json` or vidIQ's post list (free). Never use another paid vidIQ tool.
-- Put post links in `posted.json` as they become known.
+## Morning steps
+1. Save `list_posts` (first 40, includeMetrics true), vidIQ `vidiq_social_post_list`, and today's YouTube numbers. One paid vidIQ call a day at most (5 credits, 150 a month): Monday, Wednesday, Friday, Saturday `vidiq_get_videos_by_ids` with the newest 12 ids together; Tuesday and Thursday `vidiq_channel_analytics` by video for the last 14 days with views, averageViewDuration, averageViewPercentage, likes, comments, shares, subscribersGained; Sunday none.
+2. Buffer `get_post` for yesterday's Buffer posts that have no `url` in the registry, saved to files. `sync` everything, then `plan`.
+3. Look once at each new contact sheet (`gh release download ep-NNN -p NNN.jpg`): captions readable, board clear, nothing broken. Never post a broken video.
+4. Buffer holds up to 9 posts a channel, so `plan` fills three days ahead there. If this job ever fails, those posts still go out. YouTube is done on the day because vidIQ takes 3 uploads a day.
+5. `sync` again with the new list, push, and use `report` for the reply.
+
+## Writing in batches
+Write only when fewer than 6 episodes after today are scripted, and then write 9 at once. Other days skip it.
+
+## Getting better
+Run `insights` on Sundays. Change nothing on fewer than 6 videos per group. One experiment at a time, in the episode as `"exp": {"name": "opening", "arm": "dare"}`:
+- **Now: `opening`**, episodes 016 to 039. Alternate the arm between episodes, so both get every time slot. `line`: the hook opens on a character saying something odd, as before. `dare`: Pinky's first line challenges the viewer about today's puzzle in under 12 words, then the scene starts. Judge by watch time against the platform's usual, then keep the winner.
+- What the first days suggest, not proven: "Part 2 of 3" in a caption or title loses people, so every chapter must work for a first-time viewer.
 
 ## Keep it tidy
 Only files the pipeline uses belong in this repo. No test videos, drafts or notes. Never delete a published post, release or episode file.
@@ -44,4 +58,7 @@ Avoid: addictive, elite, genius, unbeatable, revolutionary; claims about prizes,
 
 Previewing: bpy 4.2.0 installs with pip under Python 3.11 (`pip download bpy==4.2.0`), then `scene.py -- build/timing.json stills 1` draws eight stills. Only needed for a new set, rival or game.
 
-The workflow also commits to this repo, so always `git pull --rebase` right before pushing.
+The workflows also commit to this repo, so always `git pull --rebase` right before pushing.
+
+## Working with the others
+Use Common Room Arcade resources only. ChatGPT runs the website from the private repo `commonroomarcade-ops/cra-staging-release` (branch `collab/cra-website`, or main once merged). Its `marketing/brief.json` lists checked game links: on Sundays compare it with `links.json` here and copy over names and public links only. Never copy anything it marks as unreleased, and never announce it. Dot makes carousels and stories, and reads `calendar.json` here.

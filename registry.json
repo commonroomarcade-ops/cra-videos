@@ -339,19 +339,29 @@
  "007": {
   "posts": {
    "tiktok": {
-    "state": "scheduled",
+    "state": "published",
     "due": "2026-12-30T20:10:00.000Z",
-    "post_id": "6b34baf8816c717eb789284c"
+    "post_id": "6b34baf8816c717eb789284c",
+    "sent": "2026-12-30T20:11:58.589Z"
    },
    "instagram": {
-    "state": "scheduled",
+    "state": "published",
     "due": "2026-12-30T20:25:00.000Z",
-    "post_id": "6b34baf9816c717eb789284e"
+    "post_id": "6b34baf9816c717eb789284e",
+    "sent": "2026-12-30T20:25:58.560Z"
    },
    "facebook": {
-    "state": "scheduled",
+    "state": "published",
     "due": "2026-12-30T20:40:00.000Z",
-    "post_id": "6b34baf9ee76f8b08e5f0ec7"
+    "post_id": "6b34baf9ee76f8b08e5f0ec7",
+    "sent": "2026-12-30T20:40:18.513Z",
+    "stats": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "at": "2026-12-30T20:41:41.735Z"
+    }
    },
    "youtube": {
     "state": "scheduled",

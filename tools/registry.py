@@ -166,7 +166,7 @@ def verify(r):
             if not p.get("url") or have.get(k) or (when(p.get("due")) or due(n,k))>now(): continue
             for wait in (2,10,30,0):
                 try:
-                    j=json.load(urllib.request.urlopen(urllib.request.Request(base+urllib.parse.quote(p["url"],safe=""),headers={"User-Agent":"cra-videos link check"}),timeout=20)); have[k]=now().isoformat(timespec="minutes"); print("opened",n,k,j.get("title","")[:50]); break
+                    j=json.load(urllib.request.urlopen(urllib.request.Request(base+urllib.parse.quote(p["url"].replace("//tiktok.com","//www.tiktok.com"),safe=""),headers={"User-Agent":"cra-videos link check"}),timeout=20)); have[k]=now().isoformat(timespec="minutes"); print("opened",n,k,j.get("title","")[:50]); break
                 except urllib.error.HTTPError as x:
                     if x.code in(400,401,403,404) or not wait: print("NOT PUBLIC",n,k,x.code); break
                     time.sleep(wait)
