@@ -15,6 +15,12 @@
 ## No repeats
 `posted.json` is the record of what went where. Before posting an episode to a platform, check BOTH `posted.json` and the live post lists (Buffer list_posts, vidIQ vidiq_social_post_list). If it is in either, do not post it there again. If a post's result is unknown, treat it as posted until proven otherwise. After scheduling, add the episode, title and time per platform to `posted.json` and push. Each episode number is used once, ever.
 
+## Morning report
+`stats.json` holds the latest totals per episode per platform, e.g. {"005":{"tiktok":{"views":0,"likes":0,"comments":0,"shares":0},"youtube":{...}}} plus "updated". Read it, fetch new totals, report the change, save it.
+- TikTok, Instagram, Facebook: one Buffer `list_posts` call with includeMetrics true, status sent, saved to a file and read with a script. Buffer refreshes about once a day, so new posts can still show 0 or nothing: say "not in yet" rather than 0 when metrics are missing or were last updated before the post went out.
+- YouTube: one `vidiq_get_videos_by_ids` call with all recent ids together (5 vidIQ credits; the free plan has 150 a month, so one call a day at most). Ids are in `posted.json` or vidIQ's post list (free). Never use another paid vidIQ tool.
+- Put post links in `posted.json` as they become known.
+
 ## Keep it tidy
 Only files the pipeline uses belong in this repo. No test videos, drafts or notes. Never delete a published post, release or episode file.
 
