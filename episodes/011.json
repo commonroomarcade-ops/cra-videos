@@ -1,0 +1,129 @@
+{
+ "title": "The toaster's plan to lose",
+ "caption": "Somebody has to lose, and Crumbs is very good at it. Lights Out, chapter 6. Which square wins two ways?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "kitchen",
+  "foe": "toaster",
+  "stake": "lantern",
+  "mirror": true,
+  "cam": 1,
+  "music": 0
+ },
+ "kind": "ttt",
+ "grid": "...OOXX..",
+ "answer": 8,
+ "after": [
+  2,
+  7
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "crumbs",
+     "I know who took the king."
+    ],
+    [
+     "pinky",
+     "Is it the duck?"
+    ],
+    [
+     "crumbs",
+     "It's always the duck."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "It isn't the duck. And noughts and crosses goes grey tonight, unless somebody wins it."
+    ],
+    [
+     "crumbs",
+     "Then I'll be noughts. Somebody has to lose, and I've had practice."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "We're the pink cross. Three in a row."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "crumbs",
+     "There's no winning move yet. I've checked twice."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "But one square lets us win two ways at once. Which one?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Square nine! He can only block one of them."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "crumbs",
+     "I lost! I lost, and the colour came back! I've never been so proud."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "crumbs",
+     "Pinky, there's a lantern behind the board. It's still warm.",
+     "prize"
+    ],
+    [
+     "pinky",
+     "Then he never left. He's in here with us."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

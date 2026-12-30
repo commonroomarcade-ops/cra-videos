@@ -1,0 +1,142 @@
+{
+ "title": "The cactus guarding the king's safe",
+ "caption": "Prickle has guarded this safe for months. Can you crack it? Lights Out, chapter 5.\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "garden",
+  "foe": "cactus",
+  "stake": "photo",
+  "mirror": false,
+  "cam": 3,
+  "music": 3
+ },
+ "kind": "vault",
+ "answer": "491",
+ "clues": [
+  {
+   "guess": "457",
+   "place": 1,
+   "wrong": 0
+  },
+  {
+   "guess": "328",
+   "place": 0,
+   "wrong": 0
+  },
+  {
+   "guess": "129",
+   "place": 0,
+   "wrong": 2
+  },
+  {
+   "guess": "403",
+   "place": 1,
+   "wrong": 0
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "prickle",
+     "Stop right there. One more step, and I'll hug you."
+    ],
+    [
+     "pinky",
+     "Please don't."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "What's in the safe, Prickle?"
+    ],
+    [
+     "prickle",
+     "Everything he owned. I promised the king I'd guard it until somebody cared enough to guess the code."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Three numbers. Green means right place. Yellow means wrong place."
+    ]
+   ],
+   "pad": 0.6
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "prickle",
+     "Four tries, four clues. The second one's no help at all. Or is it?"
+    ]
+   ],
+   "pad": 1.6
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Only one code fits them all. What is it?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Four, nine, one! It's open."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "prickle",
+     "It's a photograph. Thirty-two chess pieces, and every one of them is white or black."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "Not every one. Look at the back row. Someone's painting that horse pink.",
+     "prize"
+    ],
+    [
+     "prickle",
+     "Pinky. Can I have that hug now?"
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

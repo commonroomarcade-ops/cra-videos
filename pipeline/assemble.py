@@ -38,6 +38,10 @@ r=B["reveal"]; rl=r["say_len"]; drop=r["start"]+rl*.18
 clack(drop+10/FPS); clack(drop+16/FPS,.3)
 for i,f in enumerate((523,659,784,1047)): add(fx,r["start"]+rl*(.45+.09*i),tone(f,.6,6),.28)
 for i,f in enumerate((1047,1319,1568,2093)): add(fx,r["start"]+rl*.81+i*.07,tone(f,.8,4),.14)
+if T.get("blackout"):
+    q=B["gag"]["lines"][-1]["start"]-.35; add(fx,q,tone(48,1.6,2),1.0); add(fx,q,noise(.2,18),.5); music[int(q*SR):int(B["cta"]["start"]*SR)]*=.12
+if KIND=="memory":
+    a,z=B["threat"]["start"],B["threat"]["end"]; q=a+(z-a)*.45; add(fx,q,tone(48,1.2,3),.9); music[int(q*SR):int(z*SR)]*=.1; clack(a+(z-a)*.7,.5)
 g=B["gag"]; pop=g["start"]+(g["end"]-g["start"])*.72; clack(pop,.5); add(fx,pop+.05,tone(1568,1,4),.25)
 for b in T["beats"]:
     raw=subprocess.run(["ffmpeg","-v","error","-i",f"build/{b['id']}.wav","-af","highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:makeup=2","-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True,check=True).stdout
@@ -60,7 +64,20 @@ def draw(text,t0,t1,size,y,color="white",box=None):
     global n
     fn=f"build/c{n}.txt"; n+=1; open(fn,"w").write(text)
     filters.append(f"drawtext=fontfile={F}:textfile={fn}:expansion=none:fontsize={size}:fontcolor={color}:box=1:boxcolor={box}:boxborderw=22:x=(w-tw)/2:y={y}:enable='between(t,{t0:.3f},{t1:.3f})'")
+TAG={"pinky":("PINKY","0xC2185B"),"crumbs":("CRUMBS","0x54606E"),"admiral":("THE ADMIRAL","0xB26B00"),"tock":("TOCK","0x14807A"),"prickle":("PRICKLE","0x2F7D43"),"steam":("MADAME STEAM","0xB3262B"),"frost":("MR FROST","0x3A6EA5"),"king":("???","0x2B2D36")}
 for b in T["beats"]:
+    if "lines" in b and "cap" not in b:      # full subtitles, coloured by who is speaking
+        for i,l in enumerate(b["lines"]):
+            nm,col=TAG[l["who"]]; nxt=b["lines"][i+1]["start"] if i+1<len(b["lines"]) else min(b["end"],l["end"]+.5)
+            if l["who"]=="king" and T.get("king_known"): nm="THE GREY KING"
+            rows=wrap(l["text"],25); gs=[rows[j:j+2] for j in range(0,len(rows),2)]; tot=sum(len(" ".join(g)) for g in gs); t=l["start"]
+            tag=b["id"] in("hook","stakes","lesson","gag"); y0=178 if tag else 125
+            if tag: draw(nm,l["start"],nxt,38,100,"white",col+"@1.0")
+            for g in gs:
+                d=(nxt-l["start"])*len(" ".join(g))/tot
+                for j,line in enumerate(g): draw(line,t,t+d,62,y0+j*102,"0x1B1720","0xFFFFFF@0.95")
+                t+=d
+        continue
     big=b["id"]=="hook"; lines=wrap(b["cap"],18 if big else 25)
     groups=[lines[i:i+2] for i in range(0,len(lines),2)]; tot=sum(len(" ".join(g)) for g in groups); t=b["start"]
     for g in groups:
@@ -68,10 +85,10 @@ for b in T["beats"]:
         for j,line in enumerate(g): draw(line,t,t+d,82 if big else 62,(150 if big else 125)+j*(128 if big else 104))
         t+=d
 ru=B["rules"]
-LOW={"drop":1275,"cups":1600,"spot":335}[KIND]
-draw({"drop":"YOU ARE PINK","cups":"WATCH THE BALL","spot":"FIND THE ODD ONE OUT"}[KIND],ru["start"],p["start"],44,LOW,"0x29252A","0xF2B8CF@0.95")
-for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,1700 if KIND=="cups" else 1560)
-draw({"drop":"Comment your column: 1 to 7","cups":"Comment your cup: 1, 2 or 3","spot":"Comment your number: 1 to 12"}[KIND],p["start"],p["end"],36 if KIND=="drop" else 42,LOW,"0x29252A","0xFAF7EF@0.95")
+LOW={"drop":1275,"cups":1600,"chess":1560}.get(KIND,335)
+draw({"drop":"YOU ARE PINK","cups":"WATCH THE BALL","spot":"FIND THE ODD ONE OUT","doors":"ONLY ONE SIGN IS TRUE" if T.get("true_count",1)==1 else "TWO SIGNS ARE TRUE","vault":"GREEN: RIGHT PLACE   YELLOW: WRONG PLACE","ttt":"YOU ARE THE PINK CROSS","matches":"MOVE ONE MATCH TO FIX IT","memory":"REMEMBER ALL NINE","chess":"PINK TO MOVE. WIN NOW."}[KIND],ru["start"],p["start"],40 if KIND=="vault" else 44,LOW,"0x29252A","0xF2B8CF@0.95")
+for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,1700 if KIND in("cups","chess") else 1560)
+draw({"drop":"Comment your column: 1 to 7","cups":"Comment your cup: 1, 2 or 3","spot":"Comment your number: 1 to 12","doors":"Comment your door: 1, 2 or 3","vault":"Comment the 3-digit code","ttt":"Comment your square: 1 to 9","matches":"Comment the fixed sum","memory":"What changed? Comment 1 to 9","chess":"Comment your move: A, B or C"}[KIND],p["start"],p["end"],36 if KIND=="drop" else 42,LOW,"0x29252A","0xFAF7EF@0.95")
 draw("Did you get it?",r["start"]+rl*.85,r["end"],48,LOW,"0x29252A","0xFAF7EF@0.95")
 subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i","build/frames/%05d.jpg","-i","build/mix.wav",
  "-vf",",".join(filters),"-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",

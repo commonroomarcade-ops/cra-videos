@@ -25,23 +25,21 @@
 Only files the pipeline uses belong in this repo. No test videos, drafts or notes. Never delete a published post, release or episode file.
 
 ## Writing episodes
-**Videos must never look like copies of each other.** Each day uses all three kinds of puzzle, and every video that day has a different set, rival, prize, opening shot and usually voice. The checker enforces this.
+Read STORY.md first. Every video is the next chapter of that story with a **different game**: the checker refuses a game used in the last five videos, and any set, rival, prize or opening shared by two videos on the same day.
 
-`look`: `theme` parlour, kitchen, night, garden, beach, snow. `foe` toaster, duck, clock, cactus, kettle, snowman. `stake` cake, trophy, icecream, donut, crown. `mirror` true/false swaps sides. `cam` 0 board and rival, 1 rival's face, 2 Pinky then rival, 3 from above. `music` 0 to 3.
-`voice`: af_heart, bf_emma, bm_george, am_michael, bm_fable, af_bella.
+Shape (copy episode 009): nine beats, each with `lines`: `["who","what they say","shot"]`. The shot is optional: `pinky`, `rival`, `wide`, `prize`, `board`. A character who isn't the rival in the scene needs a shot, usually `wide` or `prize`. A fourth value is the pause after the line in seconds.
+- `hook` two or three quick lines. Start in the middle of something odd. `stakes` what each of them wants and why this game. `rules` one line. `threat` the rival's line, or the clue. `puzzle` one question. `reveal` answer first. `lesson` how the rival takes it. `gag` the new fact, then the turn. `cta` "Keep the lights on. Play at common room arcade dot com."
+- 80 to 122 spoken words, no line over 24. Write it to be heard: contractions, interruptions, people not quite answering. Cut anything that explains a joke.
+- Pads as in 009. `memory` needs `rules` 2.6 and `threat` 2.4; `cups` `rules` .9 and `threat` 1.6; `vault` `threat` 1.6.
+- Title: under 60 characters, a promise or an oddity, no chapter number. Caption: one line of story, "Lights Out, chapter N.", then the question.
 
-Kinds:
-- `drop` four in a row (example 008). `python3 tools/puzzle.py new <date> 12` makes puzzles; copy board, answer, threat, line, threat_line exactly. Say "column N".
-- `cups` follow the ball (example 006). `start` and `answer` are 0 to 2, `swaps` are pairs of positions, 5 to 8 of them. Say "cup N". Pads as in 006: the threat beat is the shuffle, so it needs the longer pad.
-- `spot` odd one out of 12 (example 007). `items` ducks (one faces the other way), clocks (one says nine, the rest three), dice (one shows five, the rest six), cupcakes (one has no cherry). `answer` and `guess` are 0 to 11; the rival wrongly blames `guess` in the threat beat. Say "number N".
+`look`: `theme` parlour, kitchen, night, garden, beach, snow. `foe` toaster crumbs, duck admiral, clock tock, cactus prickle, kettle steam, snowman frost, king king. `stake` cake, trophy, icecream, donut, crown, photo, key, paint, lantern, note (with `"note":"text"`): use it as the chapter's clue. `mirror` true/false, `cam` 0 to 3, `music` 0 to 3. `"blackout": true` turns the lights off before the last line. `"king_known": true` once he is on screen.
 
-Set `"eaten": true` if the rival eats the prize in the gag: it then disappears. In `cups`, end on a different cup from the start.
+Games: `python3 tools/puzzle.py gen KIND SEED N` makes checked puzzles; paste one in with `"kind": KIND`.
+- `drop` four in a row, "column N". `cups` follow the ball, "cup N". `spot` odd one out of twelve, "number N". `doors` signs that tell the truth or lie, "door N". `vault` crack the code. `ttt` noughts and crosses with a double threat, "square N". `matches` move one match. `memory` what changed in the dark, "number N". `chess` win in one move, A, B or C (needs `pip install chess`).
+- With nine games and three videos a day, add a new game about once a week so it stays fresh: draughts, dominoes, a maze, scales, hangman, reversi, minesweeper and solitaire are all on the website. Add it to pipeline/games.py, tools/puzzle.py and the labels in pipeline/assemble.py, and preview it before using it.
 
-Copy the shape of the example. Same beat ids. `python3 tools/puzzle.py check` must pass before pushing.
-
-What can be seen: Pinky (pink chess knight, hops and spins), the rival (shakes; something on its head pops up), the prize on a plate, the puzzle. Anything else may be talked about but not shown.
-
-Voice: warm, dry, playful, British. Short sentences that sound natural aloud. The hook is one odd, specific claim. The gag pays off the hook. The rival is proud and hopeless, never cruel. Give each rival its own personality: the toaster is a sore loser, the duck a cheat, the clock anxious, the cactus touchy, the kettle dramatic, the snowman doomed. Read the last ten episodes first and don't reuse a premise, joke or lesson. A story in parts may keep its rival across days, but each part needs its own hook, puzzle, laugh and set.
+`python3 tools/puzzle.py check` must pass before pushing. Then update "Done" in STORY.md.
 Avoid: addictive, elite, genius, unbeatable, revolutionary; claims about prizes, player numbers or features the site doesn't have; real people and brands.
 
-If you add a new set, rival or puzzle kind, preview it first: bpy 4.2.0 installs with pip under Python 3.11, then `scene.py -- build/timing.json stills 1` draws eight stills.
+Previewing: bpy 4.2.0 installs with pip under Python 3.11 (`pip download bpy==4.2.0`), then `scene.py -- build/timing.json stills 1` draws eight stills. Only needed for a new set, rival or game.

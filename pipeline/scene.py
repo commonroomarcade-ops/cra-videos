@@ -132,8 +132,9 @@ else:
             if f<N: key(o,f,"location",Vector((x,y,z)))
         for c_ in o.animation_data.action.fcurves:
             for q in c_.keyframe_points: q.interpolation="LINEAR"
-SY=SZ=0
-if KIND=="drop":
+SY=SZ=0; DARK_T=[]; NEW=KIND in("doors","vault","ttt","matches","memory","chess")
+if NEW: exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"games.py")).read())
+elif KIND=="drop":
     # ---- board with real holes
     X=lambda c:(c-3)*.8
     Z=lambda r:2.95+r*.8
@@ -300,6 +301,11 @@ for o in eyes:
         key(o,f,"scale",s); key(o,f+2,"scale",Vector((s.x,s.y,s.z*.08))); key(o,f+4,"scale",s)
 cyl((PX,PY,.11),.8,.22,mat("9C3871",.25,coat=1),(0,0,0),.08); torus((PX,PY,.22),.62,.05,GOLD,(0,0,0))
 
+# ---- who is talking when
+_eyes=[]
+WHO={"toaster":"crumbs","duck":"admiral","clock":"tock","cactus":"prickle","kettle":"steam","snowman":"frost","king":"king"}[FOE]
+SAGA=any("lines" in b for b in T["beats"])
+TALK=[(b["id"],l["who"],int(l["start"]*FPS)+1,int(l["end"]*FPS)+1,l.get("shot")) for b in T["beats"] for l in b.get("lines",[])]
 # ---- the rival
 TX,TY=2.0*MS,-2.3
 toast=empty((TX,TY,0)); items=[]; pops=[]
@@ -338,6 +344,11 @@ elif FOE=="kettle":
     items=[ball((TX,TY,.8),.82,K_,(1,.95,.88)),cyl((TX,TY,.1),.66,.14,CHROME,(0,0,0)),torus((TX,TY,1.55),.55,.07,BLACK),]+face(.98,TY-.68)
     sp=cone((TX-MS*.95,TY,1.05),.2,.11,.8,K_,(0,-MS*.8,0)); items.append(sp)
     pop([cyl((TX,TY,1.5),.4,.1,CHROME,(0,0,0)),ball((TX,TY,1.63),.11,BLACK)],.6)
+elif FOE=="king":
+    K_=mat("8C8F9C",.35,coat=.6); E_=mat("CFE8FF",.4,emit=5)
+    items=[cyl((TX,TY,.12),.72,.24,K_,(0,0,0)),cone((TX,TY,1.05),.6,.3,1.7,K_),torus((TX,TY,1.75),.36,.09,K_,(0,0,0)),cone((TX,TY,2.1),.3,.5,.6,K_)]+[ball((TX+d_*.17,TY-.4,2.12),.075,E_) for d_ in (-1,1)]
+    for d_ in (-1,1): q=cube((TX+d_*.18,TY-.42,2.27),(.24,.06,.06),BLACK,.02); q.rotation_euler=(0,-.3*d_,0); items.append(q)
+    pop([cyl((TX,TY,2.48),.46,.16,K_,(0,0,0),.03)]+[cone((TX+math.cos(a*math.tau/7)*.4,TY+math.sin(a*math.tau/7)*.4,2.7),.12,.01,.34,K_) for a in range(7)],.35)
 else:
     W_=mat("FFFFFF",.75,coat=0)
     items=[ball((TX,TY,.6),.72,W_),ball((TX,TY,1.55),.52,W_),cone((TX,TY-.72,1.5),.1,.01,.55,mat("F07F23",.5),(math.pi/2,0,0)),torus((TX,TY,1.14),.42,.1,mat("C8323C",.8,coat=0),(0,0,0)),cube((TX+.3,TY-.42,.86),(.18,.1,.5),mat("C8323C",.8,coat=0),.04)]+[ball((TX,TY-.7,z),.06,BLACK) for z in (.45,.7)]+face(1.7,TY-.44,.2,.12,mo=.36)
@@ -355,6 +366,13 @@ elif STAKE=="icecream":
 elif STAKE=="donut":
     dn=[torus((0,-2.9,.62),.36,.2,mat("D9A05B",.6)),torus((0,-2.99,.62),.36,.18,mat("FF83BC",.2,coat=1))]
     P+=dn+[ball((math.cos(a)*.36,-3.17,.62+math.sin(a)*.36),.035,mat(random.choice(("FFD166","7FE8FF","FFFFFF")),.4)) for a in [i*.45 for i in range(14)]]
+elif STAKE=="photo":
+    P+=[cube((0,-2.9,.75),(1.0,.05,1.15),CREAM,.02),cube((0,-2.94,.84),(.82,.03,.8),mat("8FA3B8",.6),0),ball((.12,-2.96,.74),.17,PINK,(1,.15,1.5)),ball((.12,-2.965,1.0),.1,PINK,(1,.15,1.2))]
+elif STAKE=="key": P+=[torus((0,-2.9,1.05),.22,.065,GOLD),cube((0,-2.9,.5),(.11,.1,.75),GOLD,.02),cube((.14,-2.9,.22),(.2,.1,.1),GOLD,.02),cube((.12,-2.9,.4),(.16,.1,.1),GOLD,.02)]
+elif STAKE=="paint": P+=[cyl((0,-2.9,.45),.4,.7,CHROME,(0,0,0),.03),cyl((0,-2.9,.81),.36,.04,PINK,(0,0,0),0),ball((.33,-3.12,.62),.09,PINK,(1,.6,3))]
+elif STAKE=="lantern": P+=[cyl((0,-2.9,.17),.36,.14,INK,(0,0,0)),cyl((0,-2.9,.58),.27,.68,mat("FFC76B",.3,emit=4),(0,0,0)),cone((0,-2.9,1.05),.38,.12,.26,INK),torus((0,-2.9,1.3),.17,.03,INK)]
+elif STAKE=="note":
+    P+=[cube((0,-2.9,.72),(.95,.04,1.15),mat("FFF6DA",.8,coat=0),.01)]; q=text(T.get("note","3:07"),(0,-2.94,.74),.3,INK,.005); P.append(q)
 else: P+=[cyl((0,-2.9,.32),.42,.36,GOLD,(0,0,0),.03)]+[cone((math.cos(a*math.tau/7)*.38,-2.9+math.sin(a*math.tau/7)*.38,.66),.13,.01,.36,GOLD) for a in range(7)]+[ball((math.cos(a*math.tau/7)*.38,-2.9+math.sin(a*math.tau/7)*.38,.88),.05,mat("E4573D",.1,coat=1)) for a in range(7)]
 for o in P: adopt(o,cake)
 stage=empty((0,0,0)); bpy.context.view_layer.update()
@@ -369,7 +387,7 @@ def hop(o,x,y,z,a,b,h,step=14):
 def idle(o,a,b):
     for i,f in enumerate(range(a,b,18)): key(o,f,"scale",Vector((1,1,1.025) if i%2 else (1,1,.985)))
 idle(pinky,1,B["reveal"][0]); idle(toast,1,B["gag"][0])
-hop(toast,TX,TY,0,h0,h0+28,.3)
+if not SAGA: hop(toast,TX,TY,0,h0,h0+28,.3)
 hop(pinky,PX,PY,.22,B["stakes"][0],B["stakes"][0]+28,.3)
 for i,f in enumerate(range(s0,s1-16,16)):
     key(cake,f,"rotation_euler",(0,0,(f-s0)/(s1-s0)*math.tau))
@@ -378,8 +396,19 @@ if T.get("eaten"):
     for o in P[1:]: key(o,1,"hide_render",False); key(o,g0-2,"hide_render",True)
 hop(pinky,PX,PY,.22,burst,r1,.8)
 key(pinky,burst,"rotation_euler",(0,0,0)); key(pinky,burst+28,"rotation_euler",(0,0,math.tau))
-for i in range(20): key(toast,g0+i*2,"rotation_euler",(0,(-1)**i*.11,0))
-key(toast,g0+42,"rotation_euler",(0,0,0))
+if not SAGA:
+    for i in range(20): key(toast,g0+i*2,"rotation_euler",(0,(-1)**i*.11,0))
+    key(toast,g0+42,"rotation_euler",(0,0,0))
+for bid,who,a,b_,_ in TALK:   # a voice in the dark: two pale eyes
+    if who=="king" and WHO!="king" and T.get("blackout"):
+        for d_ in (-1,1): q=ball((d_*.26,-1.6+SY,4.3+SZ),.13,mat("DDF0FF",.4,emit=9),(1,.5,.62)); q.rotation_euler=(0,.25*d_,0); show(q,a-6)
+for bid,who,a,b_,_ in TALK:   # whoever speaks, moves
+    o=pinky if who=="pinky" else toast if who==WHO else None
+    if o is None or (o is pinky and bid=="reveal"): continue
+    amp=.055 if o is pinky else .075
+    key(o,a,"rotation_euler",(0,0,0))
+    for i,f in enumerate(range(a+3,b_-2,5)): key(o,f,"rotation_euler",(-.05 if i%2 else .02,(-1)**i*amp*(1 if i%3 else .4),0))
+    key(o,b_,"rotation_euler",(0,0,0))
 for o,dz in pops:
     z=o.location.copy(); pop_=g0+int((g1-g0)*.72)
     for f,d in ((1,0),(pop_,0),(pop_+6,dz*1.8),(pop_+12,dz*.85),(pop_+16,dz)): key(o,f,"location",z+Vector((0,0,d)))
@@ -393,7 +422,8 @@ def shot(f,pos,look,foc=None):
     key(cam,f,"location",Vector(pos)); key(target,f,"location",Vector(look)); key(focus,f,"location",Vector(foc or look))
 def near(f,pos,look,foc=None):   # shots of the characters: follow them if they're on the podium or swapped sides
     m=lambda v:(v[0]*MS,v[1]+SY,v[2]+SZ); shot(f,m(pos),m(look),m(foc or look))
-if KIND=="cups":
+if NEW: pass
+elif KIND=="cups":
     WIDE=((0,-21,6.4),(0,0,2.9),(0,-.6,1.5)); PUSH=((0,-18.8,5.8),(0,0,2.8),(0,-.6,1.4)); TH=((0,-17.5,7.4),(0,-.4,1.9),(0,-.9,1)); TH2=((0,-16.6,7.2),(0,-.4,1.8),(0,-.9,1)); RV=((T["answer"]-1)*2.25,)
     REV=((RV[0]*.9,-14,4.2),(RV[0]*.7,-.6,1.7),(RV[0],-.9,.6)); REV2=((RV[0]*.6,-13.4,3.9),(RV[0]*.75,-.6,1.6),(RV[0],-.9,.6))
 elif KIND=="spot":
@@ -405,7 +435,8 @@ else:
     REV=((-3,-17,4.6),(0,-.5,4.3),(0,-.3,4)); REV2=((-2.2,-16,4.4),(-.2,-.5,4.2),(0,-.3,4))
 # four different openings, so no two videos in a day start on the same picture
 hm=h0+max(20,(h1-h0)//2)
-if CAM==0:
+if SAGA: pass
+elif CAM==0:
     near(1,(5,-13,2.6),(1.5,-1,3),(1.8,-2,1.5)); near(12,(4,-13.5,3),(1.2,-.8,3.1),(1.6,-1.5,2)); near(h1-20,(2.5,-14,3.8),(1.2,0,3.4),(1.2,0,3.4))
 elif CAM==1:
     near(1,(2.6,-7.6,1.5),(2,-2.3,1.55),(2,-2.9,1.2)); near(hm,(3.4,-9.5,1.8),(1.9,-2.3,1.7),(2,-2.9,1.2)); near(h1-20,(4,-11.5,2.4),(1.4,-2,2.1),(2,-2.7,1.2))
@@ -413,18 +444,43 @@ elif CAM==2:
     near(1,(-4.6,-8.6,2.2),(-1.9,-2.3,1.8),(-2,-2.6,1.6)); near(hm-6,(-4,-8.4,2.1),(-1.7,-2.3,1.8),(-2,-2.6,1.6)); near(hm+5,(1.2,-8.4,1.7),(2,-2.3,1.6),(2,-2.9,1.2)); near(h1-20,(2,-9,1.9),(1.9,-2.3,1.6),(2,-2.9,1.2))
 else:
     shot(1,(6*MS,-15,10.5),(0,-1,2.4),(0,-2,1.4)); shot(h1-20,(-3*MS,-17,7.5),(0,-1,3.2),(0,-1.5,2.6))
-near(s0+6,(0,-14,3.2),(0,-2.5,2),(0,-3.2,.6)); near(s1-20,(-1,-13,3),(-.3,-2.5,1.9),(0,-3.2,.6)); near(s1-8,(-5,-10,2.2),(-1.8,-2.3,1.7),(-2,-2.5,1.5))
-shot(ru0+14,*WIDE); shot(ru1,*PUSH); shot(th0+14,*TH); shot(th1,*TH2); shot(p0+14,*WIDE); shot(p1,*PUSH)
-shot(drop+14,*REV); shot(count,*REV2); shot(burst+16,(1.5,-21.5,WIDE[0][2]+.1),WIDE[1],WIDE[2]); shot(B["lesson"][1],(.5,-20,WIDE[0][2]-.1),WIDE[1],WIDE[2])
-near(g0+14,(3.6,-11,2.5),(1.8,-2.2,1.8),(2,-2.9,1)); near(g1-6,(3,-10.5,2.4),(1.8,-2.2,1.9),(2,-2.9,1))
-shot(B["cta"][0]+16,*WIDE); shot(N,*PUSH)
+if not SAGA: near(s0+6,(0,-14,3.2),(0,-2.5,2),(0,-3.2,.6)); near(s1-20,(-1,-13,3),(-.3,-2.5,1.9),(0,-3.2,.6)); near(s1-8,(-5,-10,2.2),(-1.8,-2.3,1.7),(-2,-2.5,1.5))
+shot(ru0+(2 if SAGA else 14),*WIDE); shot(ru1,*PUSH); shot(th0+14,*TH); shot(th1,*TH2); shot(p0+14,*WIDE); shot(p1,*PUSH)
+shot(drop+14,*REV); shot(count,*REV2); shot(burst+16,(1.5,WIDE[0][1]-.5,WIDE[0][2]+.1),WIDE[1],WIDE[2]); shot(B["lesson"][0 if SAGA else 1]-(.6 if SAGA else 0),(.5,WIDE[0][1]+1,WIDE[0][2]-.1),WIDE[1],WIDE[2])
+if not SAGA: near(g0+14,(3.6,-11,2.5),(1.8,-2.2,1.8),(2,-2.9,1)); near(g1-6,(3,-10.5,2.4),(1.8,-2.2,1.9),(2,-2.9,1))
+CUTS=[]
+if SAGA:   # story beats are cut like a film: each line gets its own shot
+    VIEW={"pinky":[((-4.5,-9.2,2.2),(-1.9,-2.3,1.8)),((-.9,-8.8,1.5),(-1.95,-2.3,1.85)),((-3,-10.5,3.2),(-1.7,-2.3,1.6))],
+     "rival":[((3.9,-9.4,2.1),(1.9,-2.3,1.5)),((1.0,-8.4,1.3),(1.95,-2.3,1.5)),((3.2,-10.6,3.3),(1.7,-2.3,1.3))],
+     "wide":[((1.2,-14,3.0),(0,-2.4,2.0)),((-1.4,-13.4,2.6),(0,-2.4,1.9))],"prize":[((.8,-8.0,1.7),(0,-2.9,.8)),((-.7,-7.6,1.5),(0,-2.9,.8))]}
+    seen_={}
+    def cutto(f,g,v):
+        if v=="board": a=WIDE; b_=PUSH
+        else:
+            i=seen_.get(v,(int(T.get("ep",0))+len(v))%2); seen_[v]=i+1; pos,look=VIEW[v][i%len(VIEW[v])]
+            m=lambda q:(q[0]*MS,q[1]+SY,q[2]+SZ); a=(m(pos),m(look),m(look)); p2=tuple(q*.9+w*.1 for q,w in zip(pos,look)); b_=(m(p2),m(look),m(look))
+        shot(f-.5 if f>1 else 1,*a); shot(g-.6,*b_); CUTS.append(f)
+    for i,(bid,who,a,b_,v) in enumerate(TALK):
+        if bid not in("hook","stakes","lesson","gag"): continue
+        nxt=TALK[i+1][2] if i+1<len(TALK) and TALK[i+1][0]==bid else {"hook":s0,"stakes":ru0,"lesson":g0,"gag":B["cta"][0]}[bid]
+        st0={"hook":1,"stakes":s0,"lesson":B["lesson"][0],"gag":g0}[bid] if i==0 or TALK[i-1][0]!=bid else a
+        cutto(st0,nxt,v or ("pinky" if who=="pinky" else "rival" if who==WHO else "wide"))
+    shot(ru0-.5,*WIDE); CUTS.append(ru0); f=B["cta"][0]; shot(f-.5,*WIDE); shot(N,*PUSH); CUTS.append(f)
+else: shot(B["cta"][0]+16,*WIDE); shot(N,*PUSH)
 
 for loc,en,sz,col,look in (((-7,-8,11),1600,2.2,KEYC,(0,-1,2)),((9,-7,4),300,6,(.72,.8,1),(0,0,3)),((6,3,9),900,1.5,(1,.45,.7) if THEME in("parlour","night") else (1,.9,.8),(0,-1,3)),((-7,3,6),600,1.5,(.5,.65,1),(0,-1,2)),((0,3,12),900,4,(1,.6,.75) if THEME=="parlour" else KEYC,(0,9,6))):
     L=bpy.data.lights.new("a","AREA"); L.energy=en; L.size=sz; L.color=col
     o=bpy.data.objects.new("a",L); S.collection.objects.link(o); o.location=loc
     o.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat("-Z","Y").to_euler()
+    LAMPS=globals().get("LAMPS",[]); LAMPS.append(L)
 S.world=bpy.data.worlds.new("w"); S.world.use_nodes=True
 bg=S.world.node_tree.nodes["Background"]; bg.inputs[0].default_value=lin(WORLD); bg.inputs[1].default_value=WS
+if T.get("blackout"):   # the lights go out just before the last line of the story
+    q=[x for x in TALK if x[0]=="gag"][-1]; DARK_T.append((q[2]-8,B["cta"][0]-1))
+for a,b_ in DARK_T:
+    for o_,path,v in [(L,"energy",L.energy) for L in LAMPS]+[(bg.inputs[1],"default_value",WS)]:
+        for f,k in ((a-3,1),(a,.035),(b_-3,.035),(b_,1)): setattr(o_,path,v*k); o_.keyframe_insert(path,frame=f)
+        setattr(o_,path,v)
 S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure={"parlour":.15,"night":.25,"kitchen":-.05,"garden":-.2,"beach":-.3,"snow":-.2}[THEME]
 
 R=S.render; R.engine="CYCLES"; C=S.cycles
@@ -453,6 +509,7 @@ else:
         import shutil
         pop=g0+int((g1-g0)*.72); L0=B["lesson"][0]; C0=B["cta"][0]
         fast=[(1,32),(s0-2,s0+30),(s1-20,ru0+16),(ru1-2,th0+16),(th1-2,p0+16),*([(th0,p0+4)] if KIND=='cups' else []),(r0-2,count+4),(burst-2,burst+46),(L0-2,L0+16),(g0-2,g0+46),(pop-2,pop+18),(C0-2,C0+18)]
+        if SAGA: fast=[(1,3),(ru1-2,th0+16),(th1-2,p0+16),*([(th0,p0+4)] if KIND=='cups' else []),(r0-2,count+4),(burst-2,burst+46),(pop-2,pop+18)]+[(c,c+1) for c in CUTS]+[(a-4,a+2) for a,b in DARK_T]
         full=lambda f: any(a<=f<=b for a,b in fast)
         last=None; drawn=0
         for f in todo:

@@ -1,0 +1,127 @@
+{
+ "title": "Pinky finds the Grey King",
+ "caption": "He's been hiding in the dark for months. Lights Out, chapter 7. One move wins it: A, B or C?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "night",
+  "foe": "king",
+  "stake": "crown",
+  "mirror": false,
+  "cam": 0,
+  "music": 2
+ },
+ "kind": "chess",
+ "fen": "5k2/2Q5/4P3/8/p6p/5P2/1KR5/8",
+ "move": "c7f7",
+ "options": [
+  "e7",
+  "f7",
+  "f4"
+ ],
+ "answer": "B",
+ "king_known": true,
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "king",
+     "You shouldn't have come down here, little horse."
+    ],
+    [
+     "pinky",
+     "You turned off the lights."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "king",
+     "Nobody had played me in eleven years. If nobody plays a game, let it go dark."
+    ],
+    [
+     "pinky",
+     "Then play me."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "We're pink. The queen can win it in one move."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "king",
+     "Three ways to chase me. Two of them let me walk away."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Which one is it? A, B, or C?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "B! Checkmate. The little pawn's protecting her."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "king",
+     "Nobody ever stayed long enough to beat me."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "You can come home now. Just turn the lights back on."
+    ],
+    [
+     "king",
+     "I only turned off one, Pinky. Who turned off the rest?"
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

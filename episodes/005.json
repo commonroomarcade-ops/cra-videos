@@ -1,8 +1,15 @@
 {
- "voice": "af_heart",
- "speed": 1.02,
- "title": "Why does a toaster want cake? (Part 3)",
- "caption": "The final game, and the truth about the cake. Part 3 of 3.\n\nPlay with your friends at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "title": "The toaster finally tells the truth",
+ "caption": "Crumbs has one secret left. Then somebody turns out the lights. Which column wins for pink?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "night",
+  "foe": "toaster",
+  "stake": "cake",
+  "mirror": true,
+  "cam": 2,
+  "music": 2
+ },
+ "kind": "drop",
  "board": [
   "PD",
   "",
@@ -50,68 +57,118 @@
    1
   ]
  ],
+ "blackout": true,
  "beats": [
   {
    "id": "hook",
-   "say": "If the toaster loses this one, it has to tell the truth about the cake.",
-   "cap": "If it loses, it has to tell the truth.",
-   "pad": 0.15
-  },
-  {
-   "id": "stakes",
-   "say": "Because why would a toaster want cake? It can't even eat.",
-   "cap": "Why does a toaster want cake?",
+   "lines": [
+    [
+     "crumbs",
+     "Fine. You want the truth about the cake?"
+    ],
+    [
+     "pinky",
+     "Crumbs, you're a toaster. You can't even eat cake."
+    ]
+   ],
    "pad": 0.2
   },
   {
+   "id": "stakes",
+   "lines": [
+    [
+     "crumbs",
+     "Beat me, and I'll tell you. Lose, and you never ask again."
+    ],
+    [
+     "pinky",
+     "Deal.",
+     "prize"
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
    "id": "rules",
-   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
-   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "lines": [
+    [
+     "pinky",
+     "Four in a row. We're pink."
+    ]
+   ],
    "pad": 0.3
   },
   {
    "id": "threat",
-   "say": "The toaster needs the gap in column six.",
-   "cap": "The toaster needs the gap in column 6.",
+   "lines": [
+    [
+     "crumbs",
+     "I only need column six, and we forget this ever happened."
+    ]
+   ],
    "pad": 0.3
   },
   {
    "id": "puzzle",
-   "say": "One move wins it for pink. Final game. Five seconds.",
-   "cap": "One move wins the final. Which column?",
+   "lines": [
+    [
+     "pinky",
+     "But one move wins it for us. Can you see it?"
+    ]
+   ],
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "Column two! Four, up the diagonal.",
-   "cap": "Column 2! Four up the diagonal.",
-   "pad": 0.8
+   "lines": [
+    [
+     "pinky",
+     "Column two! All the way up."
+    ]
+   ],
+   "pad": 0.7
   },
   {
    "id": "lesson",
-   "say": "Always check the empty columns.",
-   "cap": "Always check the empty columns.",
-   "pad": 0.4
+   "lines": [
+    [
+     "crumbs",
+     "Every party I ever saw had a cake. I thought if I brought one, somebody might invite me."
+    ]
+   ],
+   "pad": 0.3
   },
   {
    "id": "gag",
-   "say": "So it confesses. It's never been to a party, and thought you had to bring a cake. Pinky cuts two slices.",
-   "cap": "It just wanted to be invited. Pinky cuts two slices.",
-   "pad": 0.4
+   "lines": [
+    [
+     "pinky",
+     "Oh, Crumbs. You were always invited."
+    ],
+    [
+     "crumbs",
+     "Pinky? Who turned off the lights?",
+     "wide",
+     0.5
+    ],
+    [
+     "king",
+     "I did.",
+     "wide"
+    ]
+   ],
+   "pad": 0.35
   },
   {
    "id": "cta",
-   "say": "There's room for your friends too, at common room arcade dot com.",
-   "cap": "Bring your friends. commonroomarcade.com",
-   "pad": 0.9
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
   }
- ],
- "look": {
-  "theme": "night",
-  "foe": "toaster",
-  "stake": "cake",
-  "mirror": true,
-  "cam": 2,
-  "music": 2
- }
+ ]
 }

@@ -1,0 +1,140 @@
+{
+ "title": "The kettle who sees the future",
+ "caption": "Madame Steam knows who painted Pinky. First, fix her sum. Lights Out, chapter 4. Move one match.\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "parlour",
+  "foe": "kettle",
+  "stake": "paint",
+  "mirror": true,
+  "cam": 2,
+  "music": 2
+ },
+ "kind": "matches",
+ "equation": [
+  "8",
+  "+",
+  "7",
+  "3"
+ ],
+ "move": [
+  [
+   "B",
+   "a"
+  ],
+  [
+   "C",
+   "f"
+  ]
+ ],
+ "answer": "8+1=9",
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "steam",
+     "The spirits tell me you've lost a king."
+    ],
+    [
+     "pinky",
+     "The spirits, or the duck?"
+    ],
+    [
+     "steam",
+     "...The duck."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "Somebody wrote a note about me. Don't trust the horse. Who was it?"
+    ],
+    [
+     "steam",
+     "Mend my broken sum, darling, and the steam will speak."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "It's made of matches. We can move just one."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "steam",
+     "Eight plus seven is three? Even I can't see a future in that."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "One match fixes it. Which one would you move?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "The top of the seven! Eight plus one is nine."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "steam",
+     "I see him now. He wrote it because he was ashamed."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "Ashamed of what?"
+    ],
+    [
+     "steam",
+     "Of the paint, darling. You weren't always pink.",
+     "prize"
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

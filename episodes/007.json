@@ -1,74 +1,133 @@
 {
- "voice": "bf_emma",
- "speed": 1.02,
- "title": "One of these clocks is lying",
- "caption": "Eleven clocks agree. One is lying. Which number, 1 to 12?\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #animation #oddoneout",
+ "title": "Tock forgot one minute",
+ "caption": "Tock remembers every second of his life, except one. Lights Out, chapter 2. What changed on the shelf?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
  "look": {
   "theme": "kitchen",
   "foe": "clock",
-  "stake": "donut",
+  "stake": "note",
   "mirror": true,
   "cam": 1,
   "music": 3
  },
- "kind": "spot",
- "items": "clocks",
- "answer": 7,
- "guess": 3,
+ "kind": "memory",
+ "items": [
+  "duck",
+  "mug",
+  "books",
+  "die",
+  "crown",
+  "cactus",
+  "ball",
+  "tree",
+  "key"
+ ],
+ "swap": "candle",
+ "answer": 4,
+ "note": "3:07",
  "beats": [
   {
    "id": "hook",
-   "say": "Somebody in this kitchen is lying about the time.",
-   "cap": "Someone here is lying about the time.",
-   "pad": 0.15
-  },
-  {
-   "id": "stakes",
-   "say": "If Pinky finds out who, there's a doughnut in it. If not, it's early mornings forever.",
-   "cap": "Find the liar, win the doughnut.",
+   "lines": [
+    [
+     "tock",
+     "I remember every second of my life. Except one."
+    ],
+    [
+     "pinky",
+     "Seven minutes past three."
+    ]
+   ],
    "pad": 0.2
   },
   {
+   "id": "stakes",
+   "lines": [
+    [
+     "tock",
+     "It went dark. When the lights came back, something on my shelf had changed, and I can't work out what!"
+    ],
+    [
+     "pinky",
+     "Then show me, Tock. Exactly as it was."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
    "id": "rules",
-   "say": "Twelve little clocks. Eleven agree, and one is different.",
-   "cap": "12 clocks. 11 agree. One doesn't.",
-   "pad": 0.3
+   "lines": [
+    [
+     "pinky",
+     "Nine things. Remember them with me."
+    ]
+   ],
+   "pad": 2.6
   },
   {
    "id": "threat",
-   "say": "The big clock blames number four. The big clock is very nervous.",
-   "cap": "The big clock blames number 4.",
-   "pad": 0.3
+   "lines": [
+    [
+     "tock",
+     "And then it went dark. Like this."
+    ]
+   ],
+   "pad": 2.4
   },
   {
    "id": "puzzle",
-   "say": "It isn't number four. So who is it? You've got five seconds.",
-   "cap": "It isn't number 4. Who is it?",
+   "lines": [
+    [
+     "pinky",
+     "Something's different. Which number?"
+    ]
+   ],
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "Number eight! It says nine o'clock. Everyone else says three.",
-   "cap": "Number 8! Nine o'clock, not three.",
-   "pad": 0.8
+   "lines": [
+    [
+     "pinky",
+     "Number five! The crown's gone. Somebody left a candle."
+    ]
+   ],
+   "pad": 0.7
   },
   {
    "id": "lesson",
-   "say": "Don't read every clock. Look for the shape that breaks the pattern.",
-   "cap": "Look for what breaks the pattern.",
-   "pad": 0.4
+   "lines": [
+    [
+     "tock",
+     "The crown. Oh no. That was his. That was the king's."
+    ]
+   ],
+   "pad": 0.3
   },
   {
    "id": "gag",
-   "say": "The big clock confesses. It put number eight up to it, because it wanted a lie-in.",
-   "cap": "It just wanted a lie-in.",
-   "pad": 0.4
+   "lines": [
+    [
+     "pinky",
+     "We haven't got a king, Tock. That's why nobody plays chess here."
+    ],
+    [
+     "tock",
+     "We used to. You just don't remember him.",
+     null
+    ]
+   ],
+   "pad": 0.35
   },
   {
    "id": "cta",
-   "say": "Three free puzzles, at common room arcade dot com.",
-   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
-   "pad": 0.9
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
   }
  ]
 }

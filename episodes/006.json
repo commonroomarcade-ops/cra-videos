@@ -1,12 +1,10 @@
 {
- "voice": "bm_george",
- "speed": 1.02,
- "title": "This duck hid the ball. Which cup?",
- "caption": "The duck swears it isn't cheating. Which cup is the ball under: 1, 2 or 3?\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #animation #shellgame",
+ "title": "The duck was selling torches",
+ "caption": "The games are turning grey, and the Admiral knows why. Lights Out, chapter 1. Which cup?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
  "look": {
   "theme": "beach",
   "foe": "duck",
-  "stake": "icecream",
+  "stake": "photo",
   "mirror": false,
   "cam": 3,
   "music": 1
@@ -43,58 +41,108 @@
  "beats": [
   {
    "id": "hook",
-   "say": "Never play cups with a duck. They've been hiding things under their wings for years.",
-   "cap": "Never play cups with a duck.",
-   "pad": 0.15
-  },
-  {
-   "id": "stakes",
-   "say": "Pinky just wanted an ice cream. Now it's the prize, and it's melting.",
-   "cap": "The prize is melting.",
+   "lines": [
+    [
+     "pinky",
+     "At seven minutes past three, every light in the arcade went out. One duck was selling torches."
+    ],
+    [
+     "admiral",
+     "Coincidence."
+    ]
+   ],
    "pad": 0.2
   },
   {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "The games are going grey, Admiral. The cups went last night."
+    ],
+    [
+     "admiral",
+     "So win them back. Find the ball, and I'll tell you who paid me to keep quiet."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
    "id": "rules",
-   "say": "One ball, three cups. Watch this one, and don't look away.",
-   "cap": "Watch this cup. Don't look away.",
-   "pad": 1.0
+   "lines": [
+    [
+     "pinky",
+     "Watch this cup with me. Don't look away."
+    ]
+   ],
+   "pad": 0.9
   },
   {
    "id": "threat",
-   "say": "Here we go. Round, and round, and no blinking. The duck is humming. That's a distraction.",
-   "cap": "No blinking. The humming is a distraction.",
-   "pad": 2.6
+   "lines": [
+    [
+     "admiral",
+     "Round they go. Lovely evening, isn't it? Is that a ghost behind you?"
+    ]
+   ],
+   "pad": 1.6
   },
   {
    "id": "puzzle",
-   "say": "Stop! Cup one, two, or three? You've got five seconds.",
-   "cap": "Stop! Which cup has the ball?",
+   "lines": [
+    [
+     "pinky",
+     "Nice try. Cup one, two, or three?"
+    ]
+   ],
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "It's cup one! There it is.",
-   "cap": "Cup 1! There it is.",
-   "pad": 0.8
+   "lines": [
+    [
+     "pinky",
+     "Cup one! Look, the colour's coming back."
+    ]
+   ],
+   "pad": 0.7
   },
   {
    "id": "lesson",
-   "say": "Trick is, follow one cup and ignore the rest.",
-   "cap": "Follow one cup. Ignore the rest.",
-   "pad": 0.4
+   "lines": [
+    [
+     "admiral",
+     "Fine. I never saw a face. But they paid me with this."
+    ]
+   ],
+   "pad": 0.3
   },
   {
    "id": "gag",
-   "say": "The duck says it was a warm-up round. It has already eaten the ice cream.",
-   "cap": "\"Warm-up round.\" The ice cream is gone.",
-   "pad": 0.4
+   "lines": [
+    [
+     "pinky",
+     "It's the corner of an old photograph.",
+     "prize"
+    ],
+    [
+     "pinky",
+     "And somebody in it is painted pink.",
+     "pinky"
+    ]
+   ],
+   "pad": 0.35
   },
   {
    "id": "cta",
-   "say": "Three free puzzles, at common room arcade dot com.",
-   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
-   "pad": 0.9
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
   }
- ],
- "eaten": true
+ ]
 }

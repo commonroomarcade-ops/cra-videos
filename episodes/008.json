@@ -1,117 +1,143 @@
 {
- "voice": "af_heart",
- "speed": 1.02,
- "title": "The snowman's New Year's resolution",
- "caption": "New year, new rival, same trouble. Which column wins for pink? 1 to 7.\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
- "board": [
-  "P",
-  "DP",
-  "PD",
-  "DPD",
-  "DPP",
-  "PDD",
-  ""
- ],
- "answer": 5,
- "threat": 4,
- "line": [
-  [
-   2,
-   0
-  ],
-  [
-   3,
-   1
-  ],
-  [
-   4,
-   2
-  ],
-  [
-   5,
-   3
-  ]
- ],
- "threat_line": [
-  [
-   1,
-   0
-  ],
-  [
-   2,
-   1
-  ],
-  [
-   3,
-   2
-  ],
-  [
-   4,
-   3
-  ]
+ "title": "The snowman who forgot everything",
+ "caption": "Mr Frost saw it all. Then he melted. Lights Out, chapter 3. Only one sign is true. Which door?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "snow",
+  "foe": "snowman",
+  "stake": "key",
+  "mirror": false,
+  "cam": 0,
+  "music": 0
+ },
+ "kind": "doors",
+ "true_count": 1,
+ "answer": 1,
+ "signs": [
+  {
+   "text": "The note\nis in here",
+   "claim": [
+    "in",
+    0
+   ]
+  },
+  {
+   "text": "The note is\nnot in here",
+   "claim": [
+    "not",
+    1
+   ]
+  },
+  {
+   "text": "The note is\nnot behind\ndoor one",
+   "claim": [
+    "not",
+    0
+   ]
+  }
  ],
  "beats": [
   {
    "id": "hook",
-   "say": "This snowman has one New Year's resolution. Stop losing to a horse.",
-   "cap": "Resolution: stop losing to a horse.",
-   "pad": 0.15
-  },
-  {
-   "id": "stakes",
-   "say": "Pinky is a chess piece, not a horse. The snowman says that's exactly what a horse would say.",
-   "cap": "\"That's what a horse would say.\"",
+   "lines": [
+    [
+     "frost",
+     "Hello! We've never met."
+    ],
+    [
+     "pinky",
+     "We've met nine times, Mr Frost. You keep melting."
+    ]
+   ],
    "pad": 0.2
   },
   {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "You were in the freezer when the king vanished. What did you see?"
+    ],
+    [
+     "frost",
+     "I wrote it all down, and hid it behind a door. Then I forgot which one."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
    "id": "rules",
-   "say": "You're pink. Four in a row wins: across, up, or diagonally.",
-   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "lines": [
+    [
+     "pinky",
+     "Three signs. Only one of them is true."
+    ]
+   ],
    "pad": 0.3
   },
   {
    "id": "threat",
-   "say": "The snowman has built a sneaky diagonal, and column five finishes it.",
-   "cap": "A sneaky diagonal! It wants column 5.",
+   "lines": [
+    [
+     "pinky",
+     "Door one says it's here. Two says it isn't here. Three says it isn't behind door one."
+    ]
+   ],
    "pad": 0.3
   },
   {
    "id": "puzzle",
-   "say": "Now look right beside it. Where does pink win? You've got five seconds.",
-   "cap": "Look right beside it. Where does pink win?",
+   "lines": [
+    [
+     "pinky",
+     "So which door is it?"
+    ]
+   ],
    "pad": 5.2
   },
   {
    "id": "reveal",
-   "say": "Column six! Four, climbing up to the right.",
-   "cap": "Column 6! Four up the diagonal.",
-   "pad": 0.8
+   "lines": [
+    [
+     "pinky",
+     "Door two! Then only the last sign is true."
+    ]
+   ],
+   "pad": 0.7
   },
   {
    "id": "lesson",
-   "say": "When they build a diagonal, check for yours next door.",
-   "cap": "They built a diagonal? Check for yours.",
-   "pad": 0.4
+   "lines": [
+    [
+     "frost",
+     "That's my handwriting! It says, don't trust the horse."
+    ]
+   ],
+   "pad": 0.3
   },
   {
    "id": "gag",
-   "say": "The snowman takes it well. It says it's having a complete meltdown.",
-   "cap": "It's having a complete meltdown.",
-   "pad": 0.4
+   "lines": [
+    [
+     "pinky",
+     "But I'm the only horse here."
+    ],
+    [
+     "frost",
+     "Hello! We've never met."
+    ]
+   ],
+   "pad": 0.35
   },
   {
    "id": "cta",
-   "say": "Three free puzzles, at common room arcade dot com.",
-   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
-   "pad": 0.9
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
   }
- ],
- "look": {
-  "theme": "snow",
-  "foe": "snowman",
-  "stake": "crown",
-  "mirror": false,
-  "cam": 1,
-  "music": 0
- }
+ ]
 }
