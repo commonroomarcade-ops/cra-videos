@@ -1,7 +1,3 @@
-# Lights Out, chapters so far 1798597783
-set -e
-modal deploy modal_app.py
-python -c "
-import modal
-f=modal.Function.from_name('cra-videos','make')
-for n in ('005','006','007','008','009','010','011','012'): print(n,f.spawn(n).object_id)"
+# collect 1798599575
+modal volume get cra-out state.json s.json --force; cat s.json; echo
+for n in 005 006 007; do modal volume get cra-out $n.mp4 $n.mp4 --force || continue; gh release upload ep-$n $n.mp4 --clobber || gh release create ep-$n $n.mp4 --title "Episode $n" --notes ''; done
