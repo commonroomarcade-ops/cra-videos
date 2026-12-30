@@ -53,7 +53,7 @@ def run_all(todo,render,wait=60):
                 out[n]=f"failed: {e}"; print(n,"try",k+1,out[n],flush=True)
                 if k<TRIES-1: time.sleep(wait*(k+1))
     return out
-@app.function(schedule=modal.Cron("0 2,5 * * *"),volumes={"/out":vol},timeout=21600)      # 05:00 only picks up what 02:00 missed
+@app.function(schedule=modal.Cron("0 6,7 * * *"),volumes={"/out":vol},timeout=21600)      # 05:00 only picks up what 02:00 missed
 def daily(extra:int=0):
     names=[p.stem for p in sorted(pathlib.Path("/app/episodes").glob("*.json"))]; vol.reload(); st=load()
     todo=pick(st,names,{p.stem for p in OUT.glob("[0-9][0-9][0-9].mp4")},time.strftime("%Y-%m-%d"),extra)

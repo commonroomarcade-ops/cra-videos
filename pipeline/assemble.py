@@ -64,19 +64,31 @@ def draw(text,t0,t1,size,y,color="white",box=None):
     global n
     fn=f"build/c{n}.txt"; n+=1; open(fn,"w").write(text)
     filters.append(f"drawtext=fontfile={F}:textfile={fn}:expansion=none:fontsize={size}:fontcolor={color}:box=1:boxcolor={box}:boxborderw=22:x=(w-tw)/2:y={y}:enable='between(t,{t0:.3f},{t1:.3f})'")
+ASS=[]
+def words(text,t0,t1,until):
+    """Captions one word at a time: a short phrase builds up as it is spoken, with the current word in pink."""
+    ph=[[]]
+    for w in text.split():
+        q=ph[-1]
+        if q and (len(q)==4 or len(" ".join(q+[w]))>19 or q[-1][-1] in ".,?!:;"): ph.append([]); q=ph[-1]
+        q.append(w)
+    for i in range(len(ph)-1,0,-1):      # no lonely little word at the end of a sentence
+        if len(ph[i])==1 and len(ph[i][0])<5 and ph[i-1][-1][-1] not in ".?!" and len(" ".join(ph[i-1]+ph[i]))<=23: ph[i-1]+=ph.pop(i)
+    al=[w for q in ph for w in q]; wt=[len(w)+2+(4 if w[-1] in ".?!" else 2 if w[-1] in ",;:" else 0) for w in al]; T=[t0]
+    for x in wt: T.append(T[-1]+(t1-t0)*x/sum(wt))
+    f=lambda t: f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"; k=0
+    for q in ph:
+        for i in range(len(q)):
+            end=T[k+1] if k+1<len(al) else until
+            ASS.append(f"Dialogue: 0,{f(T[k])},{f(end)},W,,0,0,0,,"+" ".join("{\\c&HFFFFFF&\\alpha&H00&}"+w if j<i else "{\\alpha&H00&\\c&HAF7BFF&}"+w if j==i else "{\\c&HFFFFFF&\\alpha&H8C&}"+w for j,w in enumerate(q))); k+=1
 TAG={"pinky":("PINKY","0xC2185B"),"crumbs":("CRUMBS","0x54606E"),"admiral":("THE ADMIRAL","0xB26B00"),"tock":("TOCK","0x14807A"),"prickle":("PRICKLE","0x2F7D43"),"steam":("MADAME STEAM","0xB3262B"),"frost":("MR FROST","0x3A6EA5"),"king":("???","0x2B2D36")}
 for b in T["beats"]:
     if "lines" in b and "cap" not in b:      # full subtitles, coloured by who is speaking
         for i,l in enumerate(b["lines"]):
             nm,col=TAG[l["who"]]; nxt=b["lines"][i+1]["start"] if i+1<len(b["lines"]) else min(b["end"],l["end"]+.5)
             if l["who"]=="king" and T.get("king_known"): nm="THE GREY KING"
-            rows=wrap(l["text"],25); gs=[rows[j:j+2] for j in range(0,len(rows),2)]; tot=sum(len(" ".join(g)) for g in gs); t=l["start"]
-            tag=b["id"] in("hook","stakes","lesson","gag"); y0=178 if tag else 125
-            if tag: draw(nm,l["start"],nxt,38,100,"white",col+"@1.0")
-            for g in gs:
-                d=(nxt-l["start"])*len(" ".join(g))/tot
-                for j,line in enumerate(g): draw(line,t,t+d,62,y0+j*102,"0x1B1720","0xFFFFFF@0.95")
-                t+=d
+            if b["id"] in("hook","stakes","lesson","gag"): draw(nm,l["start"],nxt,38,100,"white",col+"@1.0")
+            words(l["text"],l["start"],l["end"],nxt)
         continue
     big=b["id"]=="hook"; lines=wrap(b["cap"],18 if big else 25)
     groups=[lines[i:i+2] for i in range(0,len(lines),2)]; tot=sum(len(" ".join(g)) for g in groups); t=b["start"]
@@ -90,6 +102,9 @@ draw({"drop":"YOU ARE PINK","cups":"WATCH THE BALL","spot":"FIND THE ODD ONE OUT
 for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,1700 if KIND in("cups","chess") else 1560)
 draw({"drop":"Comment your column: 1 to 7","cups":"Comment your cup: 1, 2 or 3","spot":"Comment your number: 1 to 12","doors":"Comment your door: 1, 2 or 3","vault":"Comment the 3-digit code","ttt":"Comment your square: 1 to 9","matches":"Comment the fixed sum","memory":"What changed? Comment 1 to 9","chess":"Comment your move: A, B or C"}[KIND],p["start"],p["end"],36 if KIND=="drop" else 42,LOW,"0x29252A","0xFAF7EF@0.95")
 draw("Did you get it?",r["start"]+rl*.85,r["end"],48,LOW,"0x29252A","0xFAF7EF@0.95")
+if ASS:
+    open("build/words.ass","w").write("[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,Atkinson Hyperlegible,110,&H00FFFFFF,&H0020171B,&H9020171B,-1,1,9,4,8,30,30,178\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+"\n".join(ASS)+"\n")
+    filters.append("ass=build/words.ass:fontsdir=build")
 subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i","build/frames/%05d.jpg","-i","build/mix.wav",
  "-vf",",".join(filters),"-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",
  "-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],check=True)
