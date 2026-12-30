@@ -43,3 +43,5 @@ Games: `python3 tools/puzzle.py gen KIND SEED N` makes checked puzzles; paste on
 Avoid: addictive, elite, genius, unbeatable, revolutionary; claims about prizes, player numbers or features the site doesn't have; real people and brands.
 
 Previewing: bpy 4.2.0 installs with pip under Python 3.11 (`pip download bpy==4.2.0`), then `scene.py -- build/timing.json stills 1` draws eight stills. Only needed for a new set, rival or game.
+
+The workflow also commits to this repo, so always `git pull --rebase` right before pushing.
