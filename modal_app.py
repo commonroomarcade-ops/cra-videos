@@ -21,7 +21,7 @@ def make(name):
     subprocess.run(["cp",f"{w}/build/reel.mp4",f"/out/{name}.mp4"],check=True)
     cost=(time.time()-t0)*RATE; print("COST",name,"quality",st["quality"],round(cost,3),flush=True); st["log"].append({"ep":name,"q":st["quality"],"cost":round(cost,3),"mins":round((time.time()-t0)/60,1),"day":time.strftime("%Y-%m-%d")})
     if cost>SHARE: st["quality"]=min(5,st["quality"]+1)
-    elif cost<SHARE*.5: st["quality"]=max(0,st["quality"]-1)
+    elif cost<SHARE*.72: st["quality"]=max(0,st["quality"]-1)
     sp.write_text(json.dumps(st)); vol.commit(); return st["log"][-1]
 @app.function(schedule=modal.Cron("0 2 * * *"),volumes={"/out":vol},timeout=21600)
 def daily():

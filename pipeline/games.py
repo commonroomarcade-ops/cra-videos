@@ -95,7 +95,7 @@ elif KIND=="memory":
         if w=="trophy": return [cyl((x,y,z+.12),.34,.22,INK,(0,0,0)),cyl((x,y,z+.36),.08,.3,GOLD,(0,0,0)),cone((x,y,z+.82),.2,.46,.65,GOLD)]+[torus((x+d_*.46,y,z+.85),.18,.05,GOLD) for d_ in (-1,1)]
         if w=="photo": return [cube((x,y,z+.55),(1.1,.1,1.1),GOLD,.04),cube((x,y-.06,z+.55),(.9,.04,.9),m("BFE0D2"),0),ball((x,y-.08,z+.45),.2,PINK,(1,.2,1.3))]
         return [torus((x-.25,y,z+.55),.24,.07,GOLD),cube((x+.25,y,z+.55),(.7,.1,.12),GOLD,.02),cube((x+.45,y,z+.42),(.1,.1,.22),GOLD,.02),cube((x+.28,y,z+.44),(.1,.1,.18),GOLD,.02)]
-    sw=th0+int((th1-th0)*.7); DARK_T.append((th0+int((th1-th0)*.45),th1-2))
+    sw=th1-4; DARK_T.append((th0+int((th1-th0)*.45),th1-2))
     for i,w in enumerate(T["items"]):
         for q in item(w,gx(i),gz(i)-.03):
             if i==T["answer"]: show(q,1,sw)
