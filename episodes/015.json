@@ -1,0 +1,145 @@
+{
+ "title": "It was red this morning",
+ "caption": "Tock remembers everything he's ever seen. Something is changing it. Lights Out, chapter 10. Which match would you move?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "beach",
+  "foe": "clock",
+  "stake": "icecream",
+  "mirror": false,
+  "cam": 0,
+  "music": 3
+ },
+ "kind": "matches",
+ "equation": [
+  "9",
+  "-",
+  "3",
+  "7"
+ ],
+ "move": [
+  [
+   "B",
+   "c"
+  ],
+  [
+   "B",
+   "e"
+  ]
+ ],
+ "answer": "9-2=7",
+ "king_known": true,
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "tock",
+     "Nobody panic! One of my sums has gone wrong."
+    ],
+    [
+     "pinky",
+     "Maybe it was always wrong."
+    ],
+    [
+     "tock",
+     "It was right at breakfast!"
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "tock",
+     "If I can't count, I can't tell the time. And that ice cream has four minutes left."
+    ],
+    [
+     "pinky",
+     "Then we'll mend it before it melts.",
+     "prize"
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "They're only matches. We move just one."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "tock",
+     "Nine take away three is seven? I've checked it four hundred times!"
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Which match puts it right?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "The three becomes a two! Nine take away two is seven."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "tock",
+     "I never forget a thing, you know. Every sum, every second, every colour."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "Then what colour's our front door?"
+    ],
+    [
+     "tock",
+     "Grey. It's always been grey."
+    ],
+    [
+     "pinky",
+     "It was red this morning. Don't tell him."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

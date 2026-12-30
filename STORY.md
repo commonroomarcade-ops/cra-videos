@@ -32,9 +32,12 @@ Done:
 - 010 ch5: Prickle's safe holds the photograph: a chess set, and someone painting one horse pink.
 - 011 ch6: Crumbs loses on purpose to save noughts and crosses. A warm lantern: the king is still here.
 - 012 ch7: The Grey King. Nobody had played him in eleven years, so he turned off one lamp. Only one. Who turned off the rest?
+- 013 ch8: A line-up of twelve ducks. The Admiral knows there are thirteen lamps, two still lit, and nobody told him.
+- 014 ch9: The king joins them, with a nine-page apology. He turned his own lamp off at the switch. The others haven't got switches.
+- 015 ch10: First sign of the Quiet. Tock, who never forgets, says the front door has always been grey. It was red that morning. Only Pinky and the viewer know.
 
 Coming, about one step per chapter. Change the order if a better idea turns up, but plant clues before using them:
-- 013 to 016: The king joins them, stiff and awkward. They count the lamps: thirteen, two lit. Everyone suspects everyone. First sign of the Quiet: something small loses its colour while they talk, and only the viewer is told.
+- 016: Everyone suspects everyone. Pinky has to decide who to tell about the door.
 - 017 to 019: Crumbs goes grey at the edges and hides it. Pinky finds out. He is saved by being played with, not by being fixed.
 - 020 to 022: The Admiral sells them out: he gave the Quiet the first lamp for a bag of bread. He is ashamed. Third and fourth lamps lit.
 - 023 to 025: Mr Frost remembers the Painter's face for ten seconds. They try to keep him cold long enough to say her name. He melts mid-word.

@@ -1,0 +1,127 @@
+{
+ "title": "Twelve ducks in a line-up",
+ "caption": "One of these ducks knows something. Lights Out, chapter 8. Which number is the odd one out?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "parlour",
+  "foe": "duck",
+  "stake": "note",
+  "mirror": false,
+  "cam": 2,
+  "music": 1
+ },
+ "kind": "spot",
+ "items": "ducks",
+ "answer": 6,
+ "guess": 3,
+ "note": "13",
+ "king_known": true,
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "admiral",
+     "It wasn't me. Look at all these ducks. It could've been any of them."
+    ],
+    [
+     "pinky",
+     "Admiral, you're the one in the party hat."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "The king only turned off one lamp. Somebody saw a duck by the others."
+    ],
+    [
+     "admiral",
+     "Then pick him out. Get it wrong, and I walk free.."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Twelve ducks. One isn't like the rest."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "admiral",
+     "I've paid them all to look innocent."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Which duck is the odd one out?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Number seven! He's facing the other way."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "admiral",
+     "My cousin. He can't look at you when he's ashamed. It runs in the family."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "admiral",
+     "Thirteen lamps, and only two still lit. Terrible business."
+    ],
+    [
+     "pinky",
+     "I never told you how many there were."
+    ],
+    [
+     "admiral",
+     "...Coincidence."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "title": "The king wrote a nine-page speech",
+ "caption": "The Grey King wants to make friends. He's brought notes. Lights Out, chapter 9. Which column wins for pink?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "garden",
+  "foe": "king",
+  "stake": "donut",
+  "mirror": true,
+  "cam": 3,
+  "music": 0
+ },
+ "kind": "drop",
+ "board": [
+  "PD",
+  "DPD",
+  "",
+  "PP",
+  "PDDD",
+  "P",
+  "DP"
+ ],
+ "answer": 2,
+ "threat": 4,
+ "line": [
+  [
+   2,
+   0
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   5,
+   0
+  ]
+ ],
+ "threat_line": [
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "king_known": true,
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "king",
+     "Dear friends. I am told that is what you are."
+    ],
+    [
+     "pinky",
+     "You don't have to make a speech."
+    ],
+    [
+     "king",
+     "There are nine pages."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "Play me instead. If you win, we'll listen to all nine."
+    ],
+    [
+     "king",
+     "And if I lose?"
+    ],
+    [
+     "pinky",
+     "You get a doughnut, and you sit with us.",
+     "prize"
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Four in a row. We're pink."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "king",
+     "Column five, and I shall begin at page one."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "We can win before he clears his throat. Which column?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Column three! Four along the bottom."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "king",
+     "I lost. And nobody left the room. How strange."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "king",
+     "It was an apology. I turned my own lamp off, at the switch."
+    ],
+    [
+     "pinky",
+     "So who switched off the others?"
+    ],
+    [
+     "king",
+     "The others haven't got switches, Pinky."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}
