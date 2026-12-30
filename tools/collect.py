@@ -1,0 +1,22 @@
+"""Runs on GitHub after a render: publish finished videos as releases, and record costs and check results. Needs modal and gh signed in."""
+import json,os,subprocess
+def run(*a,**k): return subprocess.run(a,capture_output=True,text=True,**k)
+def get(f): return run("modal","volume","get","cra-out",f,f"/tmp/{f}","--force").returncode==0
+RATE=(1.95+4*.0472+8*.008)/3600
+if not get("state.json"): raise SystemExit("could not read the render log")
+log=json.load(open("/tmp/state.json"))["log"]
+for x in log: x.setdefault("day","2026-12-29"); x.setdefault("mins",round(x["cost"]/RATE/60,1))
+json.dump(log,open("costs.json","w"),indent=0)
+C=json.load(open("checks.json")) if os.path.exists("checks.json") else {}
+last={}; [last.__setitem__(x["ep"],(i,x)) for i,x in enumerate(log)]
+for n,(i,x) in sorted(last.items()):
+    c=C.setdefault(n,{})
+    if x.get("failed"): c["problem"]=x["failed"]; c.setdefault("ok",False); continue
+    if c.get("render")==i and c.get("file"): continue
+    if not get(f"{n}.mp4"): print("no file yet for",n); continue
+    files=[f"/tmp/{n}.mp4"]+([f"/tmp/{n}.jpg"] if get(f"{n}.jpg") else [])
+    there=run("gh","release","view",f"ep-{n}").returncode==0
+    r=run("gh","release","upload",f"ep-{n}",*files,"--clobber") if there else run("gh","release","create",f"ep-{n}",*files,"--title",f"Episode {n}","--notes","")
+    if r.returncode: print("release failed",n,r.stderr[-200:]); continue
+    c.pop("problem",None); c.update({**x.get("qa",{"ok":c.get("ok",True)}),"file":True,"render":i}); print("published",n)
+json.dump(dict(sorted(C.items())),open("checks.json","w"),indent=1)

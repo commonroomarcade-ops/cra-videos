@@ -2,14 +2,16 @@ name: modal
 on:
   push:
     paths: [modal.trigger]
-  schedule:
-    - cron: "17 6 * * *"
+  schedule:      # after the 02:00 and 05:00 UTC renders; GitHub often starts these an hour late
+    - cron: "41 3 * * *"
+    - cron: "52 5 * * *"
 permissions:
   contents: write
+concurrency: cra-bot
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -21,17 +23,8 @@ jobs:
       - run: pip install -q modal
       - if: github.event_name == 'push'
         run: bash modal.trigger
-      - name: Publish finished videos
+      - name: Publish finished videos, record costs and checks
         run: |
-          modal volume ls cra-out || exit 0
-          for f in episodes/*.json; do n=$(basename $f .json)
-            gh release view ep-$n >/dev/null 2>&1 && continue
-            modal volume get cra-out $n.mp4 $n.mp4 --force 2>/dev/null && gh release create ep-$n $n.mp4 --title "Episode $n" --notes "" || true
-          done
-      - name: Record costs
-        run: |
-          modal volume get cra-out state.json /tmp/state.json --force || exit 0
-          git pull -q --rebase --autostash || true
-          python tools/costs.py /tmp/state.json
+          python tools/collect.py
           git config user.name "CRA bot"; git config user.email "bot@users.noreply.github.com"
-          git add costs.json && git diff --cached --quiet || (git commit -qm "Record render costs [skip ci]" && git push -q)
+          git add costs.json checks.json && git diff --cached --quiet || (git commit -qm "Record renders [skip ci]" && git pull -q --rebase && git push -q)

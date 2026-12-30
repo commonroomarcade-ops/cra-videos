@@ -1,0 +1,82 @@
+{
+ "003": {
+  "ok": true,
+  "secs": 37.6,
+  "mb": 27.5,
+  "db": -15.1,
+  "file": true,
+  "render": 0
+ },
+ "004": {
+  "ok": true,
+  "secs": 38.5,
+  "mb": 29.1,
+  "db": -15.0,
+  "file": true,
+  "render": 1
+ },
+ "005": {
+  "ok": true,
+  "secs": 41.7,
+  "mb": 26.9,
+  "db": -14.3,
+  "file": true,
+  "render": 11
+ },
+ "006": {
+  "ok": true,
+  "secs": 45.7,
+  "mb": 20.6,
+  "db": -15.2,
+  "file": true,
+  "render": 12
+ },
+ "007": {
+  "ok": true,
+  "secs": 43.8,
+  "mb": 21.3,
+  "db": -14.9,
+  "file": true,
+  "render": 19
+ },
+ "008": {
+  "ok": true,
+  "secs": 41.5,
+  "mb": 19.6,
+  "db": -14.8,
+  "file": true,
+  "render": 14
+ },
+ "009": {
+  "ok": true,
+  "secs": 40.0,
+  "mb": 18.8,
+  "db": -14.9,
+  "file": true,
+  "render": 15
+ },
+ "010": {
+  "ok": true,
+  "secs": 45.2,
+  "mb": 19.4,
+  "db": -14.8,
+  "file": true,
+  "render": 16
+ },
+ "011": {
+  "ok": true,
+  "secs": 45.7,
+  "mb": 19.3,
+  "db": -14.3,
+  "file": true,
+  "render": 17
+ },
+ "012": {
+  "ok": true,
+  "secs": 42.4,
+  "mb": 21.1,
+  "db": -14.8,
+  "file": true,
+  "render": 18
+ }
+}

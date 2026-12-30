@@ -1,0 +1,381 @@
+{
+ "about": "Common Room Arcade video calendar. Read only. Times are UK time.",
+ "for": "Dot and anyone else planning CRA posts",
+ "rules": [
+  "Videos hold 12:00 to 13:00, 17:00 to 18:00 and 20:00 to 21:00. Please post supplementary content outside those hours.",
+  "Don't use the same kind of puzzle as a video on the same day (see avoid).",
+  "Never post a video's answer or a later chapter's story before that video is out.",
+  "Dot owns carousels, stories and community posts. This repository only ever posts the videos below."
+ ],
+ "free_times": [
+  "07:00-11:00",
+  "14:00-16:00",
+  "21:30-23:00"
+ ],
+ "avoid": {
+  "2026-12-30": [
+   "Follow the cup",
+   "Four in a row",
+   "What changed?"
+  ],
+  "2026-12-31": [
+   "Crack the code",
+   "Move one match",
+   "Truth and lies doors"
+  ],
+  "2027-01-01": [
+   "Mate in one",
+   "Noughts and crosses",
+   "Odd one out"
+  ],
+  "2027-01-02": [
+   "Four in a row",
+   "Move one match"
+  ]
+ },
+ "videos": [
+  {
+   "id": "CRA-V005",
+   "date": "2026-12-30",
+   "title": "The toaster finally tells the truth",
+   "teaser": "Crumbs has one secret left. Then somebody turns out the lights. Which column wins for pink?",
+   "game": "Four in a row",
+   "characters": [
+    "Pinky",
+    "Crumbs"
+   ],
+   "setting": "night",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "published"
+    },
+    "instagram": {
+     "time": "12:10",
+     "state": "published"
+    },
+    "facebook": {
+     "time": "12:10",
+     "state": "verified"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "verified",
+     "url": "https://www.youtube.com/watch?v=tVw683fbAq0"
+    }
+   }
+  },
+  {
+   "id": "CRA-V006",
+   "date": "2026-12-30",
+   "title": "The duck was selling torches",
+   "teaser": "The games are turning grey, and the Admiral knows why. Lights Out, chapter 1. Which cup?",
+   "game": "Follow the cup",
+   "characters": [
+    "Pinky",
+    "The Admiral"
+   ],
+   "setting": "beach",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "17:10",
+     "state": "published"
+    },
+    "instagram": {
+     "time": "17:25",
+     "state": "published"
+    },
+    "facebook": {
+     "time": "17:40",
+     "state": "published"
+    },
+    "youtube": {
+     "time": "17:00",
+     "state": "published",
+     "url": "https://www.youtube.com/watch?v=ex5LM6DGJZI"
+    }
+   }
+  },
+  {
+   "id": "CRA-V007",
+   "date": "2026-12-30",
+   "title": "Tock forgot one minute",
+   "teaser": "Tock remembers every second of his life, except one. Lights Out, chapter 2. What changed on the shelf?",
+   "game": "What changed?",
+   "characters": [
+    "Pinky",
+    "Tock"
+   ],
+   "setting": "kitchen",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "20:10",
+     "state": "scheduled"
+    },
+    "instagram": {
+     "time": "20:25",
+     "state": "scheduled"
+    },
+    "facebook": {
+     "time": "20:40",
+     "state": "scheduled"
+    },
+    "youtube": {
+     "time": "20:00",
+     "state": "scheduled"
+    }
+   }
+  },
+  {
+   "id": "CRA-V008",
+   "date": "2026-12-31",
+   "title": "The snowman who forgot everything",
+   "teaser": "Mr Frost saw it all. Then he melted. Lights Out, chapter 3. Only one sign is true. Which door?",
+   "game": "Truth and lies doors",
+   "characters": [
+    "Pinky",
+    "Mr Frost"
+   ],
+   "setting": "snow",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "12:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "12:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V009",
+   "date": "2026-12-31",
+   "title": "The kettle who sees the future",
+   "teaser": "Madame Steam knows who painted Pinky. First, fix her sum. Lights Out, chapter 4. Move one match.",
+   "game": "Move one match",
+   "characters": [
+    "Pinky",
+    "Madame Steam"
+   ],
+   "setting": "parlour",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "17:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V010",
+   "date": "2026-12-31",
+   "title": "The cactus guarding the king's safe",
+   "teaser": "Prickle has guarded this safe for months. Can you crack it? Lights Out, chapter 5.",
+   "game": "Crack the code",
+   "characters": [
+    "Pinky",
+    "Prickle"
+   ],
+   "setting": "garden",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "20:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "20:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "20:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "20:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V011",
+   "date": "2027-01-01",
+   "title": "The toaster's plan to lose",
+   "teaser": "Somebody has to lose, and Crumbs is very good at it. Lights Out, chapter 6. Which square wins two ways?",
+   "game": "Noughts and crosses",
+   "characters": [
+    "Pinky",
+    "Crumbs"
+   ],
+   "setting": "kitchen",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "12:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "12:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V012",
+   "date": "2027-01-01",
+   "title": "Pinky finds the Grey King",
+   "teaser": "He's been hiding in the dark for months. Lights Out, chapter 7. One move wins it: A, B or C?",
+   "game": "Mate in one",
+   "characters": [
+    "Pinky",
+    "The Grey King"
+   ],
+   "setting": "night",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "17:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V013",
+   "date": "2027-01-01",
+   "title": "Twelve ducks in a line-up",
+   "teaser": "One of these ducks knows something. Lights Out, chapter 8. Which number is the odd one out?",
+   "game": "Odd one out",
+   "characters": [
+    "Pinky",
+    "The Admiral"
+   ],
+   "setting": "parlour",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "20:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "20:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "20:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "20:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V014",
+   "date": "2027-01-02",
+   "title": "The king wrote a nine-page speech",
+   "teaser": "The Grey King wants to make friends. He's brought notes. Lights Out, chapter 9. Which column wins for pink?",
+   "game": "Four in a row",
+   "characters": [
+    "Pinky",
+    "The Grey King"
+   ],
+   "setting": "garden",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "12:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "12:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V015",
+   "date": "2027-01-02",
+   "title": "It was red this morning",
+   "teaser": "Tock remembers everything he's ever seen. Something is changing it. Lights Out, chapter 10. Which match would you move?",
+   "game": "Move one match",
+   "characters": [
+    "Pinky",
+    "Tock"
+   ],
+   "setting": "beach",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "17:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:00",
+     "state": "planned"
+    }
+   }
+  }
+ ]
+}

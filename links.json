@@ -1,0 +1,10 @@
+{
+ "source": "website team's marketing brief, public links only, checked 2026-12-30",
+ "home": "https://commonroomarcade.com",
+ "browse": "https://commonroomarcade.com/browse",
+ "games": {
+  "drop": ["Four in a Row", "https://commonroomarcade.com/board/four-in-a-row"],
+  "ttt": ["Noughts & Crosses", "https://commonroomarcade.com/board/noughts-and-crosses"],
+  "chess": ["Chess", "https://commonroomarcade.com/board/chess"]
+ }
+}

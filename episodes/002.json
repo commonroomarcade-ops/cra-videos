@@ -1,16 +1,109 @@
-{"voice":"af_heart","speed":1.02,
- "board":["D","PP","DP","PD","PDDP","DD","P"],
- "answer":3,"threat":6,
- "line":[[1,0],[2,1],[3,2],[4,3]],
- "threat_line":[[3,1],[4,1],[5,1],[6,1]],
- "beats":[
-  {"id":"hook","say":"This toaster is one move away from winning, and whatever you do, don't block it.","cap":"Don't block the toaster.","pad":0.15},
-  {"id":"stakes","say":"Pinky bet the very last slice of cake on this game, against a toaster that has never, ever lost.","cap":"The last slice of cake is on the line.","pad":0.2},
-  {"id":"rules","say":"Here's how to play along. You're pink, and four in a row wins, whether it goes across, up, or diagonally.","cap":"You're PINK. Get four in a row: across, up or diagonal.","pad":0.3},
-  {"id":"threat","say":"The toaster has three in a row, and it's waiting for that empty space in column seven.","cap":"The toaster wants column 7.","pad":0.3},
-  {"id":"puzzle","say":"Blocking feels safe, but there's something much better. Which column would you play? You've got five seconds.","cap":"There's a better move. Which column?","pad":5.2},
-  {"id":"reveal","say":"It's column four! Watch this. One, two, three, four, straight up the diagonal.","cap":"Column 4! Four on the diagonal.","pad":0.8},
-  {"id":"lesson","say":"If you can win right now, you never need to block.","cap":"Can you win right now? Then don't block.","pad":0.4},
-  {"id":"gag","say":"The toaster says it wasn't ready, and it's now demanding a rematch, a lawyer, and slightly warmer bread.","cap":"It wants a rematch, a lawyer and warmer bread.","pad":0.4},
-  {"id":"cta","say":"Did you spot it? Try three free puzzles against the clock at common room arcade dot com.","cap":"Three free puzzles. One stopwatch. commonroomarcade.com","pad":1.4}
- ]}
+{
+ "title": "Don't block the toaster",
+ "caption": "This toaster is one move from winning. Don't block it. 🍞 Which column would you play, 1 to 7?\n\nTry a free Arcade Sprint puzzle at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "voice": "af_heart",
+ "speed": 1.02,
+ "board": [
+  "D",
+  "PP",
+  "DP",
+  "PD",
+  "PDDP",
+  "DD",
+  "P"
+ ],
+ "answer": 3,
+ "threat": 6,
+ "line": [
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "threat_line": [
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   1
+  ]
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This toaster is one move away from winning, and whatever you do, don't block it.",
+   "cap": "Don't block the toaster.",
+   "pad": 0.15
+  },
+  {
+   "id": "stakes",
+   "say": "Pinky bet the very last slice of cake on this game, against a toaster that has never, ever lost.",
+   "cap": "The last slice of cake is on the line.",
+   "pad": 0.2
+  },
+  {
+   "id": "rules",
+   "say": "Here's how to play along. You're pink, and four in a row wins, whether it goes across, up, or diagonally.",
+   "cap": "You're PINK. Get four in a row: across, up or diagonal.",
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "say": "The toaster has three in a row, and it's waiting for that empty space in column seven.",
+   "cap": "The toaster wants column 7.",
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "say": "Blocking feels safe, but there's something much better. Which column would you play? You've got five seconds.",
+   "cap": "There's a better move. Which column?",
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "say": "It's column four! Watch this. One, two, three, four, straight up the diagonal.",
+   "cap": "Column 4! Four on the diagonal.",
+   "pad": 0.8
+  },
+  {
+   "id": "lesson",
+   "say": "If you can win right now, you never need to block.",
+   "cap": "Can you win right now? Then don't block.",
+   "pad": 0.4
+  },
+  {
+   "id": "gag",
+   "say": "The toaster says it wasn't ready, and it's now demanding a rematch, a lawyer, and slightly warmer bread.",
+   "cap": "It wants a rematch, a lawyer and warmer bread.",
+   "pad": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "Did you spot it? Try three free puzzles against the clock at common room arcade dot com.",
+   "cap": "Three free puzzles. One stopwatch. commonroomarcade.com",
+   "pad": 1.4
+  }
+ ]
+}
