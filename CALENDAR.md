@@ -8,7 +8,7 @@ Made automatically from the registry. Times are UK time. For machines: [calendar
 |---|---|---|---|---|---|---|
 | The toaster finally tells the truth | Four in a row | Crumbs | 12:10 published | 12:10 published | 12:10 verified | [12:00 verified](https://www.youtube.com/watch?v=tVw683fbAq0) |
 | The duck was selling torches | Follow the cup | The Admiral | 17:10 published | 17:25 published | 17:40 published | [17:00 verified](https://www.youtube.com/watch?v=ex5LM6DGJZI) |
-| Tock forgot one minute | What changed? | Tock | 20:10 scheduled | 20:25 scheduled | 20:40 scheduled | [20:00 verified](https://www.youtube.com/watch?v=hfDuC4xaZFs) |
+| Tock forgot one minute | What changed? | Tock | 20:10 published | 20:25 published | 20:40 published | [20:00 verified](https://www.youtube.com/watch?v=hfDuC4xaZFs) |
 
 ## Thursday 31 December
 

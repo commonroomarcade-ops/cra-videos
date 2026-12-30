@@ -113,15 +113,15 @@
    "posts": {
     "tiktok": {
      "time": "20:10",
-     "state": "scheduled"
+     "state": "published"
     },
     "instagram": {
      "time": "20:25",
-     "state": "scheduled"
+     "state": "published"
     },
     "facebook": {
      "time": "20:40",
-     "state": "scheduled"
+     "state": "published"
     },
     "youtube": {
      "time": "20:00",
