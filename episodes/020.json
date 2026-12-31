@@ -1,0 +1,143 @@
+{
+ "title": "The snowman kept the receipt",
+ "caption": "For once, Mr Frost remembers everything. Lights Out, chapter 15. Which square wins two ways?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "snow",
+  "foe": "snowman",
+  "stake": "note",
+  "mirror": true,
+  "cam": 3,
+  "music": 2
+ },
+ "kind": "ttt",
+ "grid": "XO...X..O",
+ "answer": 3,
+ "after": [
+  4,
+  6
+ ],
+ "note": "PAID",
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "line"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "frost",
+     "Pinky! We've met!"
+    ],
+    [
+     "pinky",
+     "You remembered my name?"
+    ],
+    [
+     "frost",
+     "It's a very cold day. I'm on top form."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "frost",
+     "I remember a duck, too. He carried a lamp right past me in the dark."
+    ],
+    [
+     "pinky",
+     "Which duck?"
+    ],
+    [
+     "frost",
+     "Play me first. I think better when I'm losing."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "We're the pink crosses. Three in a row."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "frost",
+     "You can't win this turn. I'd remember."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "But one square sets up two wins at once. Which one?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Square four! He can't block both."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "frost",
+     "Oh look, a lamp's come on. That makes three!"
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "What did the duck get for his lamp?"
+    ],
+    [
+     "frost",
+     "I kept the receipt. One bag of bread.",
+     "prize"
+    ],
+    [
+     "frost",
+     "Sorry, who are you?"
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

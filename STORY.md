@@ -35,12 +35,18 @@ Done:
 - 013 ch8: A line-up of twelve ducks. The Admiral knows there are thirteen lamps, two still lit, and nobody told him.
 - 014 ch9: The king joins them, with a nine-page apology. He turned his own lamp off at the switch. The others haven't got switches.
 - 015 ch10: First sign of the Quiet. Tock, who never forgets, says the front door has always been grey. It was red that morning. Only Pinky and the viewer know.
+- 016 ch11: Pinky tells Prickle the front door used to be red. Prickle, who guards it, says it has no handle. Not on our side.
+- 017 ch12: Somebody fading steals a candle from Madame Steam's shelf every night, because he's scared of the dark. He leaves grey crumbs.
+- 018 ch13: Crumbs has been buying paint from the Admiral, "for a friend", to hide the grey. He came back for a second tin.
+- 019 ch14: Crumbs locks himself in the kitchen, grey at the edges. Pinky plays with him and his colour comes back. Being played with is what heals, not being fixed.
+- 020 ch15: Mr Frost remembers a duck carrying a lamp in the dark, and kept the receipt: one bag of bread. Third lamp lit.
+- 021 ch16: The king wants the duck banished. They agree to ask him why instead. The king heard him haggling for an hour, and nobody answering.
+- 022 ch17: The Admiral confesses with cupcakes and is ashamed. He never saw a buyer: "It just went very quiet. And then there was bread." Fourth lamp lit.
+- 023 ch18: Mr Frost, kept in the freezer, sees the Painter: a little girl with pink paint all over her hands. He can't get her name out.
+- 024 ch19: Madame Steam loves Mr Frost and mustn't go near him. The girl watched the others every day and never got a turn, so she painted one horse pink. "I was hers."
 
 Coming, about one step per chapter. Change the order if a better idea turns up, but plant clues before using them:
-- 016: Everyone suspects everyone. Pinky has to decide who to tell about the door.
-- 017 to 019: Crumbs goes grey at the edges and hides it. Pinky finds out. He is saved by being played with, not by being fixed.
-- 020 to 022: The Admiral sells them out: he gave the Quiet the first lamp for a bag of bread. He is ashamed. Third and fourth lamps lit.
-- 023 to 025: Mr Frost remembers the Painter's face for ten seconds. They try to keep him cold long enough to say her name. He melts mid-word.
+- 025: One more try for the Painter's name. Mr Frost melts mid-word, with only the first sound out.
 - 026 to 028: Tock lets them inside the missing minute. At 3:07 the Painter, grown up, stood at the door, looked in, and turned away because it was dark.
 - 029 to 032: The Quiet takes voices. A chapter where Prickle can't speak. The Admiral gives up his own voice to buy hers back.
 - 033 to 035: All thirteen lamps, one game each, everyone playing at once. The last game needs one more player. Pinky turns to the viewer. The door opens.

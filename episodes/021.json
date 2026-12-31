@@ -1,0 +1,139 @@
+{
+ "title": "The king wants the duck banished",
+ "caption": "The Grey King has a big voice, and he'd like to use it. Lights Out, chapter 16. One move wins it: A, B or C?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "night",
+  "foe": "king",
+  "stake": "crown",
+  "mirror": true,
+  "cam": 0,
+  "music": 1
+ },
+ "kind": "chess",
+ "fen": "8/8/5p2/8/8/2pQ2R1/2K5/k7",
+ "move": "d3a6",
+ "options": [
+  "c3",
+  "f1",
+  "a6"
+ ],
+ "answer": "C",
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "dare"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "pinky",
+     "One of these moves wins. Don't pick the wrong one."
+    ],
+    [
+     "king",
+     "Are you talking to me?"
+    ],
+    [
+     "pinky",
+     "Not you."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "king",
+     "That duck sold a lamp for bread. I want him banished."
+    ],
+    [
+     "pinky",
+     "Beat me and he goes. Lose, and we ask him why."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "We're pink. The queen wins in one move."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "king",
+     "Everybody chases the king. Nobody asks how he is."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "So which is it? A, B, or C?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "C! Checkmate, all the way from the edge."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "king",
+     "Very well, we shall ask. I'd practised my big voice, too."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "king",
+     "I heard him sell it, you know. He haggled for an hour."
+    ],
+    [
+     "pinky",
+     "Who with?"
+    ],
+    [
+     "king",
+     "That's what frightened me. Nobody was answering."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

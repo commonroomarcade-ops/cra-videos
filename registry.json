@@ -52,10 +52,16 @@
     "due": "2026-12-29T19:07:52+00:00",
     "post_id": "0cf69c40-3ade-4ffa-b26a-e6a5f30c7d64",
     "stats": {
-     "views": 366,
+     "views": 372,
      "likes": 2,
      "comments": 0,
-     "at": "2026-12-30T19:31:26+00:00"
+     "at": "2026-12-31T08:03:40+00:00"
+    },
+    "early": {
+     "views": 372,
+     "likes": 2,
+     "comments": 0,
+     "at": "2026-12-31T08:03:40+00:00"
     }
    }
   },
@@ -121,10 +127,16 @@
     "due": "2026-12-29T19:07:22+00:00",
     "post_id": "feb001d6-d567-4bb1-a3d4-cfdbe4cafb0b",
     "stats": {
-     "views": 64,
+     "views": 65,
      "likes": 0,
      "comments": 0,
-     "at": "2026-12-30T19:31:26+00:00"
+     "at": "2026-12-31T08:03:40+00:00"
+    },
+    "early": {
+     "views": 65,
+     "likes": 0,
+     "comments": 0,
+     "at": "2026-12-31T08:03:40+00:00"
     }
    }
   },
@@ -201,7 +213,7 @@
      "views": 5,
      "likes": 0,
      "comments": 0,
-     "at": "2026-12-30T19:31:26+00:00"
+     "at": "2026-12-31T08:03:40+00:00"
     }
    }
   },
@@ -228,13 +240,15 @@
     "state": "published",
     "due": "2026-12-30T12:10:00.000Z",
     "sent": "2026-12-30T12:11:51.221Z",
-    "post_id": "6b3402fb2a68e87cc6791cb9"
+    "post_id": "6b3402fb2a68e87cc6791cb9",
+    "url": "https://tiktok.com/@playcommonarcade/video/7725068285565308199"
    },
    "instagram": {
     "state": "published",
     "due": "2026-12-30T12:10:00.000Z",
     "sent": "2026-12-30T12:18:19.134Z",
-    "post_id": "6b3402fcee76f8b08e186e76"
+    "post_id": "6b3402fcee76f8b08e186e76",
+    "url": "https://www.instagram.com/reel/DhkoZSKMusQ/"
    },
    "facebook": {
     "state": "published",
@@ -247,7 +261,8 @@
      "comments": 0,
      "shares": 0,
      "at": "2026-12-30T17:12:53.076Z"
-    }
+    },
+    "url": "https://www.facebook.com/reel/2074780153170510/"
    },
    "youtube": {
     "state": "scheduled",
@@ -258,7 +273,7 @@
      "views": 8,
      "likes": 0,
      "comments": 0,
-     "at": "2026-12-30T19:31:26+00:00"
+     "at": "2026-12-31T08:03:40+00:00"
     }
    }
   },
@@ -285,13 +300,15 @@
     "state": "published",
     "due": "2026-12-30T17:10:00.000Z",
     "sent": "2026-12-30T17:19:24.088Z",
-    "post_id": "6b34baf7ea7c68aecb04c686"
+    "post_id": "6b34baf7ea7c68aecb04c686",
+    "url": "https://tiktok.com/@playcommonarcade/video/7725147538487069991"
    },
    "instagram": {
     "state": "published",
     "due": "2026-12-30T17:25:00.000Z",
     "sent": "2026-12-30T17:45:02.687Z",
-    "post_id": "6b34baf757756705bfaa3a07"
+    "post_id": "6b34baf757756705bfaa3a07",
+    "url": "https://www.instagram.com/reel/DhlMpqaI1jg/"
    },
    "facebook": {
     "state": "published",
@@ -304,7 +321,8 @@
      "comments": 0,
      "shares": 0,
      "at": "2026-12-30T17:41:55.894Z"
-    }
+    },
+    "url": "https://www.facebook.com/reel/1522638336407981/"
    },
    "youtube": {
     "state": "scheduled",
@@ -312,10 +330,10 @@
     "url": "https://www.youtube.com/watch?v=ex5LM6DGJZI",
     "post_id": "7f233fca-e785-4546-acf8-f4bb40e34acd",
     "stats": {
-     "views": 0,
+     "views": 2,
      "likes": 0,
      "comments": 0,
-     "at": "2026-12-30T19:31:26+00:00"
+     "at": "2026-12-31T08:03:40+00:00"
     }
    }
   },
@@ -342,13 +360,15 @@
     "state": "published",
     "due": "2026-12-30T20:10:00.000Z",
     "post_id": "6b34baf8816c717eb789284c",
-    "sent": "2026-12-30T20:11:58.589Z"
+    "sent": "2026-12-30T20:11:58.589Z",
+    "url": "https://tiktok.com/@playcommonarcade/video/7725192045656116513"
    },
    "instagram": {
     "state": "published",
     "due": "2026-12-30T20:25:00.000Z",
     "post_id": "6b34baf9816c717eb789284e",
-    "sent": "2026-12-30T20:25:58.560Z"
+    "sent": "2026-12-30T20:25:58.560Z",
+    "url": "https://www.instagram.com/reel/DhlgU9ihNeu/"
    },
    "facebook": {
     "state": "published",
@@ -361,13 +381,20 @@
      "comments": 0,
      "shares": 0,
      "at": "2026-12-30T20:41:41.735Z"
-    }
+    },
+    "url": "https://www.facebook.com/reel/1488653466787637/"
    },
    "youtube": {
     "state": "scheduled",
     "due": "2026-12-30T20:00:00+00:00",
     "url": "https://www.youtube.com/watch?v=hfDuC4xaZFs",
-    "post_id": "b1226ae8-fa1e-43a4-bcbd-ae218a7f7f84"
+    "post_id": "b1226ae8-fa1e-43a4-bcbd-ae218a7f7f84",
+    "stats": {
+     "views": 4,
+     "likes": 0,
+     "comments": 0,
+     "at": "2026-12-31T08:03:40+00:00"
+    }
    }
   },
   "id": "CRA-V007",
@@ -396,14 +423,36 @@
   "solution_checked": true,
   "day": "2026-12-31",
   "render": {
-   "tries": 3,
-   "cost_usd": 0.683,
-   "minutes": 5.3,
-   "quality": 4
+   "tries": 4,
+   "cost_usd": 1.016,
+   "minutes": 9.1,
+   "quality": 2
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-008/008.mp4",
   "seconds": 41.5,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "facebook": {
+    "due": "2026-12-31T12:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360c7e2d966fc1e310fee1"
+   },
+   "instagram": {
+    "due": "2026-12-31T12:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360c7dbb0f54f22dbed2c3"
+   },
+   "tiktok": {
+    "due": "2026-12-31T12:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360c7dbb0f54f22dbed2c2"
+   },
+   "youtube": {
+    "state": "scheduled",
+    "error": "YouTube is temporarily limiting requests. If this post has not gone out, try again in a few minutes.",
+    "post_id": "4b46e46a-e4cf-4422-8b2b-be167f65a82d"
+   }
+  }
  },
  "009": {
   "id": "CRA-V009",
@@ -414,14 +463,36 @@
   "solution_checked": true,
   "day": "2026-12-31",
   "render": {
-   "tries": 1,
-   "cost_usd": 0.174,
-   "minutes": 4.7,
-   "quality": 4
+   "tries": 2,
+   "cost_usd": 0.476,
+   "minutes": 8.2,
+   "quality": 2
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-009/009.mp4",
   "seconds": 40.0,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "facebook": {
+    "due": "2026-12-31T17:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cbe2d966fc1e31128e4"
+   },
+   "instagram": {
+    "due": "2026-12-31T17:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cbd0ddb17bb3e4e50f1"
+   },
+   "tiktok": {
+    "due": "2026-12-31T17:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cbc897ea29066f327c0"
+   },
+   "youtube": {
+    "state": "scheduled",
+    "error": "YouTube is temporarily limiting requests. If this post has not gone out, try again in a few minutes.",
+    "post_id": "3aef03c6-2ac1-4c88-b9c4-575cd922cf8a"
+   }
+  }
  },
  "010": {
   "id": "CRA-V010",
@@ -432,14 +503,36 @@
   "solution_checked": true,
   "day": "2026-12-31",
   "render": {
-   "tries": 1,
-   "cost_usd": 0.206,
-   "minutes": 5.6,
-   "quality": 4
+   "tries": 2,
+   "cost_usd": 0.591,
+   "minutes": 10.5,
+   "quality": 2
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-010/010.mp4",
   "seconds": 45.2,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "instagram": {
+    "due": "2026-12-31T20:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cbf5871fb99d5be45e1"
+   },
+   "facebook": {
+    "due": "2026-12-31T20:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cbf066df54c82f3871b"
+   },
+   "tiktok": {
+    "due": "2026-12-31T20:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cbe897ea29066f32848"
+   },
+   "youtube": {
+    "state": "scheduled",
+    "error": "YouTube is temporarily limiting requests. If this post has not gone out, try again in a few minutes.",
+    "post_id": "5ea4cc6f-0271-4db3-a1c2-1cbd0bb91a50"
+   }
+  }
  },
  "011": {
   "id": "CRA-V011",
@@ -450,14 +543,31 @@
   "solution_checked": true,
   "day": "2027-01-01",
   "render": {
-   "tries": 1,
-   "cost_usd": 0.195,
-   "minutes": 5.3,
-   "quality": 4
+   "tries": 2,
+   "cost_usd": 0.563,
+   "minutes": 10.0,
+   "quality": 2
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-011/011.mp4",
   "seconds": 45.7,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "facebook": {
+    "due": "2027-01-01T12:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc12d966fc1e3112cf4"
+   },
+   "instagram": {
+    "due": "2027-01-01T12:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc0bb0f54f22dbefd60"
+   },
+   "tiktok": {
+    "due": "2027-01-01T12:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc0066df54c82f3871d"
+   }
+  }
  },
  "012": {
   "id": "CRA-V012",
@@ -468,14 +578,31 @@
   "solution_checked": true,
   "day": "2027-01-01",
   "render": {
-   "tries": 1,
-   "cost_usd": 0.293,
-   "minutes": 8.0,
-   "quality": 3
+   "tries": 2,
+   "cost_usd": 0.677,
+   "minutes": 10.5,
+   "quality": 2
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-012/012.mp4",
   "seconds": 42.4,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "facebook": {
+    "due": "2027-01-01T17:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc22d966fc1e3112d99"
+   },
+   "instagram": {
+    "due": "2027-01-01T17:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc22d966fc1e3112d96"
+   },
+   "tiktok": {
+    "due": "2027-01-01T17:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc11ce30ac4b75b345c"
+   }
+  }
  },
  "013": {
   "id": "CRA-V013",
@@ -485,7 +612,32 @@
   "solution": "number 7",
   "solution_checked": true,
   "day": "2027-01-01",
-  "state": "scripted"
+  "state": "ready",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.395,
+   "minutes": 10.8,
+   "quality": 2
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-013/013.mp4",
+  "seconds": 43.6,
+  "posts": {
+   "facebook": {
+    "due": "2027-01-01T20:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc45871fb99d5be477c"
+   },
+   "instagram": {
+    "due": "2027-01-01T20:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc35871fb99d5be4624"
+   },
+   "tiktok": {
+    "due": "2027-01-01T20:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc31ce30ac4b75b3460"
+   }
+  }
  },
  "014": {
   "id": "CRA-V014",
@@ -495,7 +647,32 @@
   "solution": "column 3",
   "solution_checked": true,
   "day": "2027-01-02",
-  "state": "scripted"
+  "state": "ready",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.461,
+   "minutes": 12.5,
+   "quality": 2
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-014/014.mp4",
+  "seconds": 46.8,
+  "posts": {
+   "instagram": {
+    "due": "2027-01-02T12:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc56fcef7f14c6b5765"
+   },
+   "facebook": {
+    "due": "2027-01-02T12:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc52d966fc1e3112dcc"
+   },
+   "tiktok": {
+    "due": "2027-01-02T12:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc4bb0f54f22dbf0177"
+   }
+  }
  },
  "015": {
   "id": "CRA-V015",
@@ -505,6 +682,31 @@
   "solution": "9-2=7",
   "solution_checked": true,
   "day": "2027-01-02",
-  "state": "scripted"
+  "state": "ready",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.316,
+   "minutes": 8.6,
+   "quality": 2
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-015/015.mp4",
+  "seconds": 41.3,
+  "posts": {
+   "instagram": {
+    "due": "2027-01-02T17:25:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc6bb0f54f22dbf020a"
+   },
+   "facebook": {
+    "due": "2027-01-02T17:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc6897ea29066f32c49"
+   },
+   "tiktok": {
+    "due": "2027-01-02T17:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b360cc62d966fc1e3112dcd"
+   }
+  }
  }
 }

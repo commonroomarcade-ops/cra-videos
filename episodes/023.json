@@ -1,0 +1,174 @@
+{
+ "title": "Keep the snowman in the freezer",
+ "caption": "He can see her face. He just has to stay frozen. Lights Out, chapter 18. Which column wins for pink?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "kitchen",
+  "foe": "snowman",
+  "stake": "photo",
+  "mirror": true,
+  "cam": 1,
+  "music": 2
+ },
+ "kind": "drop",
+ "board": [
+  "",
+  "PP",
+  "DDD",
+  "D",
+  "DPD",
+  "PPDPP",
+  "DP"
+ ],
+ "answer": 3,
+ "threat": 2,
+ "line": [
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   1
+  ]
+ ],
+ "threat_line": [
+  [
+   2,
+   0
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "dare"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "pinky",
+     "Find the winning move before this snowman melts."
+    ],
+    [
+     "frost",
+     "No rush! I'm in the freezer."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "We're keeping you cold so you can't forget. Who painted me, Mr Frost?"
+    ],
+    [
+     "frost",
+     "I can see her face! Quick, keep me thinking!"
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Four in a row. We're pink."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "frost",
+     "Column three next, and I win. Goodness, I'm good when I'm frozen."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "We go first. Which column?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Column four! Four in a row, straight across."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "frost",
+     "It was a little girl. She had pink paint all over her hands."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "What was her name?"
+    ],
+    [
+     "frost",
+     "It begins with a letter!"
+    ],
+    [
+     "pinky",
+     "They all do, Mr Frost!"
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

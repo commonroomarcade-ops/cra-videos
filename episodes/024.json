@@ -1,0 +1,146 @@
+{
+ "title": "The kettle who loved a snowman",
+ "caption": "Madame Steam mustn't get any closer. Lights Out, chapter 19. Which match would you move?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "snow",
+  "foe": "kettle",
+  "stake": "paint",
+  "mirror": false,
+  "cam": 2,
+  "music": 0
+ },
+ "kind": "matches",
+ "equation": [
+  "2",
+  "+",
+  "4",
+  "9"
+ ],
+ "move": [
+  [
+   "C",
+   "b"
+  ],
+  [
+   "C",
+   "e"
+  ]
+ ],
+ "answer": "2+4=6",
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "line"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "steam",
+     "Keep me away from the snowman! I'm boiling!"
+    ],
+    [
+     "pinky",
+     "Then why did you come?"
+    ],
+    [
+     "steam",
+     "I'm in love, darling."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "He nearly had the girl's name. Can you see her?"
+    ],
+    [
+     "steam",
+     "Mend my sum from over there, and I'll tell you from over here."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "It's all matches. We can move just one."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "steam",
+     "Two plus four is nine. It felt right at the time."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Which match would you move?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "The nine becomes a six! Two plus four is six."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "steam",
+     "I see her. She sat and watched the others, every day. She never got a turn."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "steam",
+     "So she painted one horse pink. Then nobody could say it wasn't hers.",
+     "prize"
+    ],
+    [
+     "pinky",
+     "I was hers.",
+     "pinky"
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

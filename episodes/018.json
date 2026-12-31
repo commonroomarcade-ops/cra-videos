@@ -1,0 +1,156 @@
+{
+ "title": "The duck selling tins of secrets",
+ "caption": "Somebody's buying a lot of paint. Lights Out, chapter 13. Which cup?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "beach",
+  "foe": "duck",
+  "stake": "paint",
+  "mirror": true,
+  "cam": 0,
+  "music": 3
+ },
+ "kind": "cups",
+ "start": 1,
+ "swaps": [
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   0,
+   2
+  ]
+ ],
+ "answer": 2,
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "line"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "admiral",
+     "Paint! Lovely paint! Covers rust, scratches and terrible secrets!"
+    ],
+    [
+     "pinky",
+     "Who's buying paint, Admiral?"
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "admiral",
+     "I never discuss a customer. Unless you can find the ball."
+    ],
+    [
+     "pinky",
+     "And if I can't?"
+    ],
+    [
+     "admiral",
+     "You buy two tins."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Watch this cup. Ignore the duck."
+    ]
+   ],
+   "pad": 0.9
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "admiral",
+     "Round and round. Is that rain? It feels like rain. Do look up."
+    ]
+   ],
+   "pad": 1.6
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Not falling for it. Which cup?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Cup three! Now, who bought the paint?"
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "admiral",
+     "A toaster. He said it was for a friend."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "A whole tin? How much of him has gone grey?",
+     "prize"
+    ],
+    [
+     "admiral",
+     "I couldn't say. But this morning, he came back for another."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

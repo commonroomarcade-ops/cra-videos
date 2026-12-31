@@ -1,0 +1,146 @@
+{
+ "title": "The toaster who locked himself in",
+ "caption": "Crumbs has gone grey, and he won't open the door. Lights Out, chapter 14. What's the code?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "kitchen",
+  "foe": "toaster",
+  "stake": "lantern",
+  "mirror": false,
+  "cam": 1,
+  "music": 0
+ },
+ "kind": "vault",
+ "answer": "362",
+ "clues": [
+  {
+   "guess": "842",
+   "place": 1,
+   "wrong": 0
+  },
+  {
+   "guess": "164",
+   "place": 1,
+   "wrong": 0
+  },
+  {
+   "guess": "613",
+   "place": 0,
+   "wrong": 2
+  },
+  {
+   "guess": "081",
+   "place": 0,
+   "wrong": 0
+  }
+ ],
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "dare"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "pinky",
+     "Can you crack this code before I do?"
+    ],
+    [
+     "crumbs",
+     "Go away. I'm not in."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "Crumbs, you've gone grey. Why didn't you tell me?"
+    ],
+    [
+     "crumbs",
+     "It's only the edges! Nobody plays with a toaster. It was always going to be me."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Green means right place. Yellow means wrong place."
+    ]
+   ],
+   "pad": 0.6
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "crumbs",
+     "You'll never guess it. The last clue's got nothing right at all."
+    ]
+   ],
+   "pad": 1.6
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "One code fits all four. What is it?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Three, six, two! It's open."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "crumbs",
+     "You kept guessing. Hang on. My slots have gone all warm."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "Your colour's back! But I didn't fix anything."
+    ],
+    [
+     "crumbs",
+     "No. You played with me. I think that's all it ever needed."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

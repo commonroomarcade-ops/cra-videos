@@ -24,13 +24,11 @@
 1. Save `list_posts` (first 40, includeMetrics true), vidIQ `vidiq_social_post_list`, and today's YouTube numbers. One paid vidIQ call a day at most (5 credits, 150 a month): Monday, Wednesday, Friday, Saturday `vidiq_get_videos_by_ids` with the newest 12 ids together; Tuesday and Thursday `vidiq_channel_analytics` by video for the last 14 days with views, averageViewDuration, averageViewPercentage, likes, comments, shares, subscribersGained; Sunday none.
 2. Buffer `get_post` for yesterday's Buffer posts that have no `url` in the registry, saved to files. `sync` everything, then `plan`.
 3. Look once at each new contact sheet (`gh release download ep-NNN -p NNN.jpg`): captions readable, board clear, nothing broken. Never post a broken video.
-4. Buffer holds up to 9 posts a channel, so `plan` fills three days ahead there. If this job ever fails, those posts still go out. YouTube is done on the day because vidIQ takes 3 uploads a day.
+4. Buffer takes videos by asset id: call `upload_asset` once per episode with the release URL, then use that id for all three channels. Buffer holds up to 9 posts a channel, so `plan` fills three days ahead there. If this job ever fails, those posts still go out. YouTube is done on the day because vidIQ takes 3 uploads a day.
 5. `sync` again with the new list, push, and use `report` for the reply.
 
 ## Writing in batches
 Write only when fewer than 6 episodes after today are scripted, and then write 9 at once. Other days skip it.
-
-**Once only, on 31 December 2026:** December's unused credit should expire that night. After writing the 9 and deploying, render them all the same day at the higher setting: in `modal.trigger`, `make.spawn("016",quality=2)` and so on (see the git log of 31 Dec 00:23 for the form). Stop if the month's estimate would pass $26.
 
 ## The look (rebuilt 31 December, the owner found the old one awful)
 Keep all of this: full 1080x1920 at every setting but the lowest, 24 smooth pictures a second (`smooth.py` draws the in-betweens), mouths driven by the voice, big eyes that blink, brows that react, close shots, toys in the foreground, real grass, marble, sand and snow, strong key and rim light, word-by-word captions. If money is short, lower samples or render fewer videos. Never go back to a smaller picture.

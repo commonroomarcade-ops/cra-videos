@@ -1,0 +1,135 @@
+{
+ "title": "The duck baked an apology",
+ "caption": "The Admiral has something to confess. It comes with icing. Lights Out, chapter 17. Which cupcake is the odd one out?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "garden",
+  "foe": "duck",
+  "stake": "lantern",
+  "mirror": false,
+  "cam": 2,
+  "music": 3
+ },
+ "kind": "spot",
+ "items": "cupcakes",
+ "answer": 10,
+ "guess": 11,
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "line"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "pinky",
+     "You sold the first lamp, Admiral."
+    ],
+    [
+     "admiral",
+     "Coincidence."
+    ],
+    [
+     "pinky",
+     "There's a receipt."
+    ],
+    [
+     "admiral",
+     "...Cupcake?"
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "admiral",
+     "I've baked everyone an apology. One went a bit wrong, and I daren't say which."
+    ],
+    [
+     "pinky",
+     "I'll find it. Then you'll talk."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Twelve cupcakes. One isn't like the others."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "admiral",
+     "Take your time. I'm in no hurry for the talking part."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Which one's the odd one out?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Number eleven! It's got no cherry."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "admiral",
+     "I ate it. I'm sorry. I'm sorry about all of it."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "Look, that's the fourth lamp lit. So who bought the first?",
+     "prize"
+    ],
+    [
+     "admiral",
+     "I never saw anyone. It just went very quiet. And then there was bread."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}

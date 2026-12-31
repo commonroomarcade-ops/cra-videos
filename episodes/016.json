@@ -1,0 +1,152 @@
+{
+ "title": "Everyone's a suspect, even the cactus",
+ "caption": "Prickle has already searched herself. Lights Out, chapter 11. Two signs are true. Which door?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser",
+ "look": {
+  "theme": "night",
+  "foe": "cactus",
+  "stake": "key",
+  "mirror": true,
+  "cam": 1,
+  "music": 2
+ },
+ "kind": "doors",
+ "true_count": 2,
+ "answer": 2,
+ "signs": [
+  {
+   "text": "The key is\nbehind door\nthree",
+   "claim": [
+    "in",
+    2
+   ]
+  },
+  {
+   "text": "The key is\nbehind door\none",
+   "claim": [
+    "in",
+    0
+   ]
+  },
+  {
+   "text": "The key is\nnot behind\ndoor one",
+   "claim": [
+    "not",
+    0
+   ]
+  }
+ ],
+ "king_known": true,
+ "exp": {
+  "name": "opening",
+  "arm": "line"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "prickle",
+     "Nobody leaves. Everybody here is a suspect."
+    ],
+    [
+     "pinky",
+     "Even you?"
+    ],
+    [
+     "prickle",
+     "Especially me. I've already searched myself."
+    ]
+   ],
+   "pad": 0.2
+  },
+  {
+   "id": "stakes",
+   "lines": [
+    [
+     "pinky",
+     "I need the front door key, Prickle. I can't tell you why."
+    ],
+    [
+     "prickle",
+     "That's exactly what a suspect would say. It's behind one of these."
+    ]
+   ],
+   "pad": 0.25
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "Three signs. Two of them are true."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "prickle",
+     "One says door three. Two says door one. Three says it isn't door one."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "So one sign's lying. Which door is it?"
+    ]
+   ],
+   "pad": 5.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Door three! The middle sign's the liar."
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "id": "lesson",
+   "lines": [
+    [
+     "prickle",
+     "Take it, then. But that key won't help you."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "pinky",
+     "Why not?"
+    ],
+    [
+     "prickle",
+     "I've guarded that front door for years. It hasn't got a handle. Not on our side."
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Keep the lights on. Play at common room arcade dot com."
+    ]
+   ],
+   "pad": 0.8,
+   "cap": "Keep the lights on. commonroomarcade.com"
+  }
+ ]
+}
