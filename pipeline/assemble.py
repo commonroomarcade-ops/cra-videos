@@ -97,9 +97,9 @@ for b in T["beats"]:
         for j,line in enumerate(g): draw(line,t,t+d,82 if big else 62,(150 if big else 125)+j*(128 if big else 104))
         t+=d
 ru=B["rules"]
-LOW={"drop":1275,"cups":1600,"chess":1560}.get(KIND,335)
+LOW={"drop":1275,"cups":1600,"chess":1770}.get(KIND,335)
 draw({"drop":"YOU ARE PINK","cups":"WATCH THE BALL","spot":"FIND THE ODD ONE OUT","doors":"ONLY ONE SIGN IS TRUE" if T.get("true_count",1)==1 else "TWO SIGNS ARE TRUE","vault":"GREEN: RIGHT PLACE   YELLOW: WRONG PLACE","ttt":"YOU ARE THE PINK CROSS","matches":"MOVE ONE MATCH TO FIX IT","memory":"REMEMBER ALL NINE","chess":"PINK TO MOVE. WIN NOW."}[KIND],ru["start"],p["start"],40 if KIND=="vault" else 44,LOW,"0x29252A","0xF2B8CF@0.95")
-for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,1700 if KIND in("cups","chess") else 1560)
+for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,790 if KIND=="chess" else 1700 if KIND=="cups" else 1560)
 draw({"drop":"Comment your column: 1 to 7","cups":"Comment your cup: 1, 2 or 3","spot":"Comment your number: 1 to 12","doors":"Comment your door: 1, 2 or 3","vault":"Comment the 3-digit code","ttt":"Comment your square: 1 to 9","matches":"Comment the fixed sum","memory":"What changed? Comment 1 to 9","chess":"Comment your move: A, B or C"}[KIND],p["start"],p["end"],36 if KIND=="drop" else 42,LOW,"0x29252A","0xFAF7EF@0.95")
 draw("Did you get it?",r["start"]+rl*.85,r["end"],48,LOW,"0x29252A","0xFAF7EF@0.95")
 if ASS:

@@ -85,7 +85,10 @@ elif KIND=="memory":
         if w=="duck": Y=m("FFD23F"); return [ball((x,y,z+.36),.48,Y,(1.1,.8,.75)),ball((x+.26,y,z+.88),.3,Y),ball((x+.6,y,z+.84),.13,m("F07F23"),(1.3,.9,.5)),ball((x+.36,y-.26,z+.96),.05,BLACK)]
         if w=="die": return [cube((x,y,z+.52),(1,.9,1),CREAM,.13)]+[cyl((x+a*.27,y-.46,z+.52+b_*.27),.09,.04,INK,bev=0) for a,b_ in ((-1,-1),(-1,1),(1,-1),(1,1),(0,0))]
         if w=="crown": return [cyl((x,y,z+.3),.5,.45,GOLD,(0,0,0),.03)]+[cone((x+math.cos(a*math.tau/7)*.45,y+math.sin(a*math.tau/7)*.45,z+.72),.15,.01,.42,GOLD) for a in range(7)]+[ball((x+math.cos(a*math.tau/7)*.45,y+math.sin(a*math.tau/7)*.45,z+.97),.06,m("E4573D")) for a in range(7)]
-        if w=="candle": return [cyl((x,y,z+.08),.42,.12,GOLD,(0,0,0),.03),cyl((x,y,z+.55),.2,.85,CREAM,(0,0,0),.03),ball((x,y,z+1.12),.12,mat("FFB347",.4,emit=7),(.8,.8,1.6))]
+        if w=="candle":
+            fm=mat("FFB347",.4,emit=7); q=fm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]; d0,d1=th0+int((th1-th0)*.45),th1-2      # the flame goes out with the lights, or it gives the answer away
+            for f,v in ((d0-4,7),(d0-1,0),(d1-3,0),(d1,7)): q.default_value=v; q.keyframe_insert("default_value",frame=f)
+            return [cyl((x,y,z+.08),.42,.12,GOLD,(0,0,0),.03),cyl((x,y,z+.55),.2,.85,CREAM,(0,0,0),.03),ball((x,y,z+1.12),.12,fm,(.8,.8,1.6))]
         if w=="books": return [cube((x+dx,y,z+.13+i*.25),(1.15-.1*i,.8,.23),m(c),.03) for i,(dx,c) in enumerate(((0,"912343"),(.08,"2B4C8C"),(-.05,"F4B73B"),(.05,"3F9B57")))]
         if w=="mug": return [cyl((x-.08,y,z+.48),.4,.9,m("2BA6A0"),(0,0,0)),torus((x+.4,y,z+.5),.24,.07,m("2BA6A0"))]
         if w=="cactus": G=m("3F9B57"); return [cone((x,y,z+.2),.28,.38,.4,m("D9703F")),ball((x,y,z+.75),.3,G,(1,1,1.5)),ball((x+.34,y,z+.8),.12,G,(1,1,1.8)),ball((x-.34,y,z+.65),.12,G,(1,1,1.8))]

@@ -42,7 +42,7 @@ K=T.get("look",{}); KIND=T.get("kind","drop"); FOE=K.get("foe","toaster"); STAKE
 THEMES={
 "parlour":("3A2440","4A2F52","wood",  "912343","241C28","F2B8CF",(1,.88,.74),"C99AAE",.35),
 "kitchen":("BFE0D2","F4FBF7","F1ECE4","2B4C8C","F4B73B","FFFFFF",(1,.97,.9), "DDEBE6",.6),
-"night":  ("131A44","27316B","343B66","D08A1E","1B2150","FFE3A3",(.72,.8,1), "4A5AA8",.4),
+"night":  ("131A44","27316B","343B66","D08A1E","1B2150","FFE3A3",(.86,.88,1), "4A5AA8",.4),
 "garden": ("86C8F0","69B25A","78BE62","F6EBD2","7A4FB5","FFFFFF",(1,.95,.8), "BFE3FF",.65),
 "beach":  ("FFB07C","2E9CB8","EBCB93","E4573D","17566B","FFF1D6",(1,.8,.58), "FFC9A3",.55),
 "snow":   ("A9C9EA","2F6B4F","F4F8FC","1E6B4B","22306B","FFFFFF",(.95,.97,1),"D3E4F7",.55)}
@@ -158,7 +158,7 @@ else:
             if f<N: key(o,f,"location",Vector((x,y,z)))
         for c_ in o.animation_data.action.fcurves:
             for q in c_.keyframe_points: q.interpolation="LINEAR"
-SY=SZ=0; DARK_T=[]; NEW=KIND in("doors","vault","ttt","matches","memory","chess")
+GAME0=set(bpy.data.objects); SY=SZ=0; DARK_T=[]; NEW=KIND in("doors","vault","ttt","matches","memory","chess")
 if NEW: exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"games.py")).read())
 elif KIND=="drop":
     # ---- board with real holes
@@ -284,6 +284,11 @@ else:
     for q,i in enumerate(range(12)): cell(i,CYAN,ru0+int(ruL*.3)+q*4,ru0+int(ruL*.3)+q*4+6)
     o=cell(T["guess"],RED,th0+10,p0); pulse(o,th0+10,p0)
     o=cell(T["answer"],GLOW,drop+4,None,.09); pulse(o,drop+4,r1+40,12)
+LIFT=.95 if KIND in("spot","memory") else 0      # shelves stand higher, so nobody blocks the bottom row
+if LIFT:
+    up=empty((0,0,LIFT))
+    for o in [o for o in bpy.data.objects if o not in GAME0 and o is not up and o.parent is None]: o.parent=up
+    for x in (-3.0,3.0): cube((x,.1,LIFT/2),(.34,.9,LIFT+.1),ROSE,.05)
 # confetti
 cms=[mat(h,.35,emit=.6) for h in ("FF83BC","FFD166","7FE8FF","FAF7EF","912343")]
 for i in range(150):
@@ -513,6 +518,9 @@ else:
     WIDE=((0,-21,4.9),(0,-.5,4.2),(0,-.6,3.6)); PUSH=((0,-19.5,4.6),(0,-.5,4.2),(0,-.3,4)); TH=((3,-16,4.2),(.8,0,4),(1.6,0,3.7)); TH2=((2.6,-15,4.2),(.8,0,4),(1.6,0,3.7))
     if tline[0][0]+tline[-1][0]<6: TH,TH2=[tuple((-v[0],)+v[1:] for v in q) for q in (TH,TH2)]
     REV=((-3,-17,4.6),(0,-.5,4.3),(0,-.3,4)); REV2=((-2.2,-16,4.4),(-.2,-.5,4.2),(0,-.3,4))
+if LIFT:
+    hi=lambda v,back=0,z=LIFT: tuple((a[0],a[1]-(back if i==0 else 0),a[2]+z) for i,a in enumerate(v))
+    WIDE,PUSH=hi(WIDE,2.2,.5),hi(PUSH,2.2,.5); TH,TH2,REV,REV2=map(hi,(TH,TH2,REV,REV2))
 # four different openings, so no two videos in a day start on the same picture
 hm=h0+max(20,(h1-h0)//2)
 if SAGA: pass
