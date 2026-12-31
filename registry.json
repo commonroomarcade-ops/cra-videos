@@ -248,7 +248,16 @@
     "due": "2026-12-30T12:10:00.000Z",
     "sent": "2026-12-30T12:18:19.134Z",
     "post_id": "6b3402fcee76f8b08e186e76",
-    "url": "https://www.instagram.com/reel/DhkoZSKMusQ/"
+    "url": "https://www.instagram.com/reel/DhkoZSKMusQ/",
+    "stats": {
+     "views": 102,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "watch": 5.56,
+     "at": "2026-12-31T10:56:05.060Z"
+    }
    },
    "facebook": {
     "state": "published",
@@ -301,14 +310,31 @@
     "due": "2026-12-30T17:10:00.000Z",
     "sent": "2026-12-30T17:19:24.088Z",
     "post_id": "6b34baf7ea7c68aecb04c686",
-    "url": "https://tiktok.com/@playcommonarcade/video/7725147538487069991"
+    "url": "https://tiktok.com/@playcommonarcade/video/7725147538487069991",
+    "stats": {
+     "views": 20,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "watch": 2.07,
+     "at": "2026-12-31T08:45:34.278Z"
+    }
    },
    "instagram": {
     "state": "published",
     "due": "2026-12-30T17:25:00.000Z",
     "sent": "2026-12-30T17:45:02.687Z",
     "post_id": "6b34baf757756705bfaa3a07",
-    "url": "https://www.instagram.com/reel/DhlMpqaI1jg/"
+    "url": "https://www.instagram.com/reel/DhlMpqaI1jg/",
+    "stats": {
+     "views": 20,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "watch": 7.01,
+     "at": "2026-12-31T10:56:05.071Z"
+    }
    },
    "facebook": {
     "state": "published",
@@ -316,11 +342,11 @@
     "sent": "2026-12-30T17:40:30.039Z",
     "post_id": "6b34baf8ee76f8b08e5f0eb6",
     "stats": {
-     "views": 0,
+     "views": 259,
      "likes": 0,
      "comments": 0,
      "shares": 0,
-     "at": "2026-12-30T17:41:55.894Z"
+     "at": "2026-12-31T16:13:06.498Z"
     },
     "url": "https://www.facebook.com/reel/1522638336407981/"
    },
@@ -361,14 +387,30 @@
     "due": "2026-12-30T20:10:00.000Z",
     "post_id": "6b34baf8816c717eb789284c",
     "sent": "2026-12-30T20:11:58.589Z",
-    "url": "https://tiktok.com/@playcommonarcade/video/7725192045656116513"
+    "url": "https://tiktok.com/@playcommonarcade/video/7725192045656116513",
+    "stats": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "at": "2026-12-31T08:45:34.278Z"
+    }
    },
    "instagram": {
     "state": "published",
     "due": "2026-12-30T20:25:00.000Z",
     "post_id": "6b34baf9816c717eb789284e",
     "sent": "2026-12-30T20:25:58.560Z",
-    "url": "https://www.instagram.com/reel/DhlgU9ihNeu/"
+    "url": "https://www.instagram.com/reel/DhlgU9ihNeu/",
+    "stats": {
+     "views": 55,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "watch": 8.76,
+     "at": "2026-12-31T10:56:05.062Z"
+    }
    },
    "facebook": {
     "state": "published",
@@ -376,11 +418,11 @@
     "post_id": "6b34baf9ee76f8b08e5f0ec7",
     "sent": "2026-12-30T20:40:18.513Z",
     "stats": {
-     "views": 0,
+     "views": 260,
      "likes": 0,
      "comments": 0,
      "shares": 0,
-     "at": "2026-12-30T20:41:41.735Z"
+     "at": "2026-12-31T16:13:06.498Z"
     },
     "url": "https://www.facebook.com/reel/1488653466787637/"
    },
@@ -434,18 +476,28 @@
   "posts": {
    "facebook": {
     "due": "2026-12-31T12:40:00.000Z",
-    "state": "scheduled",
-    "post_id": "6b360c7e2d966fc1e310fee1"
+    "state": "published",
+    "post_id": "6b360c7e2d966fc1e310fee1",
+    "sent": "2026-12-31T12:40:18.559Z",
+    "stats": {
+     "views": 267,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "at": "2026-12-31T16:13:06.498Z"
+    }
    },
    "instagram": {
     "due": "2026-12-31T12:25:00.000Z",
-    "state": "scheduled",
-    "post_id": "6b360c7dbb0f54f22dbed2c3"
+    "state": "published",
+    "post_id": "6b360c7dbb0f54f22dbed2c3",
+    "sent": "2026-12-31T12:26:03.100Z"
    },
    "tiktok": {
     "due": "2026-12-31T12:10:00.000Z",
-    "state": "scheduled",
-    "post_id": "6b360c7dbb0f54f22dbed2c2"
+    "state": "published",
+    "post_id": "6b360c7dbb0f54f22dbed2c2",
+    "sent": "2026-12-31T12:11:51.927Z"
    },
    "youtube": {
     "state": "scheduled",
@@ -480,13 +532,15 @@
    },
    "instagram": {
     "due": "2026-12-31T17:25:00.000Z",
-    "state": "scheduled",
-    "post_id": "6b360cbd0ddb17bb3e4e50f1"
+    "state": "published",
+    "post_id": "6b360cbd0ddb17bb3e4e50f1",
+    "sent": "2026-12-31T17:31:26.247Z"
    },
    "tiktok": {
     "due": "2026-12-31T17:10:00.000Z",
-    "state": "scheduled",
-    "post_id": "6b360cbc897ea29066f327c0"
+    "state": "published",
+    "post_id": "6b360cbc897ea29066f327c0",
+    "sent": "2026-12-31T17:18:59.531Z"
    },
    "youtube": {
     "state": "scheduled",
