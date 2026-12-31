@@ -53,7 +53,7 @@ out=np.tanh(out*.9)
 with wave.open("build/mix.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32000).astype(np.int16).tobytes())
 # captions: short phrases, timed to the voice
-F="build/font.ttf"; filters=["scale=1080:1920:flags=lanczos","split[v][g];[g]scale=270:-1,gblur=sigma=9,scale=1080:1920,eq=brightness=-.12:contrast=1.25[g];[v][g]blend=all_mode=screen:all_opacity=.16","eq=contrast=1.04:saturation=1.1","unsharp=5:5:.45:3:3:0","vignette=angle=PI/8"]; n=0
+F="build/font.ttf"; filters=["scale=1080:1920:flags=lanczos","split[v][g];[g]scale=270:480,gblur=sigma=9,eq=brightness=-.14:contrast=1.3,scale=1080:1920,format=gbrp[g];[v]format=gbrp[w];[w][g]blend=all_mode=screen:all_opacity=.14,format=yuv420p","eq=contrast=1.04:saturation=1.1","unsharp=5:5:.45:3:3:0","vignette=angle=PI/11"]; n=0
 def wrap(text,w):
     sent=re.split(r"(?<=[.?!]) ",text)
     if len(sent)>1 and max(map(len,sent))<=w: return sent
@@ -106,5 +106,5 @@ if ASS:
     open("build/words.ass","w").write("[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,Atkinson Hyperlegible,110,&H00FFFFFF,&H0020171B,&H9020171B,-1,1,9,4,8,30,30,178\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+"\n".join(ASS)+"\n")
     filters.append("ass=build/words.ass:fontsdir=build")
 subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i","build/frames/%05d.jpg","-i","build/mix.wav",
- "-vf",",".join(filters),"-c:v","libx264","-preset","slow","-crf","17","-pix_fmt","yuv420p","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",
+ "-vf",",".join(filters),"-c:v","libx264","-preset","slow","-crf","19","-pix_fmt","yuv420p","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",
  "-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],check=True)

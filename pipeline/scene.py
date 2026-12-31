@@ -331,7 +331,7 @@ def PP(sx,sy,off):
     return Vector((PX+(-.5+u)*(hi.x-lo.x)*k, PY-off, .22+max(0,(376-sy)/(376-40))*2.45))
 e_=PP(188,146,.2); eyes=eye(e_.x,e_.y,e_.z,.19,"7A2B5E",-.02)
 q=PP(188,146,.2); br=cube((q.x+.07,q.y-.02,q.z+.29),(.27,.07,.06),mat("8E2F63",.3),.028); br.rotation_euler=(0,-.12,0); adopt(br,pinky); BROWS.append(("pinky",br))
-q=PP(150,206,.33); 
+q=PP(150,206,.27); 
 for o in mouth("pinky",q.x,q.y,q.z,.16): adopt(o,pinky)
 cheek=ball(PP(178,180,.17),.11,mat("E0407F",.5,coat=0),(1,.3,.7))
 for o in eyes+[cheek]: adopt(o,pinky)
@@ -564,7 +564,7 @@ for a,b_ in DARK_T:
     for o_,path,v in [(L,"energy",L.energy) for L in LAMPS]+[(bg.inputs[1],"default_value",WS)]:
         for f,k in ((a-3,1),(a,.035),(b_-3,.035),(b_,1)): setattr(o_,path,v*k); o_.keyframe_insert(path,frame=f)
         setattr(o_,path,v)
-S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Punchy"; S.view_settings.exposure={"parlour":.6,"night":.65,"kitchen":.35,"garden":.2,"beach":.15,"snow":.2}[THEME]
+S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Punchy"; S.view_settings.exposure={"parlour":.8,"night":.85,"kitchen":.55,"garden":.45,"beach":.35,"snow":.4}[THEME]
 
 R=S.render; R.engine="CYCLES"; C=S.cycles
 Q=int(os.environ.get('QUALITY','0')); SAMPLES,SCALE,BLUR=((40,100,True),(30,100,True),(22,100,True),(16,100,True),(12,100,True),(12,85,True))[Q]
