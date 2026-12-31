@@ -16,7 +16,7 @@ Made automatically from the registry. Times are UK time. For machines: [calendar
 |---|---|---|---|---|---|---|
 | The snowman who forgot everything | Truth and lies doors | Mr Frost | 12:10 published | 12:25 published | 12:40 verified | [12:00 verified](https://www.youtube.com/watch?v=9KGrWFWMvqc) |
 | The kettle who sees the future | Move one match | Madame Steam | 17:10 published | 17:25 published | 17:40 scheduled | [17:00 verified](https://www.youtube.com/watch?v=MoYJSgjb6vc) |
-| The cactus guarding the king's safe | Crack the code | Prickle | 20:10 scheduled | 20:25 scheduled | 20:40 scheduled | 20:00 scheduled |
+| The cactus guarding the king's safe | Crack the code | Prickle | 20:10 scheduled | 20:25 scheduled | 20:40 scheduled | [20:00 verified](https://www.youtube.com/watch?v=sVCVAYIp9CY) |
 
 ## Friday 1 January
 
