@@ -14,7 +14,20 @@ def mat(h,rough=.3,emit=0,coat=.5,metal=0,name=None):
     p=m.node_tree.nodes["Principled BSDF"]
     for k,v in (("Base Color",lin(h)),("Roughness",rough),("Coat Weight",coat),("Metallic",metal),("Emission Color",lin(h)),("Emission Strength",emit)):
         p.inputs[k].default_value=v
+    if not emit and not metal:      # nothing real is perfectly smooth: a fine grain and slightly uneven shine
+        n=m.node_tree.nodes; l=m.node_tree.links; tc=n.new("ShaderNodeTexCoord"); a=n.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value=26; a.inputs["Detail"].default_value=3
+        r=n.new("ShaderNodeMapRange"); r.inputs["To Min"].default_value=max(.05,rough*.78); r.inputs["To Max"].default_value=min(1,rough*1.3)
+        b=n.new("ShaderNodeBump"); b.inputs["Strength"].default_value=.05 if rough<.5 else .13; b.inputs["Distance"].default_value=.05
+        l.new(tc.outputs["Object"],a.inputs["Vector"]); l.new(a.outputs["Fac"],r.inputs["Value"]); l.new(r.outputs["Result"],p.inputs["Roughness"]); l.new(a.outputs["Fac"],b.inputs["Height"]); l.new(b.outputs["Normal"],p.inputs["Normal"])
     return m
+def ground(h1,h2,h3,scale,stretch=(1,1,1),bump=.25,rough=.5,coat=.2,detail=6,distort=0):
+    """A table top or ground with real variation in colour and height."""
+    m=mat(h1,rough,coat=coat,name="ground"); n=m.node_tree.nodes; l=m.node_tree.links; p=n["Principled BSDF"]
+    for k in list(p.inputs["Normal"].links)+list(p.inputs["Roughness"].links): l.remove(k)
+    tc=n.new("ShaderNodeTexCoord"); mp=n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=stretch; a=n.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value=scale; a.inputs["Detail"].default_value=detail; a.inputs["Distortion"].default_value=distort
+    cr=n.new("ShaderNodeValToRGB"); e=cr.color_ramp.elements; e[0].position=.32; e[0].color=lin(h2); e[1].position=.7; e[1].color=lin(h3); q=e.new(.5); q.color=lin(h1)
+    b=n.new("ShaderNodeBump"); b.inputs["Strength"].default_value=bump; b.inputs["Distance"].default_value=.2
+    l.new(tc.outputs["Object"],mp.inputs[0]); l.new(mp.outputs[0],a.inputs["Vector"]); l.new(a.outputs["Fac"],cr.inputs[0]); l.new(cr.outputs[0],p.inputs["Base Color"]); l.new(a.outputs["Fac"],b.inputs["Height"]); l.new(b.outputs["Normal"],p.inputs["Normal"]); return m
 def wood():
     m=mat("8A5236",.38,coat=.4,name="wood"); n=m.node_tree.nodes; l=m.node_tree.links
     tc=n.new("ShaderNodeTexCoord"); mp=n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(.35,5,1)
@@ -83,7 +96,20 @@ h0,h1,_=B["hook"]; s0,s1,_=B["stakes"]; ru0,ru1,ruL=B["rules"]; th0,th1,_=B["thr
 span=p1-p0; drop=r0+int(rL*.18); count=r0+int(rL*.45); burst=count+4*int(rL*.09)
 
 # ---- sets
-cube((0,1.5,-.35),(30,13,.7),wood() if TABLE=="wood" else mat(TABLE,.45,coat=.3),.15)
+cube((0,1.5,-.35),(30,13,.7),{"parlour":wood,"kitchen":lambda:ground("EDE6DC","B9AFA6","FBF7F0",.55,(1,1.6,1),.02,.16,.9,9,2.2),"night":lambda:ground("343B66","232848","4A5388",1.5,(.35,5,1),.12,.32,.5,8),
+ "garden":lambda:ground("6DB653","4C9440","94CF66",.9,bump=.3,rough=.9,coat=0),"beach":lambda:ground("EBCB93","D3AC70","F8E2B4",.8,(.5,2.2,1),.6,.9,0,8,.6),"snow":lambda:ground("F2F7FC","D3E3F3","FFFFFF",.7,bump=.6,rough=.6,coat=.15)}[THEME](),.15)
+def blades(n_,h,cols,seed,keep):      # one mesh of grass, cheap to draw
+    rr=random.Random(seed); V=[]; F=[]
+    while len(F)<n_:
+        x,y=rr.uniform(-7,7),rr.uniform(-7.5,7)
+        if keep(x,y): continue
+        a=rr.uniform(0,6.28); hh=h*rr.uniform(.5,1.2); w=.035; bx,by=rr.uniform(-.12,.12),rr.uniform(-.12,.12); i=len(V)
+        V+=[(x-math.cos(a)*w,y-math.sin(a)*w,0),(x+math.cos(a)*w,y+math.sin(a)*w,0),(x+bx,y+by,hh)]; F.append((i,i+1,i+2))
+    me=bpy.data.meshes.new("grass"); me.from_pydata(V,[],F); o=bpy.data.objects.new("grass",me); S.collection.objects.link(o)
+    for c in cols: me.materials.append(mat(c,.7,coat=0))
+    for q in me.polygons: q.material_index=rr.randrange(len(cols))
+if THEME=="garden": blades(16000,.3,("5FAE49","7CC25A","4A963E","9AD46C"),3,lambda x,y: math.hypot(x+2,y+2.3)<.85 or math.hypot(x-2,y+2.3)<.75 or math.hypot(x,y+2.9)<.8 or (abs(x)<3.6 and -2.2<y<1.6 and KIND=="cups"))
+
 sky=mat(WALL,.9,coat=0,emit=0 if THEME in("parlour","kitchen") else .2)
 cube((0,9.5,7),(60,.5,40),sky,0)
 if THEME=="parlour":
@@ -278,7 +304,18 @@ def svg(name,depth,m):
         o.data.extrude=depth; o.data.bevel_depth=depth*.5; o.data.bevel_resolution=8; put(o,m)
     return objs
 PX,PY=-2.0*MS,-2.3
-body=svg("pinky_body",.0065,mat("FF83BC",.22,coat=1)); mane=svg("pinky_mane",.0085,mat("C4548C",.3,coat=1))
+MOUTHS=[]; BLINK=[]; BROWS=[]
+def mouth(who,x,y,z,w,side=0):
+    """A smile that opens and closes with the voice."""
+    cu=bpy.data.curves.new("smile","CURVE"); cu.dimensions="3D"; cu.bevel_depth=w*.085; cu.bevel_resolution=4; cu.use_fill_caps=True; sp=cu.splines.new("BEZIER"); sp.bezier_points.add(2)
+    for q,(a,b) in zip(sp.bezier_points,((-.85,.16),(0,-.2),(.85,.16))): q.co=(a*w,0,b*w); q.handle_left_type=q.handle_right_type="AUTO"
+    sm=bpy.data.objects.new("smile",cu); S.collection.objects.link(sm); sm.location=(x,y-.03,z); cu.materials.append(mat("2A1018",.4))
+    o=ball((x,y,z),1,mat("4A0F1C",.45,coat=.3)); tg=ball((x,y-w*.12,z-w*.2),1,mat("F4687E",.4,coat=.6)); te=cube((x,y-w*.17,z+w*.3),(w*1.0,w*.16,w*.16),mat("FFFDF6",.25,coat=1),.02)
+    MOUTHS.append((who,sm,o,tg,te,w,z)); return [sm,o,tg,te]
+def eye(x,y,z,r,iris,look):
+    o=[ball((x,y,z),r,mat("FFFDF8",.08,coat=1),(1,.55,1.08)),ball((x+look,y-r*.42,z-r*.04),r*.6,mat(iris,.2,coat=1),(1,.32,1.05)),ball((x+look*1.15,y-r*.55,z-r*.04),r*.36,BLACK,(1,.3,1.05)),ball((x+look+r*.2,y-r*.66,z+r*.22),r*.15,mat("FFFFFF",.2,emit=3),(1,.4,1))]
+    BLINK.append((o,z)); return o
+body=svg("pinky_body",.0065,mat("FF7DBB",.2,coat=1)); mane=svg("pinky_mane",.0095,mat("B0357A",.28,coat=1))
 bpy.context.view_layer.update()
 allp=body+mane
 pts=[o.matrix_world@Vector(c) for o in allp for c in o.bound_box]
@@ -292,13 +329,12 @@ bpy.context.view_layer.update()
 def PP(sx,sy,off):
     u=(sx-117)/(365-117)
     return Vector((PX+(-.5+u)*(hi.x-lo.x)*k, PY-off, .22+max(0,(376-sy)/(376-40))*2.45))
-eyes=[ball(PP(186,144,.2),.14,CREAM),ball(PP(184,144,.31),.085,BLACK),ball(PP(181,139,.39),.028,mat("FFFFFF",.2,emit=2))]
+e_=PP(188,146,.2); eyes=eye(e_.x,e_.y,e_.z,.19,"7A2B5E",-.02)
+q=PP(188,146,.2); br=cube((q.x+.07,q.y-.02,q.z+.29),(.27,.07,.06),mat("8E2F63",.3),.028); br.rotation_euler=(0,-.12,0); adopt(br,pinky); BROWS.append(("pinky",br))
+q=PP(150,206,.33); 
+for o in mouth("pinky",q.x,q.y,q.z,.16): adopt(o,pinky)
 cheek=ball(PP(178,180,.17),.11,mat("E0407F",.5,coat=0),(1,.3,.7))
 for o in eyes+[cheek]: adopt(o,pinky)
-for o in eyes:
-    s=o.scale.copy()
-    for f in range(30,N,67):
-        key(o,f,"scale",s); key(o,f+2,"scale",Vector((s.x,s.y,s.z*.08))); key(o,f+4,"scale",s)
 cyl((PX,PY,.11),.8,.22,mat("9C3871",.25,coat=1),(0,0,0),.08); torus((PX,PY,.22),.62,.05,GOLD,(0,0,0))
 
 # ---- who is talking when
@@ -309,12 +345,13 @@ TALK=[(b["id"],l["who"],int(l["start"]*FPS)+1,int(l["end"]*FPS)+1,l.get("shot"))
 # ---- the rival
 TX,TY=2.0*MS,-2.3
 toast=empty((TX,TY,0)); items=[]; pops=[]
-def face(z,y,w=.28,r=.16,brow=BLACK,mo=.36):
+IRIS={"crumbs":"3F7FB5","admiral":"3B8C5A","tock":"B5652B","prickle":"8C4FC2","steam":"2F6F8F","frost":"3D78C9","king":"7FA9D6"}[WHO]
+def face(z,y,w=.28,r=.16,brow=BLACK,mo=.36,mw=.24,lips=True):
     o=[]
     for dx in (-w,w):
-        o+=[ball((TX+dx,y,z),r,CREAM,(1,.55,1)),ball((TX+dx+.03*-MS,y-.1,z-.02),r*.47,BLACK),ball((TX+dx+.005,y-.165,z+.01),.022,mat("FFFFFF",.2,emit=2))]
-        b_=cube((TX+dx,y-.09,z+r*1.8),(.34,.07,.07),brow,.03); b_.rotation_euler=(0,.18 if dx<0 else -.18,0); o.append(b_)
-    m_=cube((TX+.03,y-.02,z-mo),(.4,.05,.07),brow,.03); m_.rotation_euler=(0,-.16,0); return o+[m_]
+        o+=eye(TX+dx*1.06,y,z,r*1.24,IRIS,.03*-MS)
+        b_=cube((TX+dx*1.06,y-.09,z+r*1.95),(r*1.8,.07,.07),brow,.03); b_.rotation_euler=(0,(.11 if WHO in("crumbs","prickle") else -.1)*(1 if dx<0 else -1),0); o.append(b_); BROWS.append((WHO,b_))
+    return o+(mouth(WHO,TX,y-.02,z-mo-.03,mw) if lips else [])
 def pop(parts,dz):
     for q in parts[1:]: adopt(q,parts[0])
     adopt(parts[0],toast); pops.append((parts[0],dz))
@@ -324,7 +361,8 @@ if FOE=="toaster":
     for dx in (-.3,.3): pop([cube((TX+dx,TY,1.05),(.14,.58,.62),CRUST,.06),cube((TX+dx,TY-.02,1.05),(.15,.5,.54),CRUMB,.05)],.72)
 elif FOE=="duck":
     Y=mat("FFD23F",.25,coat=1); O_=mat("F07F23",.35)
-    items=[ball((TX,TY,.62),.78,Y,(1.05,.95,.8)),ball((TX,TY-.05,1.55),.56,Y),ball((TX,TY-.6,1.36),.24,O_,(1.35,.9,.45)),ball((TX-.78,TY,.72),.3,Y,(.4,.9,.7)),ball((TX+.78,TY,.72),.3,Y,(.4,.9,.7))]+face(1.68,TY-.46,.23,.14)[:-1]
+    items=[ball((TX,TY,.62),.78,Y,(1.05,.95,.8)),ball((TX,TY-.05,1.55),.56,Y),ball((TX,TY-.6,1.36),.24,O_,(1.35,.9,.45)),ball((TX-.78,TY,.72),.3,Y,(.4,.9,.7)),ball((TX+.78,TY,.72),.3,Y,(.4,.9,.7))]+face(1.68,TY-.46,.23,.14,lips=False)
+    beak=ball((TX,TY-.56,1.29),.2,mat("D9661A",.35),(1.25,.9,.34)); items.append(beak)
     pop([cone((TX,TY,2.25),.3,.02,.6,mat("7A4FB5",.4)),ball((TX,TY,2.56),.09,CREAM)],.55)
 elif FOE=="clock":
     C_=mat("2BA6A0",.25,coat=1)
@@ -347,11 +385,12 @@ elif FOE=="kettle":
 elif FOE=="king":
     K_=mat("8C8F9C",.35,coat=.6); E_=mat("CFE8FF",.4,emit=5)
     items=[cyl((TX,TY,.12),.72,.24,K_,(0,0,0)),cone((TX,TY,1.05),.6,.3,1.7,K_),torus((TX,TY,1.75),.36,.09,K_,(0,0,0)),cone((TX,TY,2.1),.3,.5,.6,K_)]+[ball((TX+d_*.17,TY-.4,2.12),.075,E_) for d_ in (-1,1)]
-    for d_ in (-1,1): q=cube((TX+d_*.18,TY-.42,2.27),(.24,.06,.06),BLACK,.02); q.rotation_euler=(0,-.3*d_,0); items.append(q)
+    for d_ in (-1,1): q=cube((TX+d_*.18,TY-.42,2.27),(.24,.06,.06),BLACK,.02); q.rotation_euler=(0,-.3*d_,0); items.append(q); BROWS.append((WHO,q))
+    items+=mouth(WHO,TX,TY-.42,1.93,.15)
     pop([cyl((TX,TY,2.48),.46,.16,K_,(0,0,0),.03)]+[cone((TX+math.cos(a*math.tau/7)*.4,TY+math.sin(a*math.tau/7)*.4,2.7),.12,.01,.34,K_) for a in range(7)],.35)
 else:
     W_=mat("FFFFFF",.75,coat=0)
-    items=[ball((TX,TY,.6),.72,W_),ball((TX,TY,1.55),.52,W_),cone((TX,TY-.72,1.5),.1,.01,.55,mat("F07F23",.5),(math.pi/2,0,0)),torus((TX,TY,1.14),.42,.1,mat("C8323C",.8,coat=0),(0,0,0)),cube((TX+.3,TY-.42,.86),(.18,.1,.5),mat("C8323C",.8,coat=0),.04)]+[ball((TX,TY-.7,z),.06,BLACK) for z in (.45,.7)]+face(1.7,TY-.44,.2,.12,mo=.36)
+    items=[ball((TX,TY,.6),.72,W_),ball((TX,TY,1.55),.52,W_),cone((TX,TY-.72,1.5),.1,.01,.55,mat("F07F23",.5),(math.pi/2,0,0)),torus((TX,TY,1.14),.42,.1,mat("C8323C",.8,coat=0),(0,0,0)),cube((TX+.3,TY-.42,.86),(.18,.1,.5),mat("C8323C",.8,coat=0),.04)]+[ball((TX,TY-.7,z),.06,BLACK) for z in (.45,.7)]+face(1.62,TY-.44,.2,.12,mo=.27,mw=.17)
     pop([cyl((TX,TY,2.02),.52,.06,INK,(0,0,0)),cyl((TX,TY,2.3),.33,.55,INK,(0,0,0)),torus((TX,TY,2.1),.335,.04,mat("C8323C",.6),(0,0,0))],.55)
 for o in items: adopt(o,toast)
 
@@ -375,6 +414,17 @@ elif STAKE=="note":
     P+=[cube((0,-2.9,.72),(.95,.04,1.15),mat("FFF6DA",.8,coat=0),.01)]; q=text(T.get("note","3:07"),(0,-2.94,.74),.3,INK,.005); P.append(q)
 else: P+=[cyl((0,-2.9,.32),.42,.36,GOLD,(0,0,0),.03)]+[cone((math.cos(a*math.tau/7)*.38,-2.9+math.sin(a*math.tau/7)*.38,.66),.13,.01,.36,GOLD) for a in range(7)]+[ball((math.cos(a*math.tau/7)*.38,-2.9+math.sin(a*math.tau/7)*.38,.88),.05,mat("E4573D",.1,coat=1)) for a in range(7)]
 for o in P: adopt(o,cake)
+def toy(k_,x,y,c,turn=0):
+    if k_=="die":
+        o=cube((x,y,.24),(.48,.48,.48),mat(c,.2,coat=1),.07); o.rotation_euler=(0,0,turn); g=[ball((dx,-.24,dz),.05,CREAM if c!="FAF7EF" else INK,(1,.4,1)) for dx,dz in ((-.12,-.12),(.12,.12),(0,0),(-.12,.12),(.12,-.12))]+[ball((0,0,.24),.06,CREAM if c!="FAF7EF" else INK,(1,1,.4))]
+        for q in g: q.parent=o
+    elif k_=="pawn":
+        m_=mat(c,.2,coat=1); cone((x,y,.3),.24,.1,.5,m_); cyl((x,y,.05),.28,.1,m_,(0,0,0),.03); ball((x,y,.64),.17,m_)
+    elif k_=="disc": m_=mat(c,.2,coat=1); cyl((x,y,.07),.32,.14,m_,(0,0,0),.05); torus((x,y,.14),.2,.02,m_,(0,0,0))
+    else: ball((x,y,.17),.17,mat(c,.05,coat=1))
+if not SY and not SZ:
+    rt=random.Random(int(T.get("ep",0) or 0)); cs=["FF5FAE","F4B73B","2BA6A0","E4573D","FAF7EF","5B8DD6"]; rt.shuffle(cs); ks=["die","pawn","disc","marble","pawn","die","marble","disc"]; rt.shuffle(ks)
+    for i,(x,y) in enumerate(((-3.0,-4.3),(3.05,-4.4),(-1.0,-4.6),(1.05,-4.75),(-2.35,-5.5),(2.3,-5.4),(-3.3,-2.0),(3.35,-1.9))): toy(ks[i],x+rt.uniform(-.15,.15),y+rt.uniform(-.2,.2),cs[i%6],rt.uniform(-.7,.7))
 stage=empty((0,0,0)); bpy.context.view_layer.update()
 for o in [o for o in bpy.data.objects if o not in _before and o is not stage and o.parent is None]: o.parent=stage
 stage.location=(0,SY,SZ)
@@ -388,7 +438,7 @@ def idle(o,a,b):
     for i,f in enumerate(range(a,b,18)): key(o,f,"scale",Vector((1,1,1.025) if i%2 else (1,1,.985)))
 idle(pinky,1,B["reveal"][0]); idle(toast,1,B["gag"][0])
 if not SAGA: hop(toast,TX,TY,0,h0,h0+28,.3)
-hop(pinky,PX,PY,.22,B["stakes"][0],B["stakes"][0]+28,.3)
+if not SAGA: hop(pinky,PX,PY,.22,B["stakes"][0],B["stakes"][0]+28,.3)
 for i,f in enumerate(range(s0,s1-16,16)):
     key(cake,f,"rotation_euler",(0,0,(f-s0)/(s1-s0)*math.tau))
 key(cake,s1,"rotation_euler",(0,0,math.tau))
@@ -402,13 +452,43 @@ if not SAGA:
 for bid,who,a,b_,_ in TALK:   # a voice in the dark: two pale eyes
     if who=="king" and WHO!="king" and T.get("blackout"):
         for d_ in (-1,1): q=ball((d_*.26,-1.6+SY,4.3+SZ),.13,mat("DDF0FF",.4,emit=9),(1,.5,.62)); q.rotation_euler=(0,.25*d_,0); show(q,a-6)
-for bid,who,a,b_,_ in TALK:   # whoever speaks, moves
+ENV={(b["id"],int(l["start"]*FPS)+1):l.get("env") or [] for b in T["beats"] for l in b.get("lines",[])}
+def lin_keys(o):
+    for c in (o.animation_data.action.fcurves if o.animation_data and o.animation_data.action else []):
+        for q in c.keyframe_points: q.interpolation="LINEAR"
+for who,sm,o,tg,te,w,mz in MOUTHS:      # shut unless speaking, then as open as the voice is loud
+    for q in (o,tg,te): key(q,1,"hide_render",True)
+    key(sm,1,"hide_render",False); n_=o.location.copy(); n2=te.location.copy(); n3=tg.location.copy()
+    for bid,wh,a,b_,_ in TALK:
+        if wh!=who: continue
+        env=ENV[(bid,a)]
+        for q in (o,tg,te): key(q,a,"hide_render",False); key(q,b_+1,"hide_render",True)
+        key(sm,a,"hide_render",True); key(sm,b_+1,"hide_render",False)
+        for f in range(a,b_+1):
+            i=f-a; e=max(env[i:i+2] or [0]); wide=.8+.2*math.sin(i*1.7+len(bid)); h=w*(.14+.62*e)
+            key(o,f,"scale",Vector((w*wide,w*.22,h))); key(tg,f,"scale",Vector((w*wide*.62,w*.16,h*.42))); key(tg,f,"location",n3+Vector((0,0,w*.2-h*.48)))
+            key(te,f,"scale",Vector((wide*.92,1,min(1,max(.05,e*1.1))))); key(te,f,"location",n2+Vector((0,0,h*.72-w*.3)))
+if FOE=="duck":
+    z0=beak.location.copy()
+    for bid,wh,a,b_,_ in TALK:
+        if wh=="admiral":
+            for f in range(a,b_+2): e=(ENV[(bid,a)][f-a:f-a+2] or [0]); key(beak,f,"location",z0+Vector((0,0,-.13*max(e) if f<=b_ else 0)))
+for i,(g_,z) in enumerate(BLINK):
+    for o in g_:
+        s_=o.scale.copy(); f=30+(i//2)*23
+        while f<N: key(o,f,"scale",s_); key(o,f+2,"scale",Vector((s_.x,s_.y,s_.z*.06))); key(o,f+4,"scale",s_); f+=61+(f*7)%37
+for who,o in BROWS:      # brows jump at the start of a line and settle
+    z=o.location.copy(); r=o.rotation_euler.copy()
+    for bid,wh,a,b_,_ in TALK:
+        if wh==who: key(o,a-1,"location",z); key(o,a+3,"location",z+Vector((0,0,.09))); key(o,min(b_,a+14),"location",z+Vector((0,0,.03))); key(o,b_+3,"location",z)
+for bid,who,a,b_,_ in TALK:   # the whole body follows the voice
     o=pinky if who=="pinky" else toast if who==WHO else None
     if o is None or (o is pinky and bid=="reveal"): continue
-    amp=.055 if o is pinky else .075
-    key(o,a,"rotation_euler",(0,0,0))
-    for i,f in enumerate(range(a+3,b_-2,5)): key(o,f,"rotation_euler",(-.05 if i%2 else .02,(-1)**i*amp*(1 if i%3 else .4),0))
-    key(o,b_,"rotation_euler",(0,0,0))
+    env=ENV[(bid,a)]; amp=.05 if o is pinky else .06; key(o,a-3,"rotation_euler",(0,0,0)); e_=0
+    for f in range(a,b_,2):
+        i=f-a; e_=e_*.55+.45*max(env[i:i+2] or [0]); key(o,f,"rotation_euler",(-.05*e_,amp*math.sin(i*.23+len(bid)),.05*math.sin(i*.11)))
+        if bid!="rules": key(o,f,"scale",Vector((1-.022*e_,1-.022*e_,1+.05*e_)))
+    key(o,b_+4,"rotation_euler",(0,0,0)); key(o,b_+4,"scale",Vector((1,1,1)))
 for o,dz in pops:
     z=o.location.copy(); pop_=g0+int((g1-g0)*.72)
     for f,d in ((1,0),(pop_,0),(pop_+6,dz*1.8),(pop_+12,dz*.85),(pop_+16,dz)): key(o,f,"location",z+Vector((0,0,d)))
@@ -458,8 +538,11 @@ if SAGA:   # story beats are cut like a film: each line gets its own shot
         if v=="board": a=WIDE; b_=PUSH
         else:
             i=seen_.get(v,(int(T.get("ep",0))+len(v))%2); seen_[v]=i+1; pos,look=VIEW[v][i%len(VIEW[v])]
-            m=lambda q:(q[0]*MS,q[1]+SY,q[2]+SZ); a=(m(pos),m(look),m(look)); p2=tuple(q*.9+w*.1 for q,w in zip(pos,look)); b_=(m(p2),m(look),m(look))
-        shot(f-.5 if f>1 else 1,*a); shot(g-.6,*b_); CUTS.append(f)
+            pos=tuple(w+(q-w)*(.86 if v in("pinky","rival") else .92) for q,w in zip(pos,look)); m=lambda q:(q[0]*MS,q[1]+SY,q[2]+SZ); a=(m(pos),m(look),m(look)); p2=tuple(q*.88+w*.12 for q,w in zip(pos,look)); b_=(m(p2),m(look),m(look))
+        if f==1:      # the very first picture is a fast push in, so the video starts moving at once
+            far=tuple(w+(q-w)*1.45 for q,w in zip(a[0],a[1])); shot(1,far,a[1],a[2]); shot(9,*a)
+        else: shot(f-.5,*a)
+        shot(g-.6,*b_); CUTS.append(f)
     for i,(bid,who,a,b_,v) in enumerate(TALK):
         if bid not in("hook","stakes","lesson","gag"): continue
         nxt=TALK[i+1][2] if i+1<len(TALK) and TALK[i+1][0]==bid else {"hook":s0,"stakes":ru0,"lesson":g0,"gag":B["cta"][0]}[bid]
@@ -468,23 +551,23 @@ if SAGA:   # story beats are cut like a film: each line gets its own shot
     shot(ru0-.5,*WIDE); CUTS.append(ru0); f=B["cta"][0]; shot(f-.5,*WIDE); shot(N,*PUSH); CUTS.append(f)
 else: shot(B["cta"][0]+16,*WIDE); shot(N,*PUSH)
 
-for loc,en,sz,col,look in (((-7,-8,11),1600,2.2,KEYC,(0,-1,2)),((9,-7,4),300,6,(.72,.8,1),(0,0,3)),((6,3,9),900,1.5,(1,.45,.7) if THEME in("parlour","night") else (1,.9,.8),(0,-1,3)),((-7,3,6),600,1.5,(.5,.65,1),(0,-1,2)),((0,3,12),900,4,(1,.6,.75) if THEME=="parlour" else KEYC,(0,9,6))):
+for loc,en,sz,col,look in (((-6.5,-8,10),2300,1.5,KEYC,(0,-1,2)),((9,-7,4),260,6,(.72,.8,1),(0,0,3)),((6,3,9),1700,1.2,(1,.45,.7) if THEME in("parlour","night") else (1,.9,.8),(0,-1,3)),((-7,3,6),1300,1.2,(.5,.65,1),(0,-1,2)),((0,3,12),900,4,(1,.6,.75) if THEME=="parlour" else KEYC,(0,9,6))):
     L=bpy.data.lights.new("a","AREA"); L.energy=en; L.size=sz; L.color=col
     o=bpy.data.objects.new("a",L); S.collection.objects.link(o); o.location=loc
     o.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat("-Z","Y").to_euler()
     LAMPS=globals().get("LAMPS",[]); LAMPS.append(L)
 S.world=bpy.data.worlds.new("w"); S.world.use_nodes=True
-bg=S.world.node_tree.nodes["Background"]; bg.inputs[0].default_value=lin(WORLD); bg.inputs[1].default_value=WS
+bg=S.world.node_tree.nodes["Background"]; bg.inputs[0].default_value=lin(WORLD); WS*=.55; bg.inputs[1].default_value=WS
 if T.get("blackout"):   # the lights go out just before the last line of the story
     q=[x for x in TALK if x[0]=="gag"][-1]; DARK_T.append((q[2]-8,B["cta"][0]-1))
 for a,b_ in DARK_T:
     for o_,path,v in [(L,"energy",L.energy) for L in LAMPS]+[(bg.inputs[1],"default_value",WS)]:
         for f,k in ((a-3,1),(a,.035),(b_-3,.035),(b_,1)): setattr(o_,path,v*k); o_.keyframe_insert(path,frame=f)
         setattr(o_,path,v)
-S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Medium High Contrast"; S.view_settings.exposure={"parlour":.15,"night":.25,"kitchen":-.05,"garden":-.2,"beach":-.3,"snow":-.2}[THEME]
+S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Punchy"; S.view_settings.exposure={"parlour":.6,"night":.65,"kitchen":.35,"garden":.2,"beach":.15,"snow":.2}[THEME]
 
 R=S.render; R.engine="CYCLES"; C=S.cycles
-Q=int(os.environ.get('QUALITY','0')); SAMPLES,SCALE,BLUR=((48,100,True),(36,100,True),(28,100,True),(24,85,True),(20,75,True),(16,67,False))[Q]
+Q=int(os.environ.get('QUALITY','0')); SAMPLES,SCALE,BLUR=((40,100,True),(30,100,True),(22,100,True),(16,100,True),(12,100,True),(12,85,True))[Q]
 C.samples=SAMPLES; C.use_denoising=True; C.use_adaptive_sampling=True; C.adaptive_threshold=.02; C.max_bounces=6
 R.resolution_x,R.resolution_y=1080,1920; R.fps=FPS; R.use_persistent_data=True
 R.resolution_percentage=SCALE; R.use_motion_blur=BLUR; R.image_settings.file_format="JPEG"; R.image_settings.quality=95
@@ -511,11 +594,11 @@ else:
         fast=[(1,32),(s0-2,s0+30),(s1-20,ru0+16),(ru1-2,th0+16),(th1-2,p0+16),*([(th0,p0+4)] if KIND=='cups' else []),(r0-2,count+4),(burst-2,burst+46),(L0-2,L0+16),(g0-2,g0+46),(pop-2,pop+18),(C0-2,C0+18)]
         if SAGA: fast=[(1,3),(ru1-2,th0+16),(th1-2,p0+16),*([(th0,p0+4)] if KIND=='cups' else []),(r0-2,count+4),(burst-2,burst+46),(pop-2,pop+18)]+[(c,c+1) for c in CUTS]+[(a-4,a+2) for a,b in DARK_T]
         full=lambda f: any(a<=f<=b for a,b in fast)
-        last=None; drawn=0
+        last=None; drawn=0; skipped=[]
         for f in todo:
             n=f"{ROOT}/build/frames/{f:05d}.jpg"
-            if last==f-1 and not full(f): shutil.copy(f"{ROOT}/build/frames/{last:05d}.jpg",n)
+            if last==f-1 and f<N and not full(f) and not full(f+1): skipped.append(f)      # smooth.py draws these
             else: render(f,f"frames/{f:05d}.jpg"); last=f; drawn+=1
-        print("DREW",drawn,"of",N,flush=True)
+        json.dump(skipped,open(f"{ROOT}/build/skipped.json","w")); print("DREW",drawn,"of",N,flush=True)
     else:
         for f in todo: render(f,f"frames/{f:05d}.jpg")

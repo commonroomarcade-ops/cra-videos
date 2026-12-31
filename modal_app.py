@@ -11,6 +11,7 @@ image=(modal.Image.debian_slim(python_version="3.11")
  .apt_install("curl","ffmpeg","libxi6","libxxf86vm1","libxfixes3","libxrender1","libgl1","libsm6","libxkbcommon0")
  .pip_install("bpy==4.2.0","kokoro-onnx","soundfile")
  .run_commands(f"mkdir /m && cd /m && curl -fLO {KOKORO}/kokoro-v1.0.onnx && curl -fLO {KOKORO}/voices-v1.0.bin && curl -fL -o font.ttf {FONT}")
+ .pip_install("opencv-python-headless")
  .env({"CRA_APP":NAME}).add_local_dir("pipeline","/app/pipeline").add_local_dir("assets","/app/assets").add_local_dir("episodes","/app/episodes"))
 app=modal.App(NAME,image=image); vol=modal.Volume.from_name("cra-out" if NAME=="cra-videos" else NAME,create_if_missing=True)
 OUT=pathlib.Path("/out")
@@ -24,7 +25,7 @@ def make(name:str,quality:int=None):
     vol.reload(); st=load(); q=st["quality"] if quality is None else quality
     env={**os.environ,"GPU":"1","TWOS":"1","QUALITY":str(q)}; why=None
     try:
-        for c in (["pipeline/voice.py",f"episodes/{name}.json"],["pipeline/scene.py","--","build/timing.json","0","1"],["pipeline/assemble.py"]):
+        for c in (["pipeline/voice.py",f"episodes/{name}.json"],["pipeline/scene.py","--","build/timing.json","0","1"],["pipeline/smooth.py"],["pipeline/assemble.py"]):
             subprocess.run(["python",*c],cwd=w,env=env,check=True)
         r=subprocess.run(["python","pipeline/qa.py","build/reel.mp4","build/sheet.jpg"],cwd=w,capture_output=True,text=True); qa=json.loads(r.stdout)
         if not qa["ok"]: why="; ".join(qa["problems"]); subprocess.run(["cp",f"{w}/build/reel.mp4",f"/out/{name}.rejected.mp4"])
