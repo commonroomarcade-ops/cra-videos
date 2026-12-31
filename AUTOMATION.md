@@ -30,6 +30,11 @@
 ## Writing in batches
 Write only when fewer than 6 episodes after today are scripted, and then write 9 at once. Other days skip it.
 
+**Once only, on 31 December 2026:** December's unused credit should expire that night. After writing the 9 and deploying, render them all the same day at the higher setting: in `modal.trigger`, `make.spawn("016",quality=2)` and so on (see the git log of 31 Dec 00:23 for the form). Stop if the month's estimate would pass $26.
+
+## The look (rebuilt 31 December, the owner found the old one awful)
+Keep all of this: full 1080x1920 at every setting but the lowest, 24 smooth pictures a second (`smooth.py` draws the in-betweens), mouths driven by the voice, big eyes that blink, brows that react, close shots, toys in the foreground, real grass, marble, sand and snow, strong key and rim light, word-by-word captions. If money is short, lower samples or render fewer videos. Never go back to a smaller picture.
+
 ## Getting better
 Run `insights` on Sundays. Change nothing on fewer than 6 videos per group. One experiment at a time, in the episode as `"exp": {"name": "opening", "arm": "dare"}`:
 - **Now: `opening`**, episodes 016 to 039. Alternate the arm between episodes, so both get every time slot. `line`: the hook opens on a character saying something odd, as before. `dare`: Pinky's first line challenges the viewer about today's puzzle in under 12 words, then the scene starts. Judge by watch time against the platform's usual, then keep the winner.
