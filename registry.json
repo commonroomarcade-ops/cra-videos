@@ -450,7 +450,8 @@
    "youtube": {
     "state": "scheduled",
     "error": "YouTube is temporarily limiting requests. If this post has not gone out, try again in a few minutes.",
-    "post_id": "4b46e46a-e4cf-4422-8b2b-be167f65a82d"
+    "post_id": "4b46e46a-e4cf-4422-8b2b-be167f65a82d",
+    "url": "https://www.youtube.com/watch?v=9KGrWFWMvqc"
    }
   }
  },
@@ -490,7 +491,8 @@
    "youtube": {
     "state": "scheduled",
     "error": "YouTube is temporarily limiting requests. If this post has not gone out, try again in a few minutes.",
-    "post_id": "3aef03c6-2ac1-4c88-b9c4-575cd922cf8a"
+    "post_id": "3aef03c6-2ac1-4c88-b9c4-575cd922cf8a",
+    "url": "https://www.youtube.com/watch?v=MoYJSgjb6vc"
    }
   }
  },
@@ -530,7 +532,8 @@
    "youtube": {
     "state": "scheduled",
     "error": "YouTube is temporarily limiting requests. If this post has not gone out, try again in a few minutes.",
-    "post_id": "5ea4cc6f-0271-4db3-a1c2-1cbd0bb91a50"
+    "post_id": "5ea4cc6f-0271-4db3-a1c2-1cbd0bb91a50",
+    "url": "https://www.youtube.com/watch?v=sVCVAYIp9CY"
    }
   }
  },
@@ -707,6 +710,132 @@
     "state": "scheduled",
     "post_id": "6b360cc62d966fc1e3112dcd"
    }
+  }
+ },
+ "016": {
+  "id": "CRA-V016",
+  "title": "Everyone's a suspect, even the cactus",
+  "format": "Lights Out story chapter",
+  "game": "Truth and lies doors",
+  "solution": "door 3",
+  "solution_checked": true,
+  "day": "2027-01-02",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "line"
+  }
+ },
+ "017": {
+  "id": "CRA-V017",
+  "title": "Somebody is stealing the candles",
+  "format": "Lights Out story chapter",
+  "game": "What changed?",
+  "solution": "number 7",
+  "solution_checked": true,
+  "day": "2027-01-03",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "dare"
+  }
+ },
+ "018": {
+  "id": "CRA-V018",
+  "title": "The duck selling tins of secrets",
+  "format": "Lights Out story chapter",
+  "game": "Follow the cup",
+  "solution": "cup 3",
+  "solution_checked": true,
+  "day": "2027-01-03",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "line"
+  }
+ },
+ "019": {
+  "id": "CRA-V019",
+  "title": "The toaster who locked himself in",
+  "format": "Lights Out story chapter",
+  "game": "Crack the code",
+  "solution": "362",
+  "solution_checked": true,
+  "day": "2027-01-03",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "dare"
+  }
+ },
+ "020": {
+  "id": "CRA-V020",
+  "title": "The snowman kept the receipt",
+  "format": "Lights Out story chapter",
+  "game": "Noughts and crosses",
+  "solution": "square 4",
+  "solution_checked": true,
+  "day": "2027-01-04",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "line"
+  }
+ },
+ "021": {
+  "id": "CRA-V021",
+  "title": "The king wants the duck banished",
+  "format": "Lights Out story chapter",
+  "game": "Mate in one",
+  "solution": "C",
+  "solution_checked": true,
+  "day": "2027-01-04",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "dare"
+  }
+ },
+ "022": {
+  "id": "CRA-V022",
+  "title": "The duck baked an apology",
+  "format": "Lights Out story chapter",
+  "game": "Odd one out",
+  "solution": "number 11",
+  "solution_checked": true,
+  "day": "2027-01-04",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "line"
+  }
+ },
+ "023": {
+  "id": "CRA-V023",
+  "title": "Keep the snowman in the freezer",
+  "format": "Lights Out story chapter",
+  "game": "Four in a row",
+  "solution": "column 4",
+  "solution_checked": true,
+  "day": "2027-01-05",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "dare"
+  }
+ },
+ "024": {
+  "id": "CRA-V024",
+  "title": "The kettle who loved a snowman",
+  "format": "Lights Out story chapter",
+  "game": "Move one match",
+  "solution": "2+4=6",
+  "solution_checked": true,
+  "day": "2027-01-05",
+  "state": "scripted",
+  "exp": {
+   "name": "opening",
+   "arm": "line"
   }
  }
 }
