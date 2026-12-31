@@ -14,7 +14,7 @@ Made automatically from the registry. Times are UK time. For machines: [calendar
 
 | Video | Game | With | TikTok | Instagram | Facebook | YouTube |
 |---|---|---|---|---|---|---|
-| The snowman who forgot everything | Truth and lies doors | Mr Frost | 12:10 scheduled | 12:25 scheduled | 12:40 scheduled | 12:00 scheduled |
+| The snowman who forgot everything | Truth and lies doors | Mr Frost | 12:10 scheduled | 12:25 scheduled | 12:40 scheduled | [12:00 verified](https://www.youtube.com/watch?v=9KGrWFWMvqc) |
 | The kettle who sees the future | Move one match | Madame Steam | 17:10 scheduled | 17:25 scheduled | 17:40 scheduled | 17:00 scheduled |
 | The cactus guarding the king's safe | Crack the code | Prickle | 20:10 scheduled | 20:25 scheduled | 20:40 scheduled | 20:00 scheduled |
 

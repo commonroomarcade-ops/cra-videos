@@ -176,7 +176,8 @@
     },
     "youtube": {
      "time": "12:00",
-     "state": "scheduled"
+     "state": "verified",
+     "url": "https://www.youtube.com/watch?v=9KGrWFWMvqc"
     }
    }
   },
