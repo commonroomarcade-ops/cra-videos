@@ -1,0 +1,23 @@
+1
+00:00:00,120 --> 00:00:04,418
+One clock stopped. One is a minute slow. One runs backwards. Which is right most often?
+
+2
+00:00:06,067 --> 00:00:07,240
+Let us run one whole day.
+
+3
+00:00:12,490 --> 00:00:13,891
+Backwards! Four times a day.
+
+4
+00:00:14,240 --> 00:00:15,640
+The stopped one gets two.
+
+5
+00:00:15,890 --> 00:00:17,477
+And the slow one? Never. Not once.
+
+6
+00:00:17,928 --> 00:00:19,376
+So which one would you rather own?

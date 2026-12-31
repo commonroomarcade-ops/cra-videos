@@ -1,0 +1,27 @@
+1
+00:00:00,120 --> 00:00:04,275
+I hop like a knight. He walks one square at a time. Who gets the crown first?
+
+2
+00:00:05,424 --> 00:00:05,959
+Go!
+
+3
+00:00:08,308 --> 00:00:09,390
+Me! Two hops.
+
+4
+00:00:09,589 --> 00:00:12,861
+Again. But now the crown is right beside us.
+
+5
+00:00:14,211 --> 00:00:14,964
+Begin.
+
+6
+00:00:16,714 --> 00:00:18,721
+One step. She needed three.
+
+7
+00:00:19,071 --> 00:00:23,046
+Fine. So how many hops to the square diagonally next to me? Comment it.

@@ -1,0 +1,19 @@
+1
+00:00:00,120 --> 00:00:03,375
+Thirty ducks, dancing together. One is out of step. Find it!
+
+2
+00:00:07,825 --> 00:00:09,525
+There! Row four, second along.
+
+3
+00:00:09,875 --> 00:00:10,977
+He is new.
+
+4
+00:00:11,227 --> 00:00:13,064
+This one is much harder. Which duck?
+
+5
+00:00:17,315 --> 00:00:19,164
+Got it? Comment the row and the number.

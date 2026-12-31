@@ -1,0 +1,27 @@
+1
+00:00:00,120 --> 00:00:03,034
+One string is tied to the cake. Which one do I pull?
+
+2
+00:00:04,585 --> 00:00:05,214
+Pulling!
+
+3
+00:00:07,964 --> 00:00:10,293
+It was C. And that was my cake.
+
+4
+00:00:10,493 --> 00:00:12,393
+Again. Four strings now. Be quick.
+
+5
+00:00:14,143 --> 00:00:14,678
+Go!
+
+6
+00:00:16,728 --> 00:00:18,634
+B! Stop stealing my cake.
+
+7
+00:00:18,885 --> 00:00:20,461
+Did you get both? Be honest.

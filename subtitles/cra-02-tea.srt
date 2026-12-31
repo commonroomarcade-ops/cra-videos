@@ -1,0 +1,27 @@
+1
+00:00:00,120 --> 00:00:02,883
+One kettle. Four cups. Which cup fills first?
+
+2
+00:00:04,533 --> 00:00:05,813
+Pouring, darling.
+
+3
+00:00:08,362 --> 00:00:10,246
+Cup four! The other three are blocked.
+
+4
+00:00:10,496 --> 00:00:13,506
+Then I shall pull out one plug. Which cup wins now?
+
+5
+00:00:14,957 --> 00:00:15,880
+And pour.
+
+6
+00:00:18,030 --> 00:00:19,468
+Cup two. It is closer.
+
+7
+00:00:19,719 --> 00:00:21,404
+I saw that coming, of course.

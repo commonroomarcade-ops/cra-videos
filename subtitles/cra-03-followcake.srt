@@ -1,0 +1,27 @@
+1
+00:00:00,120 --> 00:00:02,432
+One toaster has the cake. Do not lose it.
+
+2
+00:00:02,633 --> 00:00:03,167
+Go!
+
+3
+00:00:07,718 --> 00:00:08,458
+Which one?
+
+4
+00:00:10,208 --> 00:00:12,041
+Number one. Hands off.
+
+5
+00:00:12,492 --> 00:00:14,905
+Too easy? This time it is twice as fast.
+
+6
+00:00:14,955 --> 00:00:15,490
+Go!
+
+7
+00:00:17,690 --> 00:00:19,900
+Comment your number. I will know if you guessed.

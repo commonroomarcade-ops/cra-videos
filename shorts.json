@@ -1,0 +1,105 @@
+{
+ "project": "Common Room Arcade",
+ "batch": "shorts-2d-1",
+ "timezone": "Europe/London",
+ "videos": [
+  {
+   "file": "cra-06-oddduck.mp4",
+   "url": "https://raw.githubusercontent.com/commonroomarcade-ops/cra-videos/shorts-2d-1/cra-06-oddduck.mp4",
+   "date": "2027-01-02",
+   "times": {
+    "tiktok": "15:10",
+    "instagram": "15:25",
+    "facebook": "15:40"
+   },
+   "title": "30 ducks. One is out of step.",
+   "caption": "Round one is easy. Round two is not.\n\nComment the row and the duck 🦆\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #spottheoddoneout #games",
+   "answer": "Round two: row 5, duck 4.",
+   "status": "ready"
+  },
+  {
+   "file": "cra-01-strings.mp4",
+   "url": "https://raw.githubusercontent.com/commonroomarcade-ops/cra-videos/shorts-2d-1/cra-01-strings.mp4",
+   "date": "2027-01-03",
+   "times": {
+    "tiktok": "15:10",
+    "instagram": "15:25",
+    "facebook": "15:40"
+   },
+   "title": "Which string is tied to the cake?",
+   "caption": "Pinky wants the cake. Crumbs would like it back.\n\nDid you get both? 🍰\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #maze #games",
+   "answer": "C in round one, B in round two.",
+   "status": "ready"
+  },
+  {
+   "file": "cra-03-followcake.mp4",
+   "url": "https://raw.githubusercontent.com/commonroomarcade-ops/cra-videos/shorts-2d-1/cra-03-followcake.mp4",
+   "date": "2027-01-04",
+   "times": {
+    "tiktok": "15:10",
+    "instagram": "15:25",
+    "facebook": "15:40"
+   },
+   "title": "Follow the cake. Don't lose it.",
+   "caption": "Nine toasters, one cake. Then it gets twice as fast.\n\nComment your number 👇\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #focus #games",
+   "answer": "Round two: number 3.",
+   "status": "ready"
+  },
+  {
+   "file": "cra-04-knight.mp4",
+   "url": "https://raw.githubusercontent.com/commonroomarcade-ops/cra-videos/shorts-2d-1/cra-04-knight.mp4",
+   "date": "2027-01-05",
+   "times": {
+    "tiktok": "15:10",
+    "instagram": "15:25",
+    "facebook": "15:40"
+   },
+   "title": "Knight v king: who gets the crown?",
+   "caption": "Moving the crown closer makes it harder.\n\nHow many hops to the square diagonally next to Pinky? ♞\n\nPlay at commonroomarcade.com\n\n#chess #puzzle #brainteaser #chesstok",
+   "answer": "4 from the corner, even though it is right next door.",
+   "status": "ready"
+  },
+  {
+   "file": "cra-07-clocks.mp4",
+   "url": "https://raw.githubusercontent.com/commonroomarcade-ops/cra-videos/shorts-2d-1/cra-07-clocks.mp4",
+   "date": "2027-01-06",
+   "times": {
+    "tiktok": "15:10",
+    "instagram": "15:25",
+    "facebook": "15:40"
+   },
+   "title": "Three broken clocks. Which is best?",
+   "caption": "One stopped, one a minute slow, one running backwards.\n\nWhich would you keep? ⏰\n\nPlay at commonroomarcade.com\n\n#riddle #puzzle #brainteaser #logic",
+   "answer": "The backwards one is right 4 times a day, the stopped one twice, the slow one never.",
+   "status": "ready"
+  },
+  {
+   "file": "cra-02-tea.mp4",
+   "url": "https://raw.githubusercontent.com/commonroomarcade-ops/cra-videos/shorts-2d-1/cra-02-tea.mp4",
+   "date": "2027-01-07",
+   "times": {
+    "tiktok": "15:10",
+    "instagram": "15:25",
+    "facebook": "15:40"
+   },
+   "title": "Which cup fills first?",
+   "caption": "Madame Steam is pouring. Look closely at the pipes.\n\nDid you spot the plugs? 🫖\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #logicpuzzle #games",
+   "answer": "Cup 4 first, then cup 2 once its plug comes out.",
+   "status": "ready"
+  },
+  {
+   "file": "cra-05-lastsweet.mp4",
+   "url": "https://raw.githubusercontent.com/commonroomarcade-ops/cra-videos/shorts-2d-1/cra-05-lastsweet.mp4",
+   "date": "2027-01-08",
+   "times": {
+    "tiktok": "15:10",
+    "instagram": "15:25",
+    "facebook": "15:40"
+   },
+   "title": "Last sweet wins. How many do you take?",
+   "caption": "Leave four and you can't lose. So what about eight?\n\nWhat would you take? 🍬\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #maths #games",
+   "answer": "Nothing works. With 8 sweets, whoever goes first loses if the other player is careful.",
+   "status": "ready"
+  }
+ ]
+}
