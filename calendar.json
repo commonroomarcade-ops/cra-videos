@@ -13,11 +13,6 @@
   "21:30-23:00"
  ],
  "avoid": {
-  "2026-12-30": [
-   "Follow the cup",
-   "Four in a row",
-   "What changed?"
-  ],
   "2026-12-31": [
    "Crack the code",
    "Move one match",
@@ -29,6 +24,21 @@
    "Odd one out"
   ],
   "2027-01-02": [
+   "Four in a row",
+   "Move one match",
+   "Truth and lies doors"
+  ],
+  "2027-01-03": [
+   "Crack the code",
+   "Follow the cup",
+   "What changed?"
+  ],
+  "2027-01-04": [
+   "Mate in one",
+   "Noughts and crosses",
+   "Odd one out"
+  ],
+  "2027-01-05": [
    "Four in a row",
    "Move one match"
   ]
@@ -49,15 +59,18 @@
    "posts": {
     "tiktok": {
      "time": "12:10",
-     "state": "published"
+     "state": "verified",
+     "url": "https://tiktok.com/@playcommonarcade/video/7725068285565308199"
     },
     "instagram": {
      "time": "12:10",
-     "state": "published"
+     "state": "published",
+     "url": "https://www.instagram.com/reel/DhkoZSKMusQ/"
     },
     "facebook": {
      "time": "12:10",
-     "state": "verified"
+     "state": "verified",
+     "url": "https://www.facebook.com/reel/2074780153170510/"
     },
     "youtube": {
      "time": "12:00",
@@ -81,15 +94,18 @@
    "posts": {
     "tiktok": {
      "time": "17:10",
-     "state": "published"
+     "state": "verified",
+     "url": "https://tiktok.com/@playcommonarcade/video/7725147538487069991"
     },
     "instagram": {
      "time": "17:25",
-     "state": "published"
+     "state": "published",
+     "url": "https://www.instagram.com/reel/DhlMpqaI1jg/"
     },
     "facebook": {
      "time": "17:40",
-     "state": "published"
+     "state": "published",
+     "url": "https://www.facebook.com/reel/1522638336407981/"
     },
     "youtube": {
      "time": "17:00",
@@ -113,15 +129,18 @@
    "posts": {
     "tiktok": {
      "time": "20:10",
-     "state": "published"
+     "state": "verified",
+     "url": "https://tiktok.com/@playcommonarcade/video/7725192045656116513"
     },
     "instagram": {
      "time": "20:25",
-     "state": "published"
+     "state": "published",
+     "url": "https://www.instagram.com/reel/DhlgU9ihNeu/"
     },
     "facebook": {
      "time": "20:40",
-     "state": "published"
+     "state": "published",
+     "url": "https://www.facebook.com/reel/1488653466787637/"
     },
     "youtube": {
      "time": "20:00",
@@ -145,19 +164,19 @@
    "posts": {
     "tiktok": {
      "time": "12:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "12:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "12:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "12:00",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -176,19 +195,19 @@
    "posts": {
     "tiktok": {
      "time": "17:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "17:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "17:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "17:00",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -207,19 +226,19 @@
    "posts": {
     "tiktok": {
      "time": "20:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "20:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "20:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "20:00",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -238,15 +257,15 @@
    "posts": {
     "tiktok": {
      "time": "12:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "12:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "12:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "12:00",
@@ -269,15 +288,15 @@
    "posts": {
     "tiktok": {
      "time": "17:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "17:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "17:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "17:00",
@@ -296,6 +315,99 @@
     "The Admiral"
    ],
    "setting": "parlour",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "20:10",
+     "state": "scheduled"
+    },
+    "instagram": {
+     "time": "20:25",
+     "state": "scheduled"
+    },
+    "facebook": {
+     "time": "20:40",
+     "state": "scheduled"
+    },
+    "youtube": {
+     "time": "20:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V014",
+   "date": "2027-01-02",
+   "title": "The king wrote a nine-page speech",
+   "teaser": "The Grey King wants to make friends. He's brought notes. Lights Out, chapter 9. Which column wins for pink?",
+   "game": "Four in a row",
+   "characters": [
+    "Pinky",
+    "The Grey King"
+   ],
+   "setting": "garden",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "scheduled"
+    },
+    "instagram": {
+     "time": "12:25",
+     "state": "scheduled"
+    },
+    "facebook": {
+     "time": "12:40",
+     "state": "scheduled"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V015",
+   "date": "2027-01-02",
+   "title": "It was red this morning",
+   "teaser": "Tock remembers everything he's ever seen. Something is changing it. Lights Out, chapter 10. Which match would you move?",
+   "game": "Move one match",
+   "characters": [
+    "Pinky",
+    "Tock"
+   ],
+   "setting": "beach",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "17:10",
+     "state": "scheduled"
+    },
+    "instagram": {
+     "time": "17:25",
+     "state": "scheduled"
+    },
+    "facebook": {
+     "time": "17:40",
+     "state": "scheduled"
+    },
+    "youtube": {
+     "time": "17:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V016",
+   "date": "2027-01-02",
+   "title": "Everyone's a suspect, even the cactus",
+   "teaser": "Prickle has already searched herself. Lights Out, chapter 11. Two signs are true. Which door?",
+   "game": "Truth and lies doors",
+   "characters": [
+    "Pinky",
+    "Prickle"
+   ],
+   "setting": "night",
    "video": "scripted",
    "posts": {
     "tiktok": {
@@ -317,16 +429,16 @@
    }
   },
   {
-   "id": "CRA-V014",
-   "date": "2027-01-02",
-   "title": "The king wrote a nine-page speech",
-   "teaser": "The Grey King wants to make friends. He's brought notes. Lights Out, chapter 9. Which column wins for pink?",
-   "game": "Four in a row",
+   "id": "CRA-V017",
+   "date": "2027-01-03",
+   "title": "Somebody is stealing the candles",
+   "teaser": "Something in the arcade is fading, and it's scared of the dark. Lights Out, chapter 12. What changed on the shelf?",
+   "game": "What changed?",
    "characters": [
     "Pinky",
-    "The Grey King"
+    "Madame Steam"
    ],
-   "setting": "garden",
+   "setting": "parlour",
    "video": "scripted",
    "posts": {
     "tiktok": {
@@ -348,16 +460,202 @@
    }
   },
   {
-   "id": "CRA-V015",
-   "date": "2027-01-02",
-   "title": "It was red this morning",
-   "teaser": "Tock remembers everything he's ever seen. Something is changing it. Lights Out, chapter 10. Which match would you move?",
+   "id": "CRA-V018",
+   "date": "2027-01-03",
+   "title": "The duck selling tins of secrets",
+   "teaser": "Somebody's buying a lot of paint. Lights Out, chapter 13. Which cup?",
+   "game": "Follow the cup",
+   "characters": [
+    "Pinky",
+    "The Admiral"
+   ],
+   "setting": "beach",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "17:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V019",
+   "date": "2027-01-03",
+   "title": "The toaster who locked himself in",
+   "teaser": "Crumbs has gone grey, and he won't open the door. Lights Out, chapter 14. What's the code?",
+   "game": "Crack the code",
+   "characters": [
+    "Pinky",
+    "Crumbs"
+   ],
+   "setting": "kitchen",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "20:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "20:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "20:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "20:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V020",
+   "date": "2027-01-04",
+   "title": "The snowman kept the receipt",
+   "teaser": "For once, Mr Frost remembers everything. Lights Out, chapter 15. Which square wins two ways?",
+   "game": "Noughts and crosses",
+   "characters": [
+    "Pinky",
+    "Mr Frost"
+   ],
+   "setting": "snow",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "12:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "12:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V021",
+   "date": "2027-01-04",
+   "title": "The king wants the duck banished",
+   "teaser": "The Grey King has a big voice, and he'd like to use it. Lights Out, chapter 16. One move wins it: A, B or C?",
+   "game": "Mate in one",
+   "characters": [
+    "Pinky",
+    "The Grey King"
+   ],
+   "setting": "night",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "17:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V022",
+   "date": "2027-01-04",
+   "title": "The duck baked an apology",
+   "teaser": "The Admiral has something to confess. It comes with icing. Lights Out, chapter 17. Which cupcake is the odd one out?",
+   "game": "Odd one out",
+   "characters": [
+    "Pinky",
+    "The Admiral"
+   ],
+   "setting": "garden",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "20:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "20:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "20:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "20:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V023",
+   "date": "2027-01-05",
+   "title": "Keep the snowman in the freezer",
+   "teaser": "He can see her face. He just has to stay frozen. Lights Out, chapter 18. Which column wins for pink?",
+   "game": "Four in a row",
+   "characters": [
+    "Pinky",
+    "Mr Frost"
+   ],
+   "setting": "kitchen",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "12:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "12:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V024",
+   "date": "2027-01-05",
+   "title": "The kettle who loved a snowman",
+   "teaser": "Madame Steam mustn't get any closer. Lights Out, chapter 19. Which match would you move?",
    "game": "Move one match",
    "characters": [
     "Pinky",
-    "Tock"
+    "Madame Steam"
    ],
-   "setting": "beach",
+   "setting": "snow",
    "video": "scripted",
    "posts": {
     "tiktok": {
