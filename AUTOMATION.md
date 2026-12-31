@@ -17,6 +17,9 @@
 - One writer per file. Claude writes `registry.json` and `episodes/`. The workflows write `checks.json`, `costs.json`, `calendar.json` and `CALENDAR.md`: don't commit those.
 - `calendar.json` and `CALENDAR.md` are the public feed that Dot and the website team read.
 
+## Dot's 2D shorts
+From 2 to 8 January 2027, ChatGPT Dot also posts one 2D short a day (branch `shorts-2d-1`, times in its `shorts.json`: 15:10 TikTok, 15:25 Instagram, 15:40 Facebook). They are not episodes. Never post, count, move or delete them, and always leave one of Buffer's ten slots per channel free for them.
+
 ## No repeats
 `plan` never offers a video twice for a platform, but only knows what `sync` has read. So always sync fresh lists straight before planning, make each call in the plan once, and if a result is unknown treat it as posted until a new list proves otherwise. `sync` prints PROBLEM if two posts look like the same video. Each episode number is used once, ever.
 
