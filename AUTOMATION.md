@@ -80,6 +80,7 @@ The workflows also commit to this repo, so always `git pull --rebase` right befo
 ## Who publishes
 Agreed with the owner on 1 January 2027: Claude makes the videos, Dot publishes them, Codex runs the website. `handover.json` is the switch: from `dot_from`, Dot publishes on the `platforms` listed, reading `publish.json`. Claude keeps any platform not listed.
 - From 4 January 2027 Dot publishes the videos on Instagram and Facebook. Claude publishes them on TikTok (Buffer) and YouTube (vidIQ). On TikTok Dot only looks after the page itself: hiding old posts, bio, picture, carousels, and account warnings.
+- The owner wants YouTube in Buffer too (1 January 2027). Buffer's free plan holds 3 channels and has TikTok, Instagram and Facebook, so the owner has to swap Facebook for YouTube first. Until a YouTube channel (@playcommonarcade) shows in Buffer's `list_channels`, keep using vidIQ. Once it does, tell the owner and move `plan` and the sync over. Never post the same video through both.
 - `plan` prints only what Claude should post. Never post, replace or reschedule one of Dot's: if it is missing, tell the owner.
 - Dot prepares at 06:30 and checks at 22:00 UK. So each video must be finished and in `publish.json` by the evening before, and a file must not change once its day has begun.
 - Dot may post directly in the apps. Buffer still lists those posts, marked "network", and `sync` recognises them by the first line of the caption, so never change a caption after it is published in the feed.
