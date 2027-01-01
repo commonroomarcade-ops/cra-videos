@@ -1,10 +1,9 @@
 {
  "about": "Finished Common Room Arcade videos, ready to publish. Read only. Made automatically.",
- "updated": "2027-01-01T21:37+00:00",
+ "updated": "2027-01-01T23:50+00:00",
  "paused": true,
  "dot_from": "2027-01-04",
  "dot_platforms": [
-  "tiktok",
   "instagram",
   "facebook"
  ],
@@ -30,14 +29,10 @@
    "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-101/101.cover.jpg",
    "seconds": 29.0,
    "handled_by_claude": [
+    "tiktok",
     "youtube"
    ],
    "posts": {
-    "tiktok": {
-     "at": "2027-01-04T12:10+00:00",
-     "state": "to do",
-     "text": "One move left. Which column wins for pink?\n\nPlay Four in a Row at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation"
-    },
     "instagram": {
      "at": "2027-01-04T12:25+00:00",
      "state": "to do",
@@ -59,14 +54,10 @@
    "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-102/102.cover.jpg",
    "seconds": 29.9,
    "handled_by_claude": [
+    "tiktok",
     "youtube"
    ],
    "posts": {
-    "tiktok": {
-     "at": "2027-01-04T17:10+00:00",
-     "state": "to do",
-     "text": "Three cups, one ball, and a very smug duck. Which cup?\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation"
-    },
     "instagram": {
      "at": "2027-01-04T17:25+00:00",
      "state": "to do",
