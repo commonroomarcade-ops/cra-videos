@@ -92,6 +92,7 @@ def text(body,loc,size,m,ext=.04):
     o=bpy.data.objects.new("t",cu); S.collection.objects.link(o); o.location=loc; o.rotation_euler=(math.pi/2,0,0); cu.materials.append(m); return o
 def pulse(o,a,b,period=14):
     for i,f in enumerate(range(a,b,period//2)): key(o,f,"scale",Vector((1.14,)*3 if i%2 else (.96,)*3))
+B.setdefault("stakes",(B["rules"][0],B["rules"][0],0)); B.setdefault("lesson",(B["gag"][0],B["gag"][0],0))      # the short format leaves these two out
 h0,h1,_=B["hook"]; s0,s1,_=B["stakes"]; ru0,ru1,ruL=B["rules"]; th0,th1,_=B["threat"]; p0,p1,pL=B["puzzle"]; r0,r1,rL=B["reveal"]; g0,g1,_=B["gag"]
 span=p1-p0; drop=r0+int(rL*.18); count=r0+int(rL*.45); burst=count+4*int(rL*.09)
 
@@ -318,7 +319,7 @@ def mouth(who,x,y,z,w,side=0):
     o=ball((x,y,z),1,mat("4A0F1C",.45,coat=.3)); tg=ball((x,y-w*.12,z-w*.2),1,mat("F4687E",.4,coat=.6)); te=cube((x,y-w*.17,z+w*.3),(w*1.0,w*.16,w*.16),mat("FFFDF6",.25,coat=1),.02)
     MOUTHS.append((who,sm,o,tg,te,w,z)); return [sm,o,tg,te]
 def eye(x,y,z,r,iris,look):
-    o=[ball((x,y,z),r,mat("FFFDF8",.08,coat=1),(1,.55,1.08)),ball((x+look,y-r*.42,z-r*.04),r*.6,mat(iris,.2,coat=1),(1,.32,1.05)),ball((x+look*1.15,y-r*.55,z-r*.04),r*.36,BLACK,(1,.3,1.05)),ball((x+look+r*.2,y-r*.66,z+r*.22),r*.15,mat("FFFFFF",.2,emit=3),(1,.4,1))]
+    o=[ball((x,y,z),r,mat("FFFDF8",.45,coat=0),(1,.55,1.08)),ball((x+look,y-r*.42,z-r*.04),r*.6,mat(iris,.5,coat=0),(1,.32,1.05)),ball((x+look*1.15,y-r*.55,z-r*.04),r*.36,BLACK,(1,.3,1.05)),ball((x+look+r*.2,y-r*.66,z+r*.22),r*.15,mat("FFFFFF",.2,emit=3),(1,.4,1))]
     BLINK.append((o,z)); return o
 body=svg("pinky_body",.0065,mat("FF7DBB",.2,coat=1)); mane=svg("pinky_mane",.0095,mat("B0357A",.28,coat=1))
 bpy.context.view_layer.update()
@@ -416,7 +417,7 @@ elif STAKE=="key": P+=[torus((0,-2.9,1.05),.22,.065,GOLD),cube((0,-2.9,.5),(.11,
 elif STAKE=="paint": P+=[cyl((0,-2.9,.45),.4,.7,CHROME,(0,0,0),.03),cyl((0,-2.9,.81),.36,.04,PINK,(0,0,0),0),ball((.33,-3.12,.62),.09,PINK,(1,.6,3))]
 elif STAKE=="lantern": P+=[cyl((0,-2.9,.17),.36,.14,INK,(0,0,0)),cyl((0,-2.9,.58),.27,.68,mat("FFC76B",.3,emit=4),(0,0,0)),cone((0,-2.9,1.05),.38,.12,.26,INK),torus((0,-2.9,1.3),.17,.03,INK)]
 elif STAKE=="note":
-    P+=[cube((0,-2.9,.72),(.95,.04,1.15),mat("FFF6DA",.8,coat=0),.01)]; q=text(T.get("note","3:07"),(0,-2.94,.74),.3,INK,.005); P.append(q)
+    P+=[cube((0,-2.9,.72),(.95,.04,1.15),mat("FFF6DA",.8,coat=0),.01)]; q=text(T.get("note","3:07"),(0,-2.94,.74),.3 if len(T.get("note","3:07"))<6 else .2,INK,.005); P.append(q)
 else: P+=[cyl((0,-2.9,.32),.42,.36,GOLD,(0,0,0),.03)]+[cone((math.cos(a*math.tau/7)*.38,-2.9+math.sin(a*math.tau/7)*.38,.66),.13,.01,.36,GOLD) for a in range(7)]+[ball((math.cos(a*math.tau/7)*.38,-2.9+math.sin(a*math.tau/7)*.38,.88),.05,mat("E4573D",.1,coat=1)) for a in range(7)]
 for o in P: adopt(o,cake)
 def toy(k_,x,y,c,turn=0):
@@ -572,7 +573,7 @@ for a,b_ in DARK_T:
     for o_,path,v in [(L,"energy",L.energy) for L in LAMPS]+[(bg.inputs[1],"default_value",WS)]:
         for f,k in ((a-3,1),(a,.035),(b_-3,.035),(b_,1)): setattr(o_,path,v*k); o_.keyframe_insert(path,frame=f)
         setattr(o_,path,v)
-S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Punchy"; S.view_settings.exposure={"parlour":.8,"night":.85,"kitchen":.55,"garden":.45,"beach":.35,"snow":.4}[THEME]
+S.view_settings.view_transform="AgX"; S.view_settings.look="AgX - Punchy"; S.view_settings.exposure={"parlour":.8,"night":.85,"kitchen":.55,"garden":.45,"beach":.12,"snow":.4}[THEME]
 
 R=S.render; R.engine="CYCLES"; C=S.cycles
 Q=int(os.environ.get('QUALITY','0')); SAMPLES,SCALE,BLUR=((40,100,True),(30,100,True),(22,100,True),(16,100,True),(12,100,True),(12,85,True))[Q]

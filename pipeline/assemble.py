@@ -32,8 +32,8 @@ if KIND=="cups":
     a,z=B["threat"]["start"]+8/FPS,B["puzzle"]["start"]-6/FPS; k=len(T["swaps"])
     for i in range(k): whoosh(a+(i+.5)*(z-a)/k); clack(a+(i+1)*(z-a)/k,.3)
 add(fx,0,kick(),.9); add(fx,0,tone(55,.9,3),.5)
-p=B["puzzle"]; cs=p["end"]-5
-for i in range(5): add(fx,cs+i,tone(988 if i==4 else 740,.1,25),.22); add(fx,cs+i+.5,tone(520,.06,40),.1)
+p=B["puzzle"]; CD=5 if p["pad"]>=5 else 4; cs=p["end"]-CD
+for i in range(CD): add(fx,cs+i,tone(988 if i==CD-1 else 740,.1,25),.22); add(fx,cs+i+.5,tone(520,.06,40),.1)
 r=B["reveal"]; rl=r["say_len"]; drop=r["start"]+rl*.18
 clack(drop+10/FPS); clack(drop+16/FPS,.3)
 for i,f in enumerate((523,659,784,1047)): add(fx,r["start"]+rl*(.45+.09*i),tone(f,.6,6),.28)
@@ -87,7 +87,7 @@ for b in T["beats"]:
         for i,l in enumerate(b["lines"]):
             nm,col=TAG[l["who"]]; nxt=b["lines"][i+1]["start"] if i+1<len(b["lines"]) else min(b["end"],l["end"]+.5)
             if l["who"]=="king" and T.get("king_known"): nm="THE GREY KING"
-            if b["id"] in("hook","stakes","lesson","gag"): draw(nm,l["start"],nxt,38,100,"white",col+"@1.0")
+            if b["id"] in("hook","stakes","lesson","gag") or l["who"]!="pinky": draw(nm,l["start"],nxt,38,100,"white",col+"@1.0")
             words(l["text"],l["start"],l["end"],nxt)
         continue
     big=b["id"]=="hook"; lines=wrap(b["cap"],18 if big else 25)
@@ -99,7 +99,7 @@ for b in T["beats"]:
 ru=B["rules"]
 LOW={"drop":1275,"cups":1600,"chess":1770}.get(KIND,335)
 draw({"drop":"YOU ARE PINK","cups":"WATCH THE BALL","spot":"FIND THE ODD ONE OUT","doors":"ONLY ONE SIGN IS TRUE" if T.get("true_count",1)==1 else "TWO SIGNS ARE TRUE","vault":"GREEN: RIGHT PLACE   YELLOW: WRONG PLACE","ttt":"YOU ARE THE PINK CROSS","matches":"MOVE ONE MATCH TO FIX IT","memory":"REMEMBER ALL NINE","chess":"PINK TO MOVE. WIN NOW."}[KIND],ru["start"],p["start"],40 if KIND=="vault" else 44,LOW,"0x29252A","0xF2B8CF@0.95")
-for i in range(5): draw(str(5-i),cs+i,cs+i+1,190,790 if KIND=="chess" else 1700 if KIND=="cups" else 1560)
+for i in range(CD): draw(str(CD-i),cs+i,cs+i+1,190,790 if KIND=="chess" else 1700 if KIND=="cups" else 1560)
 draw({"drop":"Comment your column: 1 to 7","cups":"Comment your cup: 1, 2 or 3","spot":"Comment your number: 1 to 12","doors":"Comment your door: 1, 2 or 3","vault":"Comment the 3-digit code","ttt":"Comment your square: 1 to 9","matches":"Comment the fixed sum","memory":"What changed? Comment 1 to 9","chess":"Comment your move: A, B or C"}[KIND],p["start"],p["end"],36 if KIND=="drop" else 42,LOW,"0x29252A","0xFAF7EF@0.95")
 draw("Did you get it?",r["start"]+rl*.85,r["end"],48,LOW,"0x29252A","0xFAF7EF@0.95")
 if ASS:
@@ -108,3 +108,10 @@ if ASS:
 subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i","build/frames/%05d.jpg","-i","build/mix.wav",
  "-vf",",".join(filters),"-c:v","libx264","-preset","slow","-crf","19","-pix_fmt","yuv420p","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",
  "-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],check=True)
+
+if T.get("cover"):      # a matching cover picture for every video, so the profile pages look designed
+    h=B["hook"]["lines"][0]; f=int((h["start"]+(h["end"]-h["start"])*.55)*FPS)+1; L=T["cover"].split("|"); fl=filters[:5]; y=1290-(len(L)-1)*75
+    for i,x in enumerate(["COMMON ROOM ARCADE"]+L):
+        open(f"build/v{i}.txt","w").write(x)
+        fl.append(f"drawtext=fontfile={F}:textfile=build/v{i}.txt:expansion=none:fontsize=40:fontcolor=white:box=1:boxcolor=0xC2185B:boxborderw=18:x=(w-tw)/2:y={y-95}" if not i else f"drawtext=fontfile={F}:textfile=build/v{i}.txt:expansion=none:fontsize={min(150,int(1750/max(map(len,L))))}:fontcolor={'0xFF7BAF' if i==len(L) else 'white'}:borderw=13:bordercolor=0x1B1720:x=(w-tw)/2:y={y+(i-1)*150}")
+    subprocess.run(["ffmpeg","-y","-v","error","-i",f"build/frames/{f:05d}.jpg","-vf",",".join(fl),"-frames:v","1","-q:v","2","build/cover.jpg"],check=True)

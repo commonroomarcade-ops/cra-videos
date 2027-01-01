@@ -3,7 +3,7 @@ import difflib,glob,json,random,re,sys
 DIRS=((1,0),(0,1),(1,1),(1,-1))
 EMPTY={(1,4),(2,4),(3,4),(4,4),(6,2),(6,3),(6,4),(6,5),(0,2),(1,3),(2,4),(3,5)}  # cells the rules demo lights up
 WORDS="one two three four five six seven eight nine ten eleven twelve".split()
-IDS=["hook","stakes","rules","threat","puzzle","reveal","lesson","gag","cta"]
+IDS=["hook","rules","threat","puzzle","reveal","gag","cta"]
 BANNED="addictive|elite|genius|unbeatable|revolutionary"
 def at(b,c,r): return b[c][r] if 0<=c<7 and 0<=r<len(b[c]) else None
 def lines(b,p): return [[(c+i*x,r+i*y) for i in range(4)] for c in range(7) for r in range(6) for x,y in DIRS if all(at(b,c+i*x,r+i*y)==p for i in range(4))]
@@ -111,7 +111,7 @@ def check():
         for key in ("/".join(k_),"/".join(k_[::-1]),B["hook"],e.get("title") or n):
             if seen.get(key,n)!=n: bad.append(f"{n}: repeats {seen[key]}")
             seen[key]=n
-        for k in ("hook","stakes","gag"):
+        for k in ("hook","gag"):
             for m,j,t in said:
                 if j==k and difflib.SequenceMatcher(None,t.lower(),B[k].lower()).ratio()>.62: bad.append(f"{n}: {k} is too close to {m}")
             said.append((n,k,B[k]))
@@ -156,7 +156,7 @@ def check():
         if kind in NOUN:
             if f"{NOUN[kind]} {WORDS[e['answer']]}" not in R_: err(f"reveal must say '{NOUN[kind]} {WORDS[e['answer']]}'")
             if kind not in("cups","doors","memory"):
-                for k in IDS[:5]:
+                for k in IDS[:4]:
                     if f"{NOUN[kind]} {WORDS[e['answer']]}" in B[k].lower(): err(f"{k} gives the answer away")
         if kind=="drop" and f"column {WORDS[e['threat']]}" not in B["threat"].lower(): err("threat must name the rival's column")
         if n>="005":
@@ -168,10 +168,12 @@ def check():
                     if l[0] not in CAST.values() and l[0]!="pinky": err(f"unknown speaker {l[0]}")
                     if l[0] not in("pinky",who) and not(len(l)>2 and l[2]): err(f"{l[0]} is off screen, so that line needs a shot")
                     if len(l[1].split())>24: err(f"{x['id']}: a line is over 24 words")
-            if not 80<=W<=122: err(f"{W} spoken words, want 80 to 122")
-            if len(B["hook"].split())>28: err("hook is over 28 words")
-            if not any(l[0]!="pinky" for x in e["beats"] if x["id"] in("hook","stakes") for l in x["lines"]): err("the rival must speak early")
-        if e["beats"][IDS.index("puzzle")]["pad"]!=5.2: err("puzzle pad must be 5.2 for the countdown")
+            if not 48<=W<=74: err(f"{W} spoken words, want 48 to 74")
+            if len(B["hook"].split())>13: err("hook is over 13 words")
+            if not e.get("cover") or max(map(len,e["cover"].split("|")))>16: err("cover needs lines of 16 letters or fewer, split with |")
+            if re.search("chapter|part [0-9]",(e["caption"]+e["title"]).lower()): err("every video stands alone: no chapter or part numbers")
+            if not any(l[0]!="pinky" for x in e["beats"] if x["id"] in("hook","rules") for l in x["lines"]): err("the rival must speak early")
+        if e["beats"][IDS.index("puzzle")]["pad"]!=4.2: err("puzzle pad must be 4.2 for the countdown")
         if n>="005" and "common room arcade dot com" not in B["cta"].lower(): err("call to action must name the site")
         if "commonroomarcade.com" not in e["caption"] or not 10<=len(e["title"])<=90: err("title or caption problem")
         if re.search(BANNED,(" ".join(B.values())+e["title"]+e["caption"]).lower()): err("uses a word the brand avoids")
@@ -181,10 +183,10 @@ def check():
         i=int(n); day=[f"{q:03d}" for q in range(i-(i-5)%3,i-(i-5)%3+3)]; day=[q for q in day if q in E_ and q<n]
         for f in ("theme","foe","cam","stake"):
             if f not in L(n): bad.append(f"{n}: look needs {f}")
-            if any(L(q).get(f)==L(n).get(f) for q in day): bad.append(f"{n}: same {f} as another video that day")
+            if any(L(q).get(f)==L(n).get(f)!="note" for q in day): bad.append(f"{n}: same {f} as another video that day")
         if any(E_[q].get("kind","drop")==E_[n].get("kind","drop") for q in day): bad.append(f"{n}: same kind of puzzle as another video that day")
         for q in range(max(5,i-5),i):
-            if E_.get(f"{q:03d}",{}).get("kind","drop")==E_[n].get("kind","drop"): bad.append(f"{n}: same game as {q:03d}, leave at least five videos between")
+            if f"{q:03d}" in E_ and E_[f"{q:03d}"].get("kind","drop")==E_[n].get("kind","drop"): bad.append(f"{n}: same game as {q:03d}, leave at least five videos between")
         for q in range(max(5,i-6),i):
             q=f"{q:03d}"
             if q in E_ and (L(q).get("theme"),L(q).get("foe"))==(L(n).get("theme"),L(n).get("foe")): bad.append(f"{n}: same set and rival as {q}")

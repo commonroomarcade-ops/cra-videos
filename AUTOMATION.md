@@ -1,5 +1,14 @@
 # Daily run
 
+## RELAUNCH, January 2027: read this first
+- **Publishing is paused** while `handover.json` says `"paused": true`. Until the owner approves the new videos in chat, write, render and post nothing. The daily job just replies in one line that the relaunch is waiting for approval.
+- The old videos (002 to 024, "Lights Out") are retired: taken off every page, scripts in `archive/lights-out/`. Never post them again.
+- New series: **Save Me a Seat**, episodes from 101, first day 4 January 2027. Follow `STORY.md`. Short format, about 30 seconds, every video stands alone.
+- **Every platform gets the same care:** the same three videos, the same cover, the same day. If one platform can't be done, say so, don't quietly skip it.
+- Each video has a matching cover picture, `NNN.cover.jpg`, made from the "cover" words in the episode.
+- Where anything below still describes the old story, chapters or longer videos, this section wins.
+
+
 **Which episodes post on a day:** first = 5 + 3 x (days since 2026-12-30), then the next two. 30 Dec: 005 006 007. 31 Dec: 008 009 010. 
 
 **Pipeline:** `episodes/NNN.json` pushed to main and deployed -> Modal renders the next 3 at 02:00 UTC, checks each one, retries a failure once, and tries again at 05:00 -> the `modal` workflow publishes good ones as release `ep-NNN` (video and a contact sheet `NNN.jpg`) by about 07:00.

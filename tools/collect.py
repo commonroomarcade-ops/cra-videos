@@ -14,7 +14,7 @@ for n,(i,x) in sorted(last.items()):
     if x.get("failed"): c["problem"]=x["failed"]; c.setdefault("ok",False); continue
     if c.get("render")==i and c.get("file"): continue
     if not get(f"{n}.mp4"): print("no file yet for",n); continue
-    files=[f"/tmp/{n}.mp4"]+([f"/tmp/{n}.jpg"] if get(f"{n}.jpg") else [])
+    files=[f"/tmp/{n}.mp4"]+[f"/tmp/{q}" for q in (f"{n}.jpg",f"{n}.cover.jpg") if get(q)]
     there=run("gh","release","view",f"ep-{n}").returncode==0
     r=run("gh","release","upload",f"ep-{n}",*files,"--clobber") if there else run("gh","release","create",f"ep-{n}",*files,"--title",f"Episode {n}","--notes","")
     if r.returncode: print("release failed",n,r.stderr[-200:]); continue

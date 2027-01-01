@@ -1,0 +1,148 @@
+{
+ "title": "Don't let the toaster win",
+ "cover": "Don't let|the toaster win",
+ "caption": "One move left. Which column wins for pink?\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "note": "SAVE ME\nA SEAT",
+ "look": {
+  "theme": "parlour",
+  "foe": "toaster",
+  "stake": "note",
+  "mirror": false,
+  "cam": 0,
+  "music": 1
+ },
+ "kind": "drop",
+ "board": [
+  "DP",
+  "DDD",
+  "PPD",
+  "PP",
+  "DP",
+  "PDDPP",
+  "D"
+ ],
+ "answer": 4,
+ "threat": 1,
+ "line": [
+  [
+   2,
+   0
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "threat_line": [
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ]
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "crumbs",
+     "One more move and I win. Nobody tell the horse."
+    ]
+   ],
+   "pad": 0.1
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "I heard that, Crumbs. Pink needs four in a row."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "crumbs",
+     "Column two, and I finally win something."
+    ]
+   ],
+   "pad": 0.5
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Quick! Which column?"
+    ]
+   ],
+   "pad": 4.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Column five! Four in a row!"
+    ]
+   ],
+   "pad": 0.5
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "crumbs",
+     "Fine. I'll get my coat."
+    ],
+    [
+     "pinky",
+     "Why? Losing isn't leaving."
+    ],
+    [
+     "crumbs",
+     "You mean, I've got a seat?"
+    ],
+    [
+     "pinky",
+     "Two, now. Somebody left this. I wonder who.",
+     "prize"
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Pull up a chair. Common room arcade dot com."
+    ]
+   ],
+   "pad": 0.5,
+   "cap": "Pull up a chair. commonroomarcade.com"
+  }
+ ]
+}

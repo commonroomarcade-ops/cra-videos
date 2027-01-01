@@ -1,0 +1,125 @@
+{
+ "title": "Nobody has ever beaten this duck",
+ "cover": "Nobody beats|this duck",
+ "caption": "Three cups, one ball, and a very smug duck. Which cup?\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation",
+ "note": "SAVE ME\nA SEAT",
+ "look": {
+  "theme": "beach",
+  "foe": "duck",
+  "stake": "note",
+  "mirror": true,
+  "cam": 1,
+  "music": 2
+ },
+ "kind": "cups",
+ "start": 1,
+ "swaps": [
+  [
+   2,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   0
+  ]
+ ],
+ "answer": 2,
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "admiral",
+     "Nobody has ever beaten me at this. Nobody's ever asked."
+    ]
+   ],
+   "pad": 0.1
+  },
+  {
+   "id": "rules",
+   "lines": [
+    [
+     "pinky",
+     "I'm asking. Watch the ball."
+    ]
+   ],
+   "pad": 0.5
+  },
+  {
+   "id": "threat",
+   "lines": [
+    [
+     "admiral",
+     "Round it goes. Left, right, and a bit of showing off."
+    ]
+   ],
+   "pad": 1.5
+  },
+  {
+   "id": "puzzle",
+   "lines": [
+    [
+     "pinky",
+     "Right. Which cup?"
+    ]
+   ],
+   "pad": 4.2
+  },
+  {
+   "id": "reveal",
+   "lines": [
+    [
+     "pinky",
+     "Cup three! There it is!"
+    ]
+   ],
+   "pad": 0.5
+  },
+  {
+   "id": "gag",
+   "lines": [
+    [
+     "admiral",
+     "Oh, thank goodness. I never know where it is."
+    ],
+    [
+     "pinky",
+     "Then sit with us, Admiral. Did you write this?",
+     "prize"
+    ],
+    [
+     "admiral",
+     "Madam, I'm a duck. I can't hold a pen."
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "pinky",
+     "Pull up a chair. Common room arcade dot com."
+    ]
+   ],
+   "pad": 0.5,
+   "cap": "Pull up a chair. commonroomarcade.com"
+  }
+ ]
+}

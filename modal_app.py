@@ -33,7 +33,7 @@ def make(name:str,quality:int=None):
     if why:
         note(st,name,t0,q,failed=why); st.setdefault("fails",{})[name]=st.get("fails",{}).get(name,0)+1
         (OUT/"state.json").write_text(json.dumps(st)); vol.commit(); raise RuntimeError(f"{name} failed: {why}")
-    subprocess.run(["cp",f"{w}/build/reel.mp4",f"/out/{name}.mp4"],check=True); subprocess.run(["cp",f"{w}/build/sheet.jpg",f"/out/{name}.jpg"],check=True)
+    subprocess.run(["cp",f"{w}/build/reel.mp4",f"/out/{name}.mp4"],check=True); subprocess.run(["cp",f"{w}/build/sheet.jpg",f"/out/{name}.jpg"],check=True); subprocess.run(["cp",f"{w}/build/cover.jpg",f"/out/{name}.cover.jpg"])
     st.get("fails",{}).pop(name,None); cost=note(st,name,t0,q,qa=qa); print("COST",name,"quality",q,round(cost,3),flush=True)
     if quality is None:
         if cost>SHARE: st["quality"]=min(5,st["quality"]+1)
