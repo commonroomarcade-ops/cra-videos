@@ -7,7 +7,15 @@
   "solution": "column 5",
   "solution_checked": true,
   "day": "2027-01-04",
-  "state": "scripted"
+  "state": "ready",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.319,
+   "minutes": 8.7,
+   "quality": 1
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-101/101.mp4",
+  "seconds": 29.0
  },
  "102": {
   "id": "CRA-V102",
@@ -17,6 +25,14 @@
   "solution": "cup 3",
   "solution_checked": true,
   "day": "2027-01-04",
-  "state": "scripted"
+  "state": "ready",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.321,
+   "minutes": 8.7,
+   "quality": 1
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-102/102.mp4",
+  "seconds": 29.9
  }
 }
