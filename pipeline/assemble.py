@@ -110,7 +110,7 @@ subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i","build/fra
  "-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],check=True)
 
 if T.get("cover"):      # a matching cover picture for every video, so the profile pages look designed
-    h=B["hook"]["lines"][0]; f=int((h["start"]+(h["end"]-h["start"])*.55)*FPS)+1; L=T["cover"].split("|"); fl=filters[:5]; y=375
+    h=B["hook"]["lines"][0]; f=int((h["start"]+(h["end"]-h["start"])*.55)*FPS)+1; L=T["cover"].split("|"); fl=filters[:5]; y=375 if T["look"]["foe"] in("toaster","clock","kettle") else 1360
     for i,x in enumerate(["COMMON ROOM ARCADE"]+L):
         open(f"build/v{i}.txt","w").write(x)
         fl.append(f"drawtext=fontfile={F}:textfile=build/v{i}.txt:expansion=none:fontsize=40:fontcolor=white:box=1:boxcolor=0xC2185B:boxborderw=18:x=(w-tw)/2:y={y-95}" if not i else f"drawtext=fontfile={F}:textfile=build/v{i}.txt:expansion=none:fontsize={min(150,int(1750/max(map(len,L))))}:fontcolor={'0xFF7BAF' if i==len(L) else 'white'}:borderw=13:bordercolor=0x1B1720:x=(w-tw)/2:y={y+(i-1)*150}")
