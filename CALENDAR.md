@@ -14,16 +14,16 @@ Made automatically from the registry. Times are UK time. For machines: [calendar
 
 | Video | Game | With | TikTok | Instagram | Facebook | YouTube |
 |---|---|---|---|---|---|---|
-| The snowman who forgot everything | Truth and lies doors | Mr Frost | [12:10 verified](https://tiktok.com/@playcommonarcade/video/7725439362711719207) | [12:25 published](https://www.instagram.com/reel/DhnOMPlR5CZ/) | [12:40 verified](https://www.facebook.com/reel/1920047815693998/) | [12:00 verified](https://www.youtube.com/watch?v=9KGrWFWMvqc) |
-| The kettle who sees the future | Move one match | Madame Steam | [17:10 verified](https://tiktok.com/@playcommonarcade/video/7725518543772454177) | [17:25 published](https://www.instagram.com/reel/DhnxJu0syWm/) | [17:40 published](https://www.facebook.com/reel/2635724206940311/) | [17:00 verified](https://www.youtube.com/watch?v=MoYJSgjb6vc) |
-| The cactus guarding the king's safe | Crack the code | Prickle | [20:10 verified](https://tiktok.com/@playcommonarcade/video/7725563116297276711) | [20:25 published](https://www.instagram.com/reel/DhoFH8YNC52/) | [20:40 published](https://www.facebook.com/reel/2439923643434679/) | [20:00 verified](https://www.youtube.com/watch?v=sVCVAYIp9CY) |
+| The snowman who forgot everything | Truth and lies doors | Mr Frost | [12:10 verified](https://tiktok.com/@playcommonarcade/video/7725439362711719207) | [12:25 verified](https://www.instagram.com/reel/DhnOMPlR5CZ/) | [12:40 verified](https://www.facebook.com/reel/1920047815693998/) | [12:00 verified](https://www.youtube.com/watch?v=9KGrWFWMvqc) |
+| The kettle who sees the future | Move one match | Madame Steam | [17:10 verified](https://tiktok.com/@playcommonarcade/video/7725518543772454177) | [17:25 verified](https://www.instagram.com/reel/DhnxJu0syWm/) | [17:40 verified](https://www.facebook.com/reel/2635724206940311/) | [17:00 verified](https://www.youtube.com/watch?v=MoYJSgjb6vc) |
+| The cactus guarding the king's safe | Crack the code | Prickle | [20:10 verified](https://tiktok.com/@playcommonarcade/video/7725563116297276711) | [20:25 verified](https://www.instagram.com/reel/DhoFH8YNC52/) | [20:40 verified](https://www.facebook.com/reel/2439923643434679/) | [20:00 verified](https://www.youtube.com/watch?v=sVCVAYIp9CY) |
 
 ## Friday 1 January
 
 | Video | Game | With | TikTok | Instagram | Facebook | YouTube |
 |---|---|---|---|---|---|---|
-| The toaster's plan to lose | Noughts and crosses | Crumbs | 12:10 scheduled | 12:25 scheduled | 12:40 scheduled | [12:00 verified](https://www.youtube.com/watch?v=coE40nVIPgg) |
-| Pinky finds the Grey King | Mate in one | The Grey King | 17:10 scheduled | 17:25 scheduled | 17:40 scheduled | [17:00 verified](https://www.youtube.com/watch?v=FApF8WdX6RY) |
+| The toaster's plan to lose | Noughts and crosses | Crumbs | 12:10 published | 12:25 published | 12:40 verified | [12:00 verified](https://www.youtube.com/watch?v=coE40nVIPgg) |
+| Pinky finds the Grey King | Mate in one | The Grey King | 17:10 published | 17:25 published | 17:40 published | [17:00 verified](https://www.youtube.com/watch?v=FApF8WdX6RY) |
 | Twelve ducks in a line-up | Odd one out | The Admiral | 20:10 scheduled | 20:25 scheduled | 20:40 scheduled | 20:00 scheduled |
 
 ## Saturday 2 January

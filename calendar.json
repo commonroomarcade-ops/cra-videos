@@ -164,7 +164,7 @@
     },
     "instagram": {
      "time": "12:25",
-     "state": "published",
+     "state": "verified",
      "url": "https://www.instagram.com/reel/DhnOMPlR5CZ/"
     },
     "facebook": {
@@ -199,12 +199,12 @@
     },
     "instagram": {
      "time": "17:25",
-     "state": "published",
+     "state": "verified",
      "url": "https://www.instagram.com/reel/DhnxJu0syWm/"
     },
     "facebook": {
      "time": "17:40",
-     "state": "published",
+     "state": "verified",
      "url": "https://www.facebook.com/reel/2635724206940311/"
     },
     "youtube": {
@@ -234,12 +234,12 @@
     },
     "instagram": {
      "time": "20:25",
-     "state": "published",
+     "state": "verified",
      "url": "https://www.instagram.com/reel/DhoFH8YNC52/"
     },
     "facebook": {
      "time": "20:40",
-     "state": "published",
+     "state": "verified",
      "url": "https://www.facebook.com/reel/2439923643434679/"
     },
     "youtube": {
@@ -264,15 +264,15 @@
    "posts": {
     "tiktok": {
      "time": "12:10",
-     "state": "scheduled"
+     "state": "published"
     },
     "instagram": {
      "time": "12:25",
-     "state": "scheduled"
+     "state": "published"
     },
     "facebook": {
      "time": "12:40",
-     "state": "scheduled"
+     "state": "verified"
     },
     "youtube": {
      "time": "12:00",
@@ -296,15 +296,15 @@
    "posts": {
     "tiktok": {
      "time": "17:10",
-     "state": "scheduled"
+     "state": "published"
     },
     "instagram": {
      "time": "17:25",
-     "state": "scheduled"
+     "state": "published"
     },
     "facebook": {
      "time": "17:40",
-     "state": "scheduled"
+     "state": "published"
     },
     "youtube": {
      "time": "17:00",

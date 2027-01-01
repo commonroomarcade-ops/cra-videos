@@ -1,9 +1,14 @@
 {
  "about": "Finished Common Room Arcade videos, ready to publish. Read only. Made automatically.",
- "updated": "2027-01-01T18:47+00:00",
- "dot_from": null,
+ "updated": "2027-01-01T18:52+00:00",
+ "dot_from": "2027-01-04",
+ "dot_platforms": [
+  "tiktok",
+  "instagram",
+  "facebook"
+ ],
  "rules": [
-  "Only publish a video where publisher is dot. Where it is claude, leave it alone.",
+  "Only publish a video where publisher is dot, and only on the platforms listed under its posts. Leave platforms in handled_by_claude alone.",
   "Publish each id once per platform. Check the live account for the same caption first.",
   "Use the video, title, text and time as given."
  ],
@@ -25,17 +30,17 @@
    "posts": {
     "tiktok": {
      "at": "2027-01-01T12:10+00:00",
-     "state": "scheduled",
+     "state": "published",
      "text": "Somebody has to lose, and Crumbs is very good at it. Lights Out, chapter 6. Which square wins two ways?\n\nPlay Noughts & Crosses at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     },
     "instagram": {
      "at": "2027-01-01T12:25+00:00",
-     "state": "scheduled",
+     "state": "published",
      "text": "Somebody has to lose, and Crumbs is very good at it. Lights Out, chapter 6. Which square wins two ways?\n\nPlay Noughts & Crosses at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     },
     "facebook": {
      "at": "2027-01-01T12:40+00:00",
-     "state": "scheduled",
+     "state": "verified",
      "text": "Somebody has to lose, and Crumbs is very good at it. Lights Out, chapter 6. Which square wins two ways?\n\nPlay Noughts & Crosses: https://commonroomarcade.com/board/noughts-and-crosses\n\n#puzzle #mystery #animation #brainteaser"
     },
     "youtube": {
@@ -56,17 +61,17 @@
    "posts": {
     "tiktok": {
      "at": "2027-01-01T17:10+00:00",
-     "state": "scheduled",
+     "state": "published",
      "text": "He's been hiding in the dark for months. Lights Out, chapter 7. One move wins it: A, B or C?\n\nPlay Chess at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     },
     "instagram": {
      "at": "2027-01-01T17:25+00:00",
-     "state": "scheduled",
+     "state": "published",
      "text": "He's been hiding in the dark for months. Lights Out, chapter 7. One move wins it: A, B or C?\n\nPlay Chess at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     },
     "facebook": {
      "at": "2027-01-01T17:40+00:00",
-     "state": "scheduled",
+     "state": "published",
      "text": "He's been hiding in the dark for months. Lights Out, chapter 7. One move wins it: A, B or C?\n\nPlay Chess: https://commonroomarcade.com/board/chess\n\n#puzzle #mystery #animation #brainteaser"
     },
     "youtube": {
@@ -295,12 +300,15 @@
   },
   {
    "id": "CRA-V020",
-   "publisher": "claude",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "The snowman kept the receipt",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-020/020.mp4",
    "preview": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-020/020.jpg",
    "seconds": 43.5,
+   "handled_by_claude": [
+    "youtube"
+   ],
    "posts": {
     "tiktok": {
      "at": "2027-01-04T12:10+00:00",
@@ -316,22 +324,20 @@
      "at": "2027-01-04T12:40+00:00",
      "state": "to do",
      "text": "For once, Mr Frost remembers everything. Lights Out, chapter 15. Which square wins two ways?\n\nPlay Noughts & Crosses: https://commonroomarcade.com/board/noughts-and-crosses\n\n#puzzle #mystery #animation #brainteaser"
-    },
-    "youtube": {
-     "at": "2027-01-04T12:00+00:00",
-     "state": "to do",
-     "text": "For once, Mr Frost remembers everything. Lights Out, chapter 15. Which square wins two ways?\n\nPlay Noughts & Crosses at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     }
    }
   },
   {
    "id": "CRA-V021",
-   "publisher": "claude",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "The king wants the duck banished",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-021/021.mp4",
    "preview": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-021/021.jpg",
    "seconds": 45.9,
+   "handled_by_claude": [
+    "youtube"
+   ],
    "posts": {
     "tiktok": {
      "at": "2027-01-04T17:10+00:00",
@@ -347,22 +353,20 @@
      "at": "2027-01-04T17:40+00:00",
      "state": "to do",
      "text": "The Grey King has a big voice, and he'd like to use it. Lights Out, chapter 16. One move wins it: A, B or C?\n\nPlay Chess: https://commonroomarcade.com/board/chess\n\n#puzzle #mystery #animation #brainteaser"
-    },
-    "youtube": {
-     "at": "2027-01-04T17:00+00:00",
-     "state": "to do",
-     "text": "The Grey King has a big voice, and he'd like to use it. Lights Out, chapter 16. One move wins it: A, B or C?\n\nPlay Chess at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     }
    }
   },
   {
    "id": "CRA-V022",
-   "publisher": "claude",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "The duck baked an apology",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-022/022.mp4",
    "preview": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-022/022.jpg",
    "seconds": 42.8,
+   "handled_by_claude": [
+    "youtube"
+   ],
    "posts": {
     "tiktok": {
      "at": "2027-01-04T20:10+00:00",
@@ -378,22 +382,20 @@
      "at": "2027-01-04T20:40+00:00",
      "state": "to do",
      "text": "The Admiral has something to confess. It comes with icing. Lights Out, chapter 17. Which cupcake is the odd one out?\n\nPlay more games: https://commonroomarcade.com/browse\n\n#puzzle #mystery #animation #brainteaser"
-    },
-    "youtube": {
-     "at": "2027-01-04T20:00+00:00",
-     "state": "to do",
-     "text": "The Admiral has something to confess. It comes with icing. Lights Out, chapter 17. Which cupcake is the odd one out?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     }
    }
   },
   {
    "id": "CRA-V023",
-   "publisher": "claude",
+   "publisher": "dot",
    "date": "2027-01-05",
    "title": "Keep the snowman in the freezer",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-023/023.mp4",
    "preview": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-023/023.jpg",
    "seconds": 40.3,
+   "handled_by_claude": [
+    "youtube"
+   ],
    "posts": {
     "tiktok": {
      "at": "2027-01-05T12:10+00:00",
@@ -409,22 +411,20 @@
      "at": "2027-01-05T12:40+00:00",
      "state": "to do",
      "text": "He can see her face. He just has to stay frozen. Lights Out, chapter 18. Which column wins for pink?\n\nPlay Four in a Row: https://commonroomarcade.com/board/four-in-a-row\n\n#puzzle #mystery #animation #brainteaser"
-    },
-    "youtube": {
-     "at": "2027-01-05T12:00+00:00",
-     "state": "to do",
-     "text": "He can see her face. He just has to stay frozen. Lights Out, chapter 18. Which column wins for pink?\n\nPlay Four in a Row at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     }
    }
   },
   {
    "id": "CRA-V024",
-   "publisher": "claude",
+   "publisher": "dot",
    "date": "2027-01-05",
    "title": "The kettle who loved a snowman",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-024/024.mp4",
    "preview": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-024/024.jpg",
    "seconds": 41.0,
+   "handled_by_claude": [
+    "youtube"
+   ],
    "posts": {
     "tiktok": {
      "at": "2027-01-05T17:10+00:00",
@@ -440,11 +440,6 @@
      "at": "2027-01-05T17:40+00:00",
      "state": "to do",
      "text": "Madame Steam mustn't get any closer. Lights Out, chapter 19. Which match would you move?\n\nPlay more games: https://commonroomarcade.com/browse\n\n#puzzle #mystery #animation #brainteaser"
-    },
-    "youtube": {
-     "at": "2027-01-05T17:00+00:00",
-     "state": "to do",
-     "text": "Madame Steam mustn't get any closer. Lights Out, chapter 19. Which match would you move?\n\nPlay at commonroomarcade.com\n\n#puzzle #mystery #animation #brainteaser"
     }
    }
   }
