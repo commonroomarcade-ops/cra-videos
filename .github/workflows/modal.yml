@@ -25,6 +25,13 @@ jobs:
         run: bash modal.trigger
       - name: Publish finished videos, record costs and checks
         run: |
-          python tools/collect.py
           git config user.name "CRA bot"; git config user.email "bot@users.noreply.github.com"
-          git add costs.json checks.json && git diff --cached --quiet || (git commit -qm "Record renders [skip ci]" && git pull -q --rebase && git push -q)
+          for try in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python tools/collect.py
+            git add costs.json checks.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Record renders [skip ci]"; git push -q origin HEAD:main && exit 0
+            sleep $((try*9))
+          done
+          exit 1

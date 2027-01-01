@@ -17,9 +17,14 @@ jobs:
       - name: Check public links and refresh the calendar
         run: |
           pip install -q chess
-          python3 tools/puzzle.py check
-          python3 tools/registry.py verify
-          python3 tools/registry.py feed
-          python3 tools/registry.py missing
           git config user.name "CRA bot"; git config user.email "bot@users.noreply.github.com"
-          git add checks.json calendar.json publish.json CALENDAR.md && git diff --cached --quiet || (git commit -qm "Refresh status [skip ci]" && git pull -q --rebase && git push -q)
+          python3 tools/puzzle.py check
+          for try in 1 2 3 4; do      # if another job saved first, start again from its version
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/registry.py verify; python3 tools/registry.py feed; python3 tools/registry.py missing
+            git add checks.json calendar.json publish.json CALENDAR.md
+            git diff --cached --quiet && exit 0
+            git commit -qm "Refresh status [skip ci]"; git push -q origin HEAD:main && exit 0
+            sleep $((try*7))
+          done
+          exit 1

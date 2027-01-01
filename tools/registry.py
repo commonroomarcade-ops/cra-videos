@@ -128,7 +128,7 @@ def plan(d,r):
 def missing(d,r):
     m=[f"{n} on {NAMES[k]}: {state(n,k,r.get(n,{}).get('posts',{}).get(k)) or 'never scheduled'}" for n in of(d) for k in PF if due(n,k)+D.timedelta(minutes=30)<now() and state(n,k,r.get(n,{}).get("posts",{}).get(k)) not in("published","verified")]
     left=sum(due(n,k)+D.timedelta(minutes=30)>=now() for n in of(d) for k in PF)
-    print("\n".join(m) or (f"Everything due so far is out, {left} posts still to come today." if left else f"All {len(of(d))} videos went out on all 4 platforms on {d:%-d %B}.")); return m
+    print("\n".join(m) or ("Nothing was due." if not of(d) else f"Everything due so far is out, {left} posts still to come today." if left else f"All {len(of(d))} videos went out on all 4 platforms on {d:%-d %B}.")); return m
 def money(d):
     m=[x for x in COSTS if x["day"].startswith(d.isoformat()[:7])]; return sum(x["cost"] for x in m),len(m)
 def report(d,r):
