@@ -23,7 +23,7 @@ def rd(p,d=None): return json.load(open(p)) if os.path.exists(p) else ({} if d i
 def wr(p,x): open(p,"w").write(json.dumps(x,indent=1,ensure_ascii=False)+"\n")
 now=lambda: D.datetime.fromisoformat(os.environ["CRA_NOW"]) if "CRA_NOW" in os.environ else D.datetime.now(UK)
 EPS={p[-8:-5]:json.load(open(p)) for p in sorted(glob.glob("episodes/*.json"))}
-HAND=rd("handover.json").get("dot_from"); LINKS=rd("links.json"); CHECKS=rd("checks.json"); COSTS=rd("costs.json",[])
+_h=rd("handover.json"); HAND=_h.get("dot_from"); DOT=_h.get("platforms",[]); LINKS=rd("links.json"); CHECKS=rd("checks.json"); COSTS=rd("costs.json",[])
 day=lambda n: START+D.timedelta((int(n)-FIRST)//3) if int(n)>=FIRST else D.date(2026,12,29)
 of=lambda d: [n for n in EPS if int(n)>=FIRST and day(n)==d]
 kind=lambda n: EPS[n].get("kind","drop")
@@ -37,7 +37,7 @@ def caption(n,pf):
     g=LINKS["games"].get(kind(n)); c=EPS[n]["caption"]; old="Play at commonroomarcade.com"
     new=(f"Play {g[0]}: {g[1]}" if g else f"Play more games: {LINKS['browse']}") if pf=="facebook" else f"Play {g[0]} at commonroomarcade.com" if g else old
     return c.replace(old,new)
-def owner(n): return "dot" if HAND and str(day(n))>=HAND else "claude"      # exactly one publisher per video
+def owner(n,k): return "dot" if HAND and k in DOT and str(day(n))>=HAND else "claude"      # exactly one publisher per video on each platform
 def walk(x):
     if isinstance(x,dict):
         yield x
@@ -64,7 +64,7 @@ def sync(files,r):
     for f in files:
         x=json.load(open(f))
         for d in walk(x):
-            if d.get("channelService") in CH and d.get("id") and "status" in d and d.get("via","buffer")=="buffer":
+            if d.get("channelService") in CH and d.get("id") and "status" in d and (d.get("via","buffer")=="buffer" or (d.get("text") or "").split("\n")[0].strip() in byline):
                 n=byline.get((d.get("text") or "").split("\n")[0].strip()); k=d["channelService"]
                 if d["id"] in byid: n,_=byid[d["id"]]
                 if not n: continue
@@ -105,9 +105,9 @@ def plan(d,r):
     for i in range(AHEAD):
         x=d+D.timedelta(i)
         for n in of(x):
-            if owner(n)=="dot": hold.append(f"{n} ({x}) is Dot's to publish"); continue
             if r.get(n,{}).get("state")!="ready": hold.append(f"{n} ({x}) is {r.get(n,{}).get('state','missing')}, not ready to post"); continue
             for k in PF:
+                if owner(n,k)=="dot": continue
                 p=r[n].get("posts",{}).get(k)
                 if p and p["state"]!="failed": last[k]=when(p.get("due")) or due(n,k); continue
                 if k=="youtube" and i: continue      # vidIQ allows 3 uploads a day, so YouTube is always done on the day
@@ -189,10 +189,12 @@ def feed(r):
     for n in EPS:
         if int(n)<FIRST or day(n)<t or not CHECKS.get(n,{}).get("file") or not CHECKS[n].get("ok"): continue
         ps=r.get(n,{}).get("posts",{})
-        pub.append({"id":f"CRA-V{n}","publisher":owner(n),"date":str(day(n)),"title":EPS[n]["title"],"video":FILE.format(n),"preview":FILE.format(n).replace(".mp4",".jpg"),"seconds":CHECKS[n].get("secs"),
-          "posts":{k:{"at":(when((ps.get(k) or {}).get("due")) or due(n,k)).isoformat(timespec="minutes"),"state":state(n,k,ps.get(k)) or "to do","text":caption(n,k)} for k in PF}})
-    wr("publish.json",{"about":"Finished Common Room Arcade videos, ready to publish. Read only. Made automatically.","updated":now().isoformat(timespec="minutes"),"dot_from":HAND,
-      "rules":["Only publish a video where publisher is dot. Where it is claude, leave it alone.","Publish each id once per platform. Check the live account for the same caption first.","Use the video, title, text and time as given."],
+        mine=[k for k in PF if owner(n,k)=="dot"]; show=mine or PF
+        pub.append({"id":f"CRA-V{n}","publisher":"dot" if mine else "claude","date":str(day(n)),"title":EPS[n]["title"],"video":FILE.format(n),"preview":FILE.format(n).replace(".mp4",".jpg"),"seconds":CHECKS[n].get("secs"),
+          **({"handled_by_claude":[k for k in PF if k not in mine]} if mine else {}),
+          "posts":{k:{"at":(when((ps.get(k) or {}).get("due")) or due(n,k)).isoformat(timespec="minutes"),"state":state(n,k,ps.get(k)) or "to do","text":caption(n,k)} for k in show}})
+    wr("publish.json",{"about":"Finished Common Room Arcade videos, ready to publish. Read only. Made automatically.","updated":now().isoformat(timespec="minutes"),"dot_from":HAND,"dot_platforms":DOT,
+      "rules":["Only publish a video where publisher is dot, and only on the platforms listed under its posts. Leave platforms in handled_by_claude alone.","Publish each id once per platform. Check the live account for the same caption first.","Use the video, title, text and time as given."],
       "settings":{"youtube":"Short, public, category 20 (Gaming), altered or synthetic content: yes, channel @playcommonarcade","tiktok":"AI-generated content: on, disclose your own brand: on","instagram":"Reel, share to feed: on, AI label: on","facebook":"Reel, on the Common Room Arcade Page"},"videos":pub})
     o=["# Video calendar","","Made automatically from the registry. Times are UK time. For machines: [calendar.json](calendar.json).",""]
     for d in sorted({x["date"] for x in it}): 
