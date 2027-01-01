@@ -6,6 +6,8 @@
 - New series: **Save Me a Seat**, episodes from 101, first day 4 January 2027. Follow `STORY.md`. Short format, about 30 seconds, every video stands alone.
 - **Every platform gets the same care:** the same three videos, the same cover, the same day. If one platform can't be done, say so, don't quietly skip it.
 - Each video has a matching cover picture, `NNN.cover.jpg`, made from the "cover" words in the episode.
+- Page artwork (banner, Facebook cover, profile picture, highlight covers) is in `brand/`. Every page uses the same set.
+- Dot's 2D shorts and carousels wait for the relaunch too, then go on every platform that takes them. The dates in "Dot's 2D shorts" below are out of date.
 - Where anything below still describes the old story, chapters or longer videos, this section wins.
 
 
