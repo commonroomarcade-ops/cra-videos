@@ -13,11 +13,6 @@
   "21:30-23:00"
  ],
  "avoid": {
-  "2026-12-31": [
-   "Crack the code",
-   "Move one match",
-   "Truth and lies doors"
-  ],
   "2027-01-01": [
    "Mate in one",
    "Noughts and crosses",
@@ -164,15 +159,18 @@
    "posts": {
     "tiktok": {
      "time": "12:10",
-     "state": "published"
+     "state": "verified",
+     "url": "https://tiktok.com/@playcommonarcade/video/7725439362711719207"
     },
     "instagram": {
      "time": "12:25",
-     "state": "published"
+     "state": "published",
+     "url": "https://www.instagram.com/reel/DhnOMPlR5CZ/"
     },
     "facebook": {
      "time": "12:40",
-     "state": "verified"
+     "state": "verified",
+     "url": "https://www.facebook.com/reel/1920047815693998/"
     },
     "youtube": {
      "time": "12:00",
@@ -196,15 +194,18 @@
    "posts": {
     "tiktok": {
      "time": "17:10",
-     "state": "published"
+     "state": "verified",
+     "url": "https://tiktok.com/@playcommonarcade/video/7725518543772454177"
     },
     "instagram": {
      "time": "17:25",
-     "state": "published"
+     "state": "published",
+     "url": "https://www.instagram.com/reel/DhnxJu0syWm/"
     },
     "facebook": {
      "time": "17:40",
-     "state": "scheduled"
+     "state": "published",
+     "url": "https://www.facebook.com/reel/2635724206940311/"
     },
     "youtube": {
      "time": "17:00",
@@ -228,15 +229,18 @@
    "posts": {
     "tiktok": {
      "time": "20:10",
-     "state": "scheduled"
+     "state": "verified",
+     "url": "https://tiktok.com/@playcommonarcade/video/7725563116297276711"
     },
     "instagram": {
      "time": "20:25",
-     "state": "scheduled"
+     "state": "published",
+     "url": "https://www.instagram.com/reel/DhoFH8YNC52/"
     },
     "facebook": {
      "time": "20:40",
-     "state": "scheduled"
+     "state": "published",
+     "url": "https://www.facebook.com/reel/2439923643434679/"
     },
     "youtube": {
      "time": "20:00",
@@ -272,7 +276,7 @@
     },
     "youtube": {
      "time": "12:00",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -303,7 +307,7 @@
     },
     "youtube": {
      "time": "17:00",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -334,7 +338,7 @@
     },
     "youtube": {
      "time": "20:00",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -411,19 +415,19 @@
     "Prickle"
    ],
    "setting": "night",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "20:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "20:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "20:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "20:00",
@@ -442,19 +446,19 @@
     "Madame Steam"
    ],
    "setting": "parlour",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "12:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "12:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "12:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "12:00",
@@ -473,19 +477,19 @@
     "The Admiral"
    ],
    "setting": "beach",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "17:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "17:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "17:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "17:00",
@@ -504,19 +508,19 @@
     "Crumbs"
    ],
    "setting": "kitchen",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "20:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "20:25",
-     "state": "planned"
+     "state": "scheduled"
     },
     "facebook": {
      "time": "20:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "youtube": {
      "time": "20:00",
@@ -535,7 +539,7 @@
     "Mr Frost"
    ],
    "setting": "snow",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "12:10",
@@ -566,7 +570,7 @@
     "The Grey King"
    ],
    "setting": "night",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "17:10",
@@ -597,7 +601,7 @@
     "The Admiral"
    ],
    "setting": "garden",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "20:10",
@@ -628,7 +632,7 @@
     "Mr Frost"
    ],
    "setting": "kitchen",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "12:10",
@@ -659,7 +663,7 @@
     "Madame Steam"
    ],
    "setting": "snow",
-   "video": "scripted",
+   "video": "ready",
    "posts": {
     "tiktok": {
      "time": "17:10",
