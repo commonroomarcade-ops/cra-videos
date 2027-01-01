@@ -1,7 +1,7 @@
 name: status
 on:
   push:
-    paths: [registry.json, "episodes/**", links.json, tools/registry.py]
+    paths: [registry.json, "episodes/**", links.json, handover.json, tools/registry.py]
   schedule:
     - cron: "9 13,18,21 * * *"
   workflow_dispatch:
@@ -22,4 +22,4 @@ jobs:
           python3 tools/registry.py feed
           python3 tools/registry.py missing
           git config user.name "CRA bot"; git config user.email "bot@users.noreply.github.com"
-          git add checks.json calendar.json CALENDAR.md && git diff --cached --quiet || (git commit -qm "Refresh status [skip ci]" && git pull -q --rebase && git push -q)
+          git add checks.json calendar.json publish.json CALENDAR.md && git diff --cached --quiet || (git commit -qm "Refresh status [skip ci]" && git pull -q --rebase && git push -q)

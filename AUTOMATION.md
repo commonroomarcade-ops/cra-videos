@@ -66,5 +66,8 @@ Previewing: bpy 4.2.0 installs with pip under Python 3.11 (`pip download bpy==4.
 
 The workflows also commit to this repo, so always `git pull --rebase` right before pushing.
 
+## Who publishes
+The owner wants (1 Jan 2027): Claude makes the videos, Dot publishes them, Codex runs the website. `handover.json` is the switch. While `dot_from` is null, Claude publishes as before. Once it holds a date, `plan` skips every video from that day on and Dot publishes them from `publish.json`. Set the date only after the owner says Dot's test worked, and never to a day that already has posts queued. From then on never post, replace or reschedule those videos: report gaps to the owner instead.
+
 ## Working with the others
 Use Common Room Arcade resources only. ChatGPT runs the website from the private repo `commonroomarcade-ops/cra-staging-release` (branch `collab/cra-website`, or main once merged). Its `marketing/brief.json` lists checked game links: on Sundays compare it with `links.json` here and copy over names and public links only. Never copy anything it marks as unreleased, and never announce it. Dot makes carousels and stories, and reads `calendar.json` here.
