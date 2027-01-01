@@ -308,7 +308,8 @@
     },
     "youtube": {
      "time": "17:00",
-     "state": "scheduled"
+     "state": "verified",
+     "url": "https://www.youtube.com/watch?v=FApF8WdX6RY"
     }
    }
   },
