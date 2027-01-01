@@ -22,7 +22,7 @@ Made automatically from the registry. Times are UK time. For machines: [calendar
 
 | Video | Game | With | TikTok | Instagram | Facebook | YouTube |
 |---|---|---|---|---|---|---|
-| The toaster's plan to lose | Noughts and crosses | Crumbs | 12:10 scheduled | 12:25 scheduled | 12:40 scheduled | 12:00 scheduled |
+| The toaster's plan to lose | Noughts and crosses | Crumbs | 12:10 scheduled | 12:25 scheduled | 12:40 scheduled | [12:00 verified](https://www.youtube.com/watch?v=coE40nVIPgg) |
 | Pinky finds the Grey King | Mate in one | The Grey King | 17:10 scheduled | 17:25 scheduled | 17:40 scheduled | 17:00 scheduled |
 | Twelve ducks in a line-up | Odd one out | The Admiral | 20:10 scheduled | 20:25 scheduled | 20:40 scheduled | 20:00 scheduled |
 
