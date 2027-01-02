@@ -12,6 +12,6 @@
  {"scene":1,"cam":"two","move":"in","pre":0.3,"post":0.5,"lines":[["steam","Careful, little one. Nobody holds on to me. I'm too hot."]],"acts":[["steam","mood",0,"sad"],["mitten","mood",0,"flat"],["steam","look",0,-0.6],["mitten","look",0,0.6]]},
  {"scene":1,"cam":"close:mitten","move":"in","pre":0.7,"post":0.5,"lines":[["mitten","That's funny. Holding on is all I'm for."]],"acts":[["mitten","mood",0,"worried"],["mitten","mood",0.7,"soft"],["mitten","look",0,0.6]]},
  {"scene":1,"cam":"wide","move":"in","pre":0.2,"post":0.6,"min":3.6,"lines":[],"acts":[["mitten","jump",0.6,[0.0,-0.9,1.74],1.0],["steam","look",0.6,-0.3],["steam","mood",1.7,"wide"]]},
- {"scene":1,"cam":"two","zoom":0.86,"move":"in","pre":0.3,"post":1.9,"lines":[["steam","Oh."]],"acts":[["mitten","at",0,[0.0,-0.9,1.74]],["mitten","mood",0,"happy"],["steam","mood",0,"wide"],["steam","mood",1.3,"soft"],["steam","lid",1.9,0.9],["steam","puff",1.2,1]]},
+ {"scene":1,"cam":"two","move":"in","pre":0.3,"post":1.9,"lines":[["steam","Oh."]],"acts":[["mitten","at",0,[0.0,-0.9,1.74]],["mitten","mood",0,"happy"],["steam","mood",0,"wide"],["steam","mood",1.3,"soft"],["steam","lid",1.9,0.9],["steam","puff",1.2,1]]},
  {"scene":1,"cam":"wide","move":"out","end":true,"pre":0.3,"post":1.5,"lines":[["pinky","Hold on to someone. Play a game tonight."]],"acts":[["mitten","at",0,[0.0,-0.9,1.74]],["mitten","mood",0,"asleep"],["steam","mood",0,"happy"]]}
 ]}
