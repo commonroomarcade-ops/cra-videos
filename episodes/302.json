@@ -1,0 +1,17 @@
+{"title":"One of these ducks is NOT a duck","tone":"funny and warm","cover":"Which one is|not a duck?","cover_shot":2,
+"caption":"One of these sailors is not a duck. Comment the number.\n\nPlay more puzzles: commonroomarcade.com\n\n#puzzle #oddoneout #brainteaser #animation",
+"ask":"Comment the number",
+"music":{"lead":"marimba","key":0,"bpm":104},
+"puzzle":{"kind":"odd","items":"ducks","answer":8},
+"scenes":[{"set":"shelf","time":"day","weather":"clear","cast":{"admiral":{"at":[-1.15,-0.75]},"frost":{"at":[1.15,-0.6]}},"props":["die"]},
+ {"set":"shelf","time":"day","weather":"clear","cast":{},"props":[],"puzzle":[0,-0.9,0]}],
+"shots":[
+ {"cam":"close:admiral","move":"in","pre":0.1,"post":0.2,"lines":[["admiral","One of my ducks is not a duck."]],"acts":[["admiral","mood",0,"worried"],["admiral","look",0,0.4]]},
+ {"scene":1,"cam":"puzzle","move":"in","pre":0.1,"post":0.15,"lines":[["frost","Twelve sailors. Which one is it?"]],"acts":[]},
+ {"scene":1,"cam":"puzzle","move":"in","count":4,"pre":0,"post":0,"min":4.3,"lines":[],"acts":[]},
+ {"scene":1,"cam":"answer","move":"in","reveal":true,"pre":0.5,"post":0.5,"lines":[["frost","Number eight is a lemon!"]],"acts":[]},
+ {"cam":"close:admiral","ang":8,"move":"in","pre":0.1,"post":0.25,"lines":[["admiral","Shh. He doesn't know."]],"acts":[["admiral","mood",0,"wide"],["admiral","shake",0.1,1],["admiral","look",0,0.5]]},
+ {"cam":"two","move":"in","pre":0.15,"post":0.3,"lines":[["frost","Should we tell him?"]],"acts":[["frost","mood",0,"worried"],["admiral","mood",0,"flat"]]},
+ {"cam":"close:admiral","ang":-4,"move":"in","pre":0.5,"post":0.7,"lines":[["admiral","No. He's the best sailor I've got."]],"acts":[["admiral","mood",0,"soft"],["admiral","mood",2.3,"happy"]]},
+ {"cam":"wide","move":"out","end":true,"pre":0.9,"post":1.0,"lines":[["admiral","Come and play. Common Room Arcade dot com."]],"acts":[["frost","bulb",0.35,1],["frost","mood",0.4,"beam"],["admiral","mood",0.4,"happy"],["frost","hop",0.5,1]]}
+]}

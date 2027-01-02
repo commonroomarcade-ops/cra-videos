@@ -1,74 +1,55 @@
 # Leave the Light On: the story
 
-An old games room stands at the top of Harbour Hill, in a small town by the sea. Everything in it was once broken, lost or left behind, until Mr Finch mended it and gave it a place at the table. One winter evening he says he'll be back at five, and he doesn't come home. The things he mended don't know where he went. So every night they leave the lamp on in the window, in case anybody is late.
+At the top of Harbour Hill there's an old games room with a big window. Across the window hangs a string of 300 little lamps, and they are all out. Mr Finch, who mended every toy in the place, hid one puzzle for each lamp before he went away. Solve a puzzle and its lamp comes on. He made them for his granddaughter Wren, who moved across the sea. But Wren isn't here, and the toys are hopeless at puzzles. So they ask **you**.
 
-**What it is about:** waiting is only love with nowhere to sit. So you make room, and you leave the light on.
+**The job of every film:** get somebody to solve a puzzle, comment, smile, and go and play at commonroomarcade.com. The story is why they come back.
 
-## The secret that holds it together (never explain it before the end)
-Mr Finch and his granddaughter Wren had one chess game that they never finished. One move a visit. "That way you always have to come back." When she was twelve she moved across the sea, and the moves went by letter. Then she grew up, and the letters slowed down. Her last one asked, "Do you still keep my seat?" and gave her move. He was too ill to post his answer, so he sealed his last move in an envelope and slid it under the board.
+**What the whole thing means:** he was never any good at goodbyes, so he hid them in games. With every lamp, the window can be seen from a little further away. The garden gate. The street. The harbour. The boats. And one night, from the other side of the sea.
 
-The white knight from that set was lost long ago. Wren, aged six, painted a new one herself. She only had pink. That is Pinky.
+## Every film, about 25 to 30 seconds, 30 to 55 words
+1. **Hook** (first second, up to 11 words): a toy says something funny, odd or touching that is about the puzzle.
+2. **The puzzle is on screen by second 4.** One line says what to do. Anyone must understand it with the sound off.
+3. **Four seconds to think**, with a countdown and "Comment your answer".
+4. **Answer**, clearly shown.
+5. **The heart:** two to four short lines. Something small, kind and true, with a smile in it. This is what gets shared.
+6. **A lamp comes on.** "Come and play. Common Room Arcade dot com."
 
-At the very end Wren opens the envelope. It doesn't name a square. It says: **"Knight to the window. So you can see it from the road."** Pinky has been standing in the window beside the lamp the whole time. Without knowing it, they had been playing his last move every night. And it worked: that light is how Wren found the door.
+Rules: it must work for somebody who has never seen another one. No "part 2", no recap. Never explain the feeling. Never creepy, never scary, never hopeless: bright rooms, warm light, kind jokes. Sad is allowed only if it ends held. Never the same puzzle with the same answer, never a repeated line. People are never seen.
 
-## Every video stands alone
-- A stranger must be moved by it with no idea there is a story. No "part 2", no recap, no name they need to know. "He" and "she" are enough.
-- One small moment: somebody wants something, somebody notices, something turns. The turn is one plain line that a viewer would want to send to a person they miss.
-- The bigger story is only ever in the corner of the picture, or in a few words that also work on their own.
+## The toys
+- **Pinky**, chess knight, painted pink by a six-year-old who only had pink. Looks after everybody.
+- **Tock**, alarm clock, four minutes slow and touchy about it. Forgets words.
+- **Crumbs**, toaster. Burns everything, apologises with more toast.
+- **The Admiral**, rubber duck. Brave in stories. Afraid of baths.
+- **Prickle**, cactus. Would like a hug. Would never say so.
+- **Madame Steam**, kettle. Tells fortunes, all of them about tea.
+- **Mr Frost**, snowman in a snow globe. Forgets everyone each time the snow falls, and likes them all over again.
+- **The Grey King**, chess king. Looks grand, has never once won.
+- **Mitten**, one blue glove, half of a pair.
+- **Pip**, a paper boat folded out of a letter. Doesn't know what it says.
 
-## How it is written
-- 30 to 45 seconds, 40 to 75 words. Silence is part of it. At least one shot with nobody speaking.
-- First line within a second, and it makes you ask "why?". Never "hello", never a greeting to the viewer.
-- Plain words. Nobody explains the feeling or the moral. If a line sounds like a fridge magnet, cut it.
-- Something funny in every sad one, and something true in every funny one. Of five in a day: two tender, two funny and warm, one quiet wonder.
-- People are never seen. Only what they leave: a mug, a coat, a light under a door. The things keep still when people are near.
-- A game is in every video, lightly: the board by the window, a die, a card, a counter. It is how they look after each other.
-- The ending is an invitation: "Play a game with someone you miss", or one like it that fits. Never a sales pitch.
-- Our own world only: no borrowed characters, plots, places or music.
+## The letter: twelve chapters of 25 lamps, 300 in all
+Each time 25 lamps are lit, one line of Mr Finch's letter to Wren can be read in their light.
+1. **The gate** (1 to 25). Meet everybody, one puzzle each. *"Dear Wren, I kept your seat."*
+2. **The mending shelf** (26 to 50). What was wrong with each of them, and how he put it right. *"I mended everything you ever brought me."*
+3. **The garden** (51 to 75). First spring without him. *"I was never any good at goodbyes, so I hid them in games."*
+4. **The clock** (76 to 100). Why Tock runs slow. *"The clock is four minutes slow. That was me. I wanted longer."*
+5. **The street** (101 to 125). The neighbours start to look up. *"You asked if I was lonely. Look who I live with."*
+6. **The storm** (126 to 150). Half the lamps blow out, and strangers' answers bring them back. *"If you're reading this, somebody helped you. Be sure to thank them."*
+7. **The pink paint** (151 to 175). Wren at six, and where Pinky came from. *"You painted the knight pink. Best move anyone ever made on that board."*
+8. **The boat** (176 to 200). Pip gets wet and begins to unfold. He is her last letter. *"I read your letter every night."*
+9. **The harbour** (201 to 225). Ships steer by the window now. *"I'm not very far. I'm wherever somebody waits for somebody."*
+10. **For sale** (226 to 250). A sign goes up. They pack, badly. *"Don't be sad that it's your turn."*
+11. **The longest night** (251 to 275). One lamp won't light. Each of them gives it a little of their own. *"Knight to the window."*
+12. **The road** (276 to 300). Somebody is walking up the hill. *"So you can see it from the road. Leave the light on."*
 
-## Who they are, and what was broken
-- **Pinky**, chess knight, painted by a six-year-old. Looks after everyone so that nobody notices she's waiting too. Wrong colour, so she belonged to no side.
-- **Tock**, alarm clock. Stopped at four minutes to five the day Mr Finch didn't come back. He could start again. He won't.
-- **Crumbs**, toaster. Burnt everything and was thrown out for it. Thinks love has to be earned with breakfast.
-- **The Admiral**, rubber duck. Lost at sea for two years, or so he says. Brave in stories, frightened of baths.
-- **Prickle**, cactus. Nobody ever hugged her, so she says she's busy. Flowers once a year, always at night, and never tells anybody.
-- **Madame Steam**, kettle. Too hot to hold. Tells fortunes because she can't bear not knowing.
-- **Mr Frost**, snowman in a snow globe. Every time the snow falls he forgets everyone. He never forgets how he feels about them.
-- **The Grey King**, from the other side of the chess set. Everyone is scared of him. He has only ever wanted somebody to say good game.
-- **Mitten**, one blue glove. Half of a pair.
-- **Pip**, a paper boat, folded from a letter. Doesn't know what is written inside. (It is Wren's last letter.)
+**The secret, never told before chapter 11:** the last puzzle is a chess move, "Knight to the window". Pinky is that knight. She has stood in the window beside the lamps the whole time. They had been playing his last move from the very first film.
 
-## The whole story: six chapters, 25 videos each, a month in all
-1. **The lamp** (autumn into winter). Meet each of them through one small kindness. The lamp, the unfinished game, the clock that won't move.
-2. **The empty chair** (deep winter). One by one they understand he isn't coming back. Tock knew first, and had been lying about the time to spare them. The night nobody lights the lamp. The morning they each, secretly, go to light it.
-3. **One move a visit** (looking back, spring and summers ago). Wren at six, seven, nine. The pink paint. The day each of them was found and mended. The last Saturday before she left.
-4. **The letters** (summer). Pip gets wet and begins to unfold. They read one line a day. "Do you still keep my seat?" They try to answer: a bottle, a kite, a gull who can't be trusted.
-5. **For sale** (autumn). A sign in the window. Boxes. They promise to remember, and Mr Frost says he can't. The bulb in the lamp goes, and they each take a turn at being the light: toaster glow, kettle fire, moon on a snow globe.
-6. **Your move** (winter into spring). Somebody on the road sees a light on the hill. A woman, and a little girl who wants to know if anyone is using that chair. The envelope. Tock starts again. The room fills up. The last shot is the empty chair, turned to face us.
+**After 300:** Wren reopens the games room. New toys, new lamps.
 
-## Chapter 1, in order
-1. Four minutes to five: Tock won't let it be five, because then somebody would be late.
-2. Half a pair: a lost glove meets a kettle nobody can hold.
-3. Every morning: Mr Frost forgets the Admiral each night. The Admiral introduces himself each day.
-4. Burnt: Crumbs burns the toast, and finds out somebody always asked for it that way.
-5. The wrong colour: the white pieces won't have Pinky, and neither will the black. The Grey King moves over.
-6. Good game: the Grey King loses on purpose, badly, so that somebody will stay for another.
-7. The brave one: the Admiral tells the storm story again. Tonight there is a storm.
-8. Once a year: Prickle flowers at midnight and thinks nobody saw. Everyone is pretending to be asleep.
-9. The letter with no stamp: Pip is asked what he says inside. He's afraid to look.
-10. Room for one more: the table is full. Somebody small is at the door.
-11. What the kettle saw: Madame Steam predicts good news and is the only one not to believe it.
-12. The quiet piano, one key that doesn't work, and the song that leaves a gap for it.
-13. Somebody's birthday: nobody knows whose, but the date is circled.
-14. Six: a die that only ever rolls ones, and the night they needed a one.
-15. The lost pair: Mitten sees the other glove, on somebody else's hand.
-16. The longest night: they keep each other awake so the lamp is never alone.
-17. Snow on the inside: Mr Frost is asked what he dreams about.
-18. The coat on the hook: nobody will move it.
-19. Hide and seek: one of them hid so well that everybody stopped looking. Almost everybody.
-20. The jigsaw: one piece missing, and who has been keeping it, and why.
-21. A very small boat: Pip wants to see the sea. Once.
-22. Loud: Madame Steam whistles at the worst moment and saves the day.
-23. The other side of the board: Pinky and the Grey King swap sides.
-24. Mended: the crack in Crumbs, and the line of gold in it.
-25. Five o'clock: Tock hears a step on the path. It's the postman. He waits with them anyway.
+## Puzzle kinds (five different ones every day)
+Built: `tiles` (unscramble a word), `odd` (one of twelve doesn't belong). To build before launch, each like a real game on the site: four in a row, noughts and crosses, mate in one, dominoes, dice sums, follow the cup, what comes next, what changed.
+
+## Done
+- 1. Tiles, LIGHT. Tock has forgotten the word for what you leave on for somebody who's late.
+- 2. Odd one out, number 8. One of the Admiral's ducks is a lemon. He's the best sailor they've got.

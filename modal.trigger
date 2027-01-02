@@ -1,3 +1,9 @@
-# open-eyed cover for 201
+# the smooth, bright puzzle films
 modal deploy modal_app.py
-modal volume put cra-out brand/covers/201.cover.jpg 201.cover.jpg --force; gh release upload ep-201 brand/covers/201.cover.jpg --clobber
+python - <<'P'
+import modal
+f=modal.Function.from_name('cra-videos','make')
+for n in ('302','301'):
+    try: print('RESULT',f.remote(n,quality=2))
+    except Exception as e: print('RESULT failed',n,e)
+P

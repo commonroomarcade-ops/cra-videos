@@ -12,7 +12,7 @@ One writer per file: registry.json is written by `sync`; checks.json, costs.json
 States: scripted > rendered > ready (passed the checks, file published) > scheduled > published (the service says so) > verified (link opened, or the platform itself reported views)."""
 import datetime as D,glob,json,os,statistics as S,sys,time,urllib.parse,urllib.request
 from zoneinfo import ZoneInfo
-UK=ZoneInfo("Europe/London"); FIRST=201; PER=5; AHEAD=2; QUEUE=10      # Buffer's free plan holds 10 waiting posts per channel
+UK=ZoneInfo("Europe/London"); FIRST=301; PER=5; AHEAD=2; QUEUE=10      # Buffer's free plan holds 10 waiting posts per channel
 PF=("tiktok","instagram","facebook","youtube"); NAMES={"tiktok":"TikTok","instagram":"Instagram","facebook":"Facebook","youtube":"YouTube"}
 SLOT={"youtube":("12:00","15:00","17:30","19:30","21:00"),"tiktok":("12:10","15:10","17:40","19:40","21:10"),"instagram":("12:25","15:25","17:55","19:55","21:25"),"facebook":("12:40","15:40","18:10","20:10","21:40")}
 CH={"tiktok":"6b338d00ff36e1dda226dd5f","instagram":"6b339bdeff36e1dda227ac70","facebook":"6b33f81cff36e1dda22e6757"}; YT="UCF-vS6oZHbCA4_LnSRCG6oQ"
@@ -87,7 +87,7 @@ def sync(files,r):
                 if i in byyt and v is not None: s=d.get("statistics") or d; stats(byyt[i],"youtube",{"views":int(v),"likes":int(s.get("likeCount",s.get("likes",0)) or 0),"comments":int(s.get("commentCount",s.get("comments",0)) or 0)},now().astimezone(D.timezone.utc).isoformat(timespec="seconds"))
     for n in EPS:
         e=r.setdefault(n,{}); c=CHECKS.get(n,{}); done=[x for x in COSTS if x["ep"]==n]; good=[x for x in done if not x.get("failed")]
-        e.update(id=f"CRA-V{n}",title=EPS[n]["title"],format="Leave the Light On",place=kind(n),cast=who(n),day=str(day(n)))
+        e.update(id=f"CRA-V{n}",title=EPS[n]["title"],format="Leave the Light On",puzzle=EPS[n]["puzzle"]["kind"],answer=EPS[n]["puzzle"]["answer"],place=kind(n),cast=who(n),day=str(day(n)))
         if done: e["render"]={"tries":len(done),"cost_usd":round(sum(x["cost"] for x in done),3),"minutes":(good or done)[-1]["mins"],"quality":(good or done)[-1]["q"]}
         if c.get("file"): e["file"]=FILE.format(n)
         if c.get("secs"): e["seconds"]=c["secs"]
@@ -155,7 +155,7 @@ def insights(r):
             s=p.get("early") or p.get("stats")
             if s and s.get("views",0)>=20: rows.append((k,n,s))
     print("Views 36 to 72 hours after posting where available, compared with the usual video on the same platform.")
-    for label,key in (("lead",lambda n:who(n)[0]),("place",kind),("tone",lambda n:EPS[n].get("tone")),("time slot",lambda n:SLOT["youtube"][(int(n)-FIRST)%PER]),("experiment",lambda n:(EPS[n].get("exp") or {}).get("arm") and f"{EPS[n]['exp']['name']}: {EPS[n]['exp']['arm']}")):
+    for label,key in (("puzzle",lambda n:EPS[n]["puzzle"]["kind"]),("lead",lambda n:who(n)[0]),("place",kind),("tone",lambda n:EPS[n].get("tone")),("time slot",lambda n:SLOT["youtube"][(int(n)-FIRST)%PER]),("experiment",lambda n:(EPS[n].get("exp") or {}).get("arm") and f"{EPS[n]['exp']['name']}: {EPS[n]['exp']['arm']}")):
         g={}
         for k,n,s in rows:
             med=S.median(x["views"] for q,_,x in rows if q==k); w=[x["watch"] for q,_,x in rows if q==k and x.get("watch")]

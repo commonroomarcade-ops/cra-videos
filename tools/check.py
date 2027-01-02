@@ -1,10 +1,10 @@
 """check.py [EP...] : makes sure every script can be filmed and keeps to the rules in STORY.md. Exit 1 if not."""
 import glob,json,re,sys
 sys.path.insert(0,"tools"); src=open("pipeline/sets.py").read(); SETS=set(re.search(r"SETS=dict\((.*?)\)",src)[1].replace("=",",").split(",")); kit=open("pipeline/kit.py").read(); MAKE=set(re.search(r"MAKE=dict\((.*?)\)",kit)[1].replace("=",",").split(",")); MOODS=set(re.findall(r'"(\w+)":\(',re.search(r"MOODS=\{(.*?)\}",kit,re.S)[1])); TIMES=set(re.findall(r'^"(\w+)":\s*\(',src,re.M))
-ACTS={"mood","turn","pitch","roll","look","lid","at","walk","jump","clock","lamp","wave","hop","shiver","swirl","puff","nod","shake","bloom","tear"}; bad=[]; seen={}
+ACTS={"mood","turn","pitch","roll","look","lid","at","walk","jump","clock","lamp","wave","hop","shiver","swirl","puff","nod","shake","bloom","tear","bulb"}; bad=[]; seen={}
 for p in sorted(glob.glob("episodes/*.json")):
     n=p[-8:-5]; e=json.load(open(p)); B=lambda m: bad.append(f"{n}: {m}")
-    for k in ("title","cover","caption","scenes","shots","tone"):
+    for k in ("title","cover","caption","scenes","shots","tone","puzzle","ask"):
         if not e.get(k): B(f"no {k}")
     f=e["caption"].split("\n")[0]; [B(f"same {w} as {seen[(w,v)]}") for w,v in (("title",e["title"]),("first caption line",f)) if (w,v) in seen]; seen.update({("title",e["title"]):n,("first caption line",f):n})
     if "commonroomarcade.com" not in e["caption"]: B("caption has no link")
@@ -15,7 +15,12 @@ for p in sorted(glob.glob("episodes/*.json")):
         for w in c["cast"]:
             if w not in MAKE: B(f"no character called {w}")
     w=sum(len(l[1].split()) for s in e["shots"] for l in s["lines"])
-    if not 30<=w<=82: B(f"{w} words, want 40 to 75")
+    if not 25<=w<=60: B(f"{w} words, want 30 to 55")
+    if sum(1 for s in e["shots"] if s.get("count"))!=1 or sum(1 for s in e["shots"] if s.get("reveal"))!=1: B("needs one countdown shot and one answer shot")
+    if not any(a[1]=="bulb" for s in e["shots"] for a in s.get("acts",[])): B("no lamp comes on")
+    q=e["puzzle"]
+    if q["kind"]=="tiles" and (sorted(q["show"])!=sorted(q["answer"]) or q["show"]==q["answer"]): B("the tiles don't make the word")
+    if (a:=str(q["answer"]).lower()) in e["caption"].lower().split("play more")[0]: B("the caption gives the answer away")
     if not any(not s["lines"] for s in e["shots"]): B("no quiet shot")
     if e["shots"][-1].get("end") is not True: B("the last shot needs end: true")
     if not e["shots"][0]["lines"]: B("nobody speaks in the first shot")

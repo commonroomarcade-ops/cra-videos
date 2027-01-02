@@ -1,11 +1,11 @@
 """sets.py : the places. Each is a table-top sized set with the cast's floor at z=0. Camera looks along +y."""
 from kit import *
 TIMES={  #      sky top, horizon, sky light | sun or moon colour, strength | soft fill colour, strength | lamps | windows lit | exposure
-"dawn":  ("6F86B8","FF9F70",.8,(1,.66,.42),1100,(.72,.8,1),.5,.5,.25,.35),
-"day":   ("8FC4E8","EEF4F0",1.5,(1,.94,.82),1500,(.85,.93,1),.75,.0,.0,.1),
-"golden":("E3A56B","FFD79A",1.2,(1,.62,.3),1900,(1,.85,.7),.45,.5,.3,.2),
-"dusk":  ("2F3C78","E98A74",.75,(.95,.55,.55),420,(.55,.62,1),.4,1,.7,.55),
-"night": ("0A1230","2B3B70",.5,(.5,.63,1),420,(.42,.52,1),.28,1,.55,.7)}
+"dawn":  ("8FA9DD","FFC3A0",1.1,(1,.78,.6),1500,(.95,.92,1),.9,.5,.25,.25),
+"day":   ("8ED0F5","F1FAFF",1.6,(1,.96,.88),1700,(.93,.97,1),1.3,.0,.0,.08),
+"golden":("FFC08A","FFE6B5",1.3,(1,.76,.48),1900,(1,.93,.84),1.0,.5,.3,.18),
+"dusk":  ("5A6BB8","FFAE9E",.95,(1,.74,.72),700,(.82,.82,1),.85,1,.7,.5),
+"night": ("26356F","6A7FC4",.7,(.72,.8,1),520,(.86,.82,1),.8,1,.55,.62)}
 LAMPS=[]      # (light, full strength): dimmed together by the "lamp" action
 GLOWS=[]      # (emission socket, full strength)
 def light(loc,look,en,size,col,kind="AREA",lamp=False):
@@ -56,7 +56,7 @@ def town(T,snow=False,ox=0,oy=0,oz=0):
     for i in range(26):
         x=rr.uniform(-15,6); y=rr.uniform(14,40); z=-6+(y-16)/4.2-max(0,x+2)*.5; r=rr.uniform(.5,.9); ball((x+ox,y+oy,z+r+oz),r,tr,(1,1,1.25),seg=16)
 def books(x,y,z,n,rr,up=True,lean=0):
-    C=["8C3B3B","2F5D62","C79A3E","4B4E6D","7A5C3E","B7A58A","5E7B52","9A4F2E"]
+    C=["F08A84","7CC4C0","F6CB6A","9AA3DD","F2B48C","F3E3C8","9ACB94","F49AB6"]
     for i in range(n):
         w=rr.uniform(.16,.3); h=rr.uniform(1.0,1.5); c=paint(rr.choice(C),rough=.7,coat=0); 
         if up: o=cube((x+w/2,y,z+h/2),(w,.95,h),c,.03); cube((x+w/2,y-.485,z+h*.75),(w*.8,.02,.04),BRASS,0); x+=w+.015
@@ -86,9 +86,12 @@ def die(x,y,z,s,rot,h="EFE2C6",n=5):
     o=cube((x,y,z+s/2),(s,s,s),paint(h,coat=.6),s*.14,(0,0,rot))
     for dx,dz in {1:[(0,0)],5:[(-1,-1),(-1,1),(1,-1),(1,1),(0,0)],3:[(-1,-1),(0,0),(1,1)]}[n]: q=ball((dx*s*.26,-s*.5,dz*s*.26),s*.085,INK,(1,.35,1),14); q.parent=o
     q=ball((0,0,s*.5),s*.1,INK,(1,1,.35),14); q.parent=o
+BULB=[None]; LITUP=[1]
 def fairy(x0,x1,y,z,n,sag,h="FFD38A",e=9):
-    tube([(x0+(x1-x0)*i/8,y,z-sag*math.sin(PI*i/8)) for i in range(9)],.012,INK); g=litmat(h,e)
-    for i in range(n): u=(i+.5)/n; ball((x0+(x1-x0)*u,y,z-sag*math.sin(PI*u)-.07),.05,g,(1,1,1.4),12)
+    """The string of lamps. The further the story has come, the more of them are on, and one more comes on in every film."""
+    tube([(x0+(x1-x0)*i/8,y,z-sag*math.sin(PI*i/8)) for i in range(9)],.012,INK); g=litmat(h,7); off=mat("E9DDC8",.25,coat=1,bump=0); m=litmat(h,7); BULB[0]=(m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"],7); GLOWS.pop()
+    order=[n//2+(-1)**i*((i+1)//2) for i in range(n)]
+    for k,i in enumerate(q for q in order if 0<=q<n): u=(i+.5)/n; b_=(x0+(x1-x0)*u,y,z-sag*math.sin(PI*u)-.1); ball(b_,.085,m if k==LITUP[0] else g if k<LITUP[0] else off,(1,1,1.35),16); cyl((b_[0],b_[1],b_[2]+.1),.035,.06,BRASS,v=12,bev=0)
 def curtain(x,y,z0,z1,w,h,side):
     V=[]; F=[]; n=40; m=12
     for j in range(m):
@@ -102,23 +105,23 @@ def room_fill(T,x=-5,key=1.0):
 # ---------------- the sets
 def window(sc,T,rr):
     """A table in front of the big window on the hill. The lamp stands here."""
-    W=wood("5A3422","8E5A38"); cube((0,-2.3,-.2),(20,10.4,.4),W,.08)
-    for i in range(7): cube((0,-6.5+i*1.45,.003),(20,.012,.01),INK,0)
-    wall=paint("3F5B52" if T[7] else "5C7A6D",rough=.7,coat=0,wear=.3); x0,z0,z1=2.55,1.0,8.4
-    for s in (-1,1): cube((s*(x0+4),3.1,5),(8,.4,14),wall,0); [cube((s*(x0+.9+i*.95),2.88,5),(.05,.06,14),paint("37504A",wear=.2),.02) for i in range(7)]
+    W=wood("B98254","E0B07E"); cube((0,-5.4,-.2),(20,16.6,.4),W,.08)
+    for i in range(11): cube((0,-12.3+i*1.45,.003),(20,.012,.01),INK,0)
+    wall=paint("B9D8C6" if T[7] else "C9E6D5",rough=.7,coat=0); x0,z0,z1=2.55,1.0,8.4
+    for s in (-1,1): cube((s*(x0+4),3.1,5),(8,.4,14),wall,0); [cube((s*(x0+.9+i*.95),2.88,5),(.05,.06,14),paint("A3C7B3"),.02) for i in range(7)]
     cube((0,3.1,.3),(6,.4,1.4),wall,0); cube((0,3.1,11.4),(6,.4,6),wall,0); fr=paint("EADFC8",wear=.8)
     for s in (-1,1): cube((s*x0,2.9,4.7),(.26,.6,7.6),fr,.05)
     cube((0,2.9,z1),(5.5,.6,.26),fr,.05); cube((0,2.65,z0),(6.0,1.1,.2),fr,.05); cube((0,2.98,4.7),(.13,.2,7.4),fr,.03)
     for z in (3.4,5.9): cube((0,2.98,z),(5.1,.2,.11),fr,.03)
-    curtain(-2.35,2.5,1.15,8.7,1.15,"A65A3E",-1); curtain(2.35,2.5,1.15,8.7,1.15,"A65A3E",1); cyl((0,2.45,8.75),.06,8.4,BRASS,(0,PI/2,0))
+    curtain(-2.35,2.5,1.15,8.7,1.15,"F2A585",-1); curtain(2.35,2.5,1.15,8.7,1.15,"F2A585",1); cyl((0,2.45,8.75),.06,8.4,BRASS,(0,PI/2,0))
     sky(T,T[7]==1 and T[2]<.6); town(T,sc.get("weather")=="snow")
     L=(1.95,2.45,1.1); P=sc.get("props",[])
     if "lamp" in P: lamp(*L,.72)
     if "board" in P: chess(-1.35,1.05,0,.9,.22)
     if "books" in P: books(3.0,.7,0,3,rr,False); mug(3.05,.5,.72,"E5D9C3")
-    plant(-2.1,2.6,1.1,rr,.62); die(2.55,-2.9,0,.34,.5); die(-2.2,-3.4,0,.3,-.4,"B23A3F",3)
+    fairy(-2.5,2.5,2.3,8.0,13,.55); plant(-2.1,2.6,1.1,rr,.62); die(2.55,-2.9,0,.34,.5); die(-2.2,-3.4,0,.3,-.4,"B23A3F",3)
     c,e=T[3],T[4]; light((-5,13,10),(0,-1,1),e*3.2,5,c); light((3,8,8),(0,-1,1),e*1.1,3,c); room_fill(T)
-    return {"wide":((-.1,-1.2,2.75),12.2),"out":(4,16)}
+    return {"wide":((-.1,-1.2,3.1),13.2)}
 def gate(sc,T,rr):
     """On top of the garden wall outside, with the street going down the hill."""
     st=mat("8D8378",.95,bump=.6,vary=.35); sn=mat("F5F8FC",.85,bump=.5,sss=.2,fine=30,vary=.04)
@@ -164,11 +167,11 @@ def stove(sc,T,rr):
     return {"wide":((0,-.9,2.0),11.4)}
 def shelf(sc,T,rr):
     """A bookcase in the games room, with the light from the window falling across it."""
-    W=wood("5A3422","8E5A38",(.5,7,7)); V=wood("54301F","84512F",(7,7,.5)); cube((0,.1,-.16),(11,3.4,.32),W,.06); cube((0,.1,-2.75),(11,3.4,.3),W,.06); books(-4.0,.3,-2.6,18,rr); books(.9,.3,-2.6,3,rr,False); books(2.6,.3,-2.6,6,rr); cube((0,.3,5.9),(11,3,.3),W,.06); cube((0,1.9,2.9),(11,.2,12),paint("2F4A4C",rough=.8,coat=0,wear=.2),0)
+    W=wood("B98254","E0B07E",(.5,7,7)); V=wood("AD7749","D6A471",(7,7,.5)); cube((0,.1,-.16),(11,3.4,.32),W,.06); cube((0,.1,-2.75),(11,3.4,.3),W,.06); books(-4.0,.3,-2.6,18,rr); books(.9,.3,-2.6,3,rr,False); books(2.6,.3,-2.6,6,rr); cube((0,.3,5.9),(11,3,.3),W,.06); cube((0,1.9,2.9),(11,.2,12),paint("BFE0E2",rough=.8,coat=0),0)
     for s in (-1,1): cube((s*4.3,.3,3),(.34,3,13),V,.05)
     books(-4.0,.85,0,6,rr); z=books(3.15,.75,0,4,rr,False); mug(3.1,.7,z,"2F6074"); books(-3.9,.8,6.06,11,rr); books(1.1,.8,6.06,6,rr); ball((.2,.7,6.5),.45,metal("B98B48"))
     cube((-.15,1.5,2.25),(2.1,.12,2.6),wood("7A4E2C","B07F4D"),.05); cube((-.15,1.42,2.25),(1.7,.03,2.2),mat("C7D6D2",.8),0); cube((-.15,1.4,1.62),(1.7,.03,.95),mat("5E7B52",.9),0); ball((.28,1.39,2.75),.24,mat("F2D48A",.8),(1,.1,1)); cube((-.5,1.37,2.12),(.5,.03,.42),mat("B9623C",.9),0); cone((-.5,1.37,2.47),.38,.02,.3,mat("7C3F33",.9),(0,0,0),0,4)
-    fairy(-4.1,4.1,-.75,5.72,22,.35,e=10 if T[7] else 2)
+    fairy(-4.1,4.1,-.75,5.72,17,.35)
     if T[7]: lamp(3.35,-.55,0,.0001)
     if "card" in sc.get("props",[]): cube((2.75,-.2,.42),(.95,.03,.72),mat("F3E6C8",.9,bump=.1),.01,(-.2,0,-.22)); text("SAVE ME\nA SEAT",(2.745,-.235,.44),.17,INK,.002,(PI/2-.2,0,-.22))
     if "die" in sc.get("props",[]): die(-2.75,-1.0,0,.36,.45); die(-2.35,-.55,0,.3,-.3,"B23A3F",3)

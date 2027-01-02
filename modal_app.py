@@ -2,11 +2,11 @@
 Renders the next episodes each night, checks each one, retries a failure a limited number of times, and stops before the free credit runs out."""
 import json,os,pathlib,subprocess,time,tarfile
 import modal
-MONTHLY_BUDGET=float(os.environ.get("CRA_BUDGET","30")); PER_DAY=5; AHEAD=5; SHARE=MONTHLY_BUDGET*.9/(31*PER_DAY); STOP=MONTHLY_BUDGET*.93; FIRST=201
+MONTHLY_BUDGET=float(os.environ.get("CRA_BUDGET","30")); PER_DAY=5; AHEAD=5; SHARE=MONTHLY_BUDGET*.9/(31*PER_DAY); STOP=MONTHLY_BUDGET*.93; FIRST=301
 TRIES=2; GIVE_UP=4      # tries per run, and failures ever before an episode is left for a person to look at
 GPU_RATE=(1.95+6*.0472+12*.008)/3600; CPU_RATE=(4*.0472+6*.008)/3600      # L40S with 6 cores and 12 GiB; 4 cores and 6 GiB. Dollars a second
 BOOT=14      # seconds of waking up and shutting down that are paid for but not seen from inside
-QUALITY=(40,32,26,20,15,11)      # light samples per picture at each quality level, best first
+QUALITY=(24,18,14,11,8,6)      # light samples per picture at each quality level, best first
 NAME=os.environ.get("CRA_APP","cra-videos")      # tests use another name, so they never touch the live volume
 KOKORO="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 FONT="https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf"

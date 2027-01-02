@@ -4,7 +4,7 @@ DRAFT=os.environ.get("DRAFT")
 # always the same voice for each character: Kokoro voice, speed, pitch
 CAST={"pinky":("af_heart",.93,1.0),"crumbs":("bm_george",.96,.96),"admiral":("bm_fable",.95,1.03),"tock":("am_puck",.9,1.04),"prickle":("bf_isabella",.95,1.0),
  "steam":("bf_emma",.9,.97),"frost":("am_michael",.9,.97),"king":("bm_lewis",.85,.92),"mitten":("bf_lily",.95,1.05),"pip":("af_nicole",.95,1.06)}
-FPS=12; SR=24000
+FPS=24; SR=24000
 if not DRAFT:
     import soundfile as sf
     from kokoro_onnx import Kokoro

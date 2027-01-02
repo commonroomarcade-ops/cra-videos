@@ -4,7 +4,7 @@ T=json.load(open("build/timing.json")); FPS=T["fps"]; OUTF=24; W,H=1080,1920; SH
 END=next(s for s in SH if s.get("end") is True) if any(s.get("end") is True for s in SH) else SH[-1]
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 # captions: a short phrase at a time, plain and quiet, like a film
-E=[]
+E=[]; TOP=T.get("puzzle",{}).get("kind") not in("tiles",None)
 for i,s in enumerate(SH):
     for j,l in enumerate(s["lines"]):
         ph=[]
@@ -16,7 +16,11 @@ for i,s in enumerate(SH):
             ph+=best[1]
         tot=sum(len(" ".join(p))+3 for p in ph); t=l["start"]
         for k,p in enumerate(ph):
-            d=(l["end"]-l["start"])*(len(" ".join(p))+3)/tot; stop=t+d if k<len(ph)-1 else min(l["end"]+.35,s["lines"][j+1]["start"] if j+1<len(s["lines"]) else s["end"]); E.append(f"Dialogue: 0,{ts(t)},{ts(stop)},C,,0,0,0,,{{\\fad(70,60)}}{' '.join(p)}"); t+=d
+            d=(l["end"]-l["start"])*(len(" ".join(p))+3)/tot; stop=t+d if k<len(ph)-1 else min(l["end"]+.35,s["lines"][j+1]["start"] if j+1<len(s["lines"]) else s["end"]); E.append(f"Dialogue: 0,{ts(t)},{ts(stop)},C,,0,0,0,,{{\\fad(70,60){chr(92)+'an8'+chr(92)+'pos(540,330)' if TOP and s['cam']=='puzzle' else ''}}}{' '.join(p)}"); t+=d
+for s in SH:      # time to think: a big countdown and what to write
+    if s.get("count"):
+        k=s["count"]; z=s["end"]-k; E.append(f"Dialogue: 1,{ts(s['start']+.1)},{ts(s['end'])},Q,,0,0,0,,{{\\fad(150,80){chr(92)+'an8'+chr(92)+'pos(540,330)' if TOP else ''}}}{T['ask']}")
+        for q in range(k): E.append(f"Dialogue: 2,{ts(z+q)},{ts(z+q+1)},K,,0,0,0,,{{\\fscx135\\fscy135\\t(0,180,\\fscx100\\fscy100)\\fad(0,90)}}{k-q}")
 last=END["lines"][-1]["end"] if END["lines"] else END["start"]; a=END["start"]+.25
 E+=[f"Dialogue: 1,{ts(a)},{ts(DUR)},N,,0,0,0,,{{\\fad(600,250)}}Common Room Arcade",f"Dialogue: 1,{ts(a+.3)},{ts(DUR)},U,,0,0,0,,{{\\fad(600,250)}}commonroomarcade.com"]
 open("build/words.ass","w").write(f"""[Script Info]
@@ -25,13 +29,15 @@ PlayResY: {H}
 WrapStyle: 0
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
-Style: C,Atkinson Hyperlegible,78,&H00FFFFFF,&H30141018,&H70141018,-1,1,5,3,2,90,130,470
+Style: C,Atkinson Hyperlegible,78,&H00FFFFFF,&H003B2436,&H70141018,-1,1,7,2,2,90,110,470
+Style: Q,Atkinson Hyperlegible,74,&H003A2130,&H00D9F1FF,&H00D9F1FF,-1,3,18,0,2,60,60,560
+Style: K,Atkinson Hyperlegible,210,&H00FFFFFF,&H004A2747,&H70141018,-1,1,11,4,2,60,60,290
 Style: N,Atkinson Hyperlegible,86,&H00F4F8FF,&H40141018,&H70141018,-1,1,4,3,8,60,60,300
 Style: U,Atkinson Hyperlegible,54,&H00A9D3FF,&H40141018,&H70141018,-1,1,4,2,8,60,60,412
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """+"\n".join(E)+"\n")
-GRADE="split[v][g];[g]scale=270:480,gblur=sigma=10,eq=brightness=-.16:contrast=1.35,scale=1080:1920,format=gbrp[g];[v]format=gbrp[w];[w][g]blend=all_mode=screen:all_opacity=.16,format=yuv420p,eq=contrast=1.03:saturation=1.06,unsharp=5:5:.35:3:3:0,vignette=angle=PI/8.5"
+GRADE="split[v][g];[g]scale=270:480,gblur=sigma=10,eq=brightness=-.16:contrast=1.35,scale=1080:1920,format=gbrp[g];[v]format=gbrp[w];[w][g]blend=all_mode=screen:all_opacity=.1,format=yuv420p,eq=contrast=1.05:saturation=1.16,unsharp=5:5:.35:3:3:0,vignette=angle=PI/14"
 MADE={int(k):v for p in glob.glob("build/frames/made_*.json") for k,v in json.load(open(p)).items()}; KEEP={}
 def picture(f):
     """The finished picture for a moment: drawn whole, or the moving part laid over the first picture of its shot with a soft edge."""
@@ -44,9 +50,9 @@ def picture(f):
     for q in [q for q in KEEP if q<f-90]: del KEEP[q]
     KEEP[f]=im; return im
 def frame(f,u,mv):
-    im=picture(f); h,w=im.shape[:2]; z,dx,dy={"in":(1+.055*u,0,0),"out":(1.055-.055*u,0,0),"left":(1.05,24-48*u,0),"right":(1.05,-24+48*u,0),"up":(1.05,0,30-60*u),"still":(1.0,0,0)}[mv]; z*=W/w; return cv2.warpAffine(im,np.float32([[z,0,W/2-z*w/2+dx],[0,z,H/2-z*h*.5+dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    im=picture(f); h,w=im.shape[:2]; z,dx,dy={"in":(1+.045*u,0,0),"out":(1.055-.055*u,0,0),"left":(1.05,24-48*u,0),"right":(1.05,-24+48*u,0),"up":(1.05,0,30-60*u),"still":(1.0,0,0)}[mv]; z*=W/w; return cv2.warpAffine(im,np.float32([[z,0,W/2-z*w/2+dx],[0,z,H/2-z*h*.5+dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 if __name__=="__main__":
-    p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(OUTF),"-i","-","-i","build/mix.wav","-filter_complex",f"[0]{GRADE},noise=alls=3:allf=t,ass=build/words.ass:fontsdir=build[o]","-map","[o]","-map","1:a","-c:v","libx264","-preset","slow" if not os.environ.get("DRAFT") else "veryfast","-crf","19","-maxrate","9M","-bufsize","18M","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-af","loudnorm=I=-15:TP=-1.5:LRA=13","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],stdin=subprocess.PIPE)
+    p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(OUTF),"-i","-","-i","build/mix.wav","-filter_complex",f"[0]{GRADE},ass=build/words.ass:fontsdir=build[o]","-map","[o]","-map","1:a","-c:v","libx264","-preset","slow" if not os.environ.get("DRAFT") else "veryfast","-crf","19","-maxrate","9M","-bufsize","18M","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-af","loudnorm=I=-15:TP=-1.5:LRA=13","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],stdin=subprocess.PIPE)
     n=round(DUR*OUTF)
     for k in range(n):
         t=k/OUTF+1e-6; s=next((s for s in SH if s["start"]<=t<s["end"]),SH[-1]); u=(t-s["start"])/(s["end"]-s["start"]); f=min(T["frames"]-1,int(t*FPS)); im=frame(f,u,s.get("move","in"))

@@ -6,7 +6,7 @@ import addon_utils; addon_utils.enable("io_curve_svg",default_set=True)
 S=bpy.context.scene; PI=math.pi; ROOT=os.getcwd()
 def lin(h,a=1): return tuple((int(h[i:i+2],16)/255)**2.2 for i in (0,2,4))+(a,)
 _M={}
-def mat(h,rough=.45,coat=0,metal=0,emit=0,grain=14,bump=.12,wear=0,vary=.16,sss=0,sheen=0,fine=0,knit=0):
+def mat(h,rough=.45,coat=0,metal=0,emit=0,grain=9,bump=.03,wear=0,vary=.06,sss=0,sheen=0,fine=0,knit=0):
     """Painted, dyed or glazed by hand: uneven colour, uneven shine, a little relief, and paler edges where it has been handled."""
     k=(h,rough,coat,metal,emit,grain,bump,wear,vary,sss,sheen,fine,knit)
     if k in _M: return _M[k]
@@ -31,11 +31,11 @@ def mat(h,rough=.45,coat=0,metal=0,emit=0,grain=14,bump=.12,wear=0,vary=.16,sss=
             if knit:      # rows of stitches
                 wv=[]
                 for ax,sc_ in (("X",knit),("Z",knit*.8)): q=n.new("ShaderNodeTexWave"); q.bands_direction=ax; q.inputs["Scale"].default_value=sc_; q.inputs["Distortion"].default_value=.6; l.new(tc.outputs["Object"],q.inputs["Vector"]); wv.append(q)
-                mu=n.new("ShaderNodeMath"); mu.operation="MULTIPLY"; l.new(wv[0].outputs["Fac"],mu.inputs[0]); l.new(wv[1].outputs["Fac"],mu.inputs[1]); b3=n.new("ShaderNodeBump"); b3.inputs["Strength"].default_value=.5; b3.inputs["Distance"].default_value=.05; l.new(mu.outputs[0],b3.inputs["Height"]); l.new(last.outputs["Normal"],b3.inputs["Normal"]); last=b3
+                mu=n.new("ShaderNodeMath"); mu.operation="MULTIPLY"; l.new(wv[0].outputs["Fac"],mu.inputs[0]); l.new(wv[1].outputs["Fac"],mu.inputs[1]); b3=n.new("ShaderNodeBump"); b3.inputs["Strength"].default_value=.22; b3.inputs["Distance"].default_value=.05; l.new(mu.outputs[0],b3.inputs["Height"]); l.new(last.outputs["Normal"],b3.inputs["Normal"]); last=b3
             l.new(last.outputs["Normal"],p.inputs["Normal"])
     _M[k]=m; return m
-def paint(h,**k): return mat(h,**{"rough":.42,"coat":.25,"wear":.55,"bump":.16,**k})
-def felt(h,**k): return mat(h,**{"rough":.95,"bump":.3,"fine":90,"sheen":.7,"vary":.22,**k})
+def paint(h,**k): return mat(h,**{"rough":.38,"coat":.35,"bump":.03,**{a:b for a,b in k.items() if a!="wear"}})
+def felt(h,**k): return mat(h,**{"rough":.95,"bump":.06,"sheen":.8,"vary":.08,**k})
 def metal(h,rough=.24,**k): return mat(h,**{"rough":rough,"metal":1,"bump":.05,"vary":.1,**k})
 def glow(h,e): return mat(h,emit=e)
 def wood(h1="6E4128",h2="A76E45",stretch=(.5,7,7),rough=.45,coat=.15):
@@ -123,8 +123,8 @@ def cap(r,ang,m,dx=0,dz=0):
         for i in range(n): a=1+j*n+i; b=1+j*n+(i+1)%n; F.append((a,b,b+n,a+n))
     o=mesh("cap",V,F,m,smooth=True); o.rotation_euler=(-dz,0,dx); return o
 # ---- characters. Each stands on z=0 at the origin and faces the camera (-y).
-#            brow slope, brow height, upper lid, mouth, lid slope, lower lid raised
-MOODS={"calm":(-.04,0,.06,"smile",0,0),"happy":(-.05,.09,.02,"smile",0,.5),"soft":(-.24,.06,.1,"smile",-.16,.3),"sad":(-.42,.03,.15,"sad",-.3,.1),"worried":(-.38,.08,.0,"flat",-.12,0),"flat":(0,-.01,.17,"flat",0,0),"cross":(.34,-.07,.17,"flat",.3,.1),"wide":(-.1,.16,-.1,"o",0,0),"asleep":(-.1,-.02,1,"flat",0,0)}
+#            brow slope, brow height, eyes shut, mouth, beaming (eyes closed in a smile)
+MOODS={"calm":(-.02,0,0,"smile",0),"happy":(-.04,.05,0,"smile",0),"beam":(-.06,.07,1,"smile",1),"soft":(-.16,.03,0,"smile",0),"sad":(-.34,.02,0,"sad",0),"worried":(-.3,.05,0,"flat",0),"flat":(0,0,0,"flat",0),"cross":(.26,-.04,0,"flat",0),"wide":(-.06,.1,-.12,"o",0),"asleep":(-.06,-.01,1,"flat",0)}
 class Char:
     def __init__(s,name): s.name=name; s.root=empty(); s.body=empty(); s.body.parent=s.root; s.parts=[]; s.mouths=[]; s.lids=[]; s.iris=[]; s.brows=[]; s.h=2.0; s.head=1.3; s.w=1.7; s.base=0; s.extra={}
     def own(s,*o):
@@ -137,24 +137,31 @@ class Char:
             if o.parent is None: adopt(o,s.body)
         return s
     def eye(s,x,y,z,r,iris,lid,side=-1,sd=0):
-        """side -1: on the front (towards the camera). side 1: on the back, for Pinky's other profile."""
-        e=empty((x,y,z)); e.scale=(1,.6*-side,1.08); s.own(e)
-        w=ball((0,0,0),r,WHITE); g=empty(); ir=cap(r*1.02,.66,mat(iris,.22,coat=1,bump=0,vary=.35)); pu=cap(r*1.035,.4,BLACK); hl=cap(r*1.05,.15,glow("FFFFFF",2.2),.24,.26); h2=cap(r*1.05,.075,glow("FFFFFF",1.3),-.22,-.24)
-        for q in (ir,pu,hl,h2): q.parent=g
-        g.parent=e; w.parent=e; s.iris.append((g,r))
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=36,ring_count=22,radius=r*1.13); L=bpy.context.object; bm=bmesh.new(); bm.from_mesh(L.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<-1e-4],context="VERTS"); bm.to_mesh(L.data); bm.free(); bpy.ops.object.shade_smooth(); so=L.modifiers.new("s","SOLIDIFY"); so.thickness=r*.06; put(L,lid); L.parent=e
-        low=L.copy(); low.data=L.data; S.collection.objects.link(low); low.parent=e; low.rotation_euler=(PI+.62,0,0); s.lids.append((L,low,sd)); return e
+        """A big dark shiny bead with light in it. It closes to a soft curved line. side 1 is the far side of Pinky."""
+        e=empty((x,y,z)); e.scale=(1,-side,1); s.own(e); g=empty(); g.parent=e; R=r*1.12
+        bead=ball((0,0,0),R,mat("2B1A2C",.12,coat=1,bump=0,vary=0),(.84,.42,1.08)); holder=empty(); holder.scale=(.84,.42,1.08); holder.parent=g; glowc=cap(R*1.012,.5,mat(iris,.15,coat=1,bump=0,vary=0),0,-.62); glowc.parent=holder; glowc.scale=(1.15,1,.72)
+        h1=ball((R*.26,-R*.4,R*.42),R*.29,glow("FFFFFF",1.6),(1,.3,1.1),20); h2=ball((-R*.3,-R*.4,-R*.36),R*.14,glow("FFFFFF",1.1),(1,.3,1),16)
+        for q in (bead,h1,h2): q.parent=g
+        ink=mat("2B1A2C",.4,bump=0); up=tube([(-R*.78,0,-R*.18),(0,0,R*.32),(R*.78,0,-R*.18)],R*.13,ink); dn=tube([(-R*.78,0,R*.12),(0,0,-R*.3),(R*.78,0,R*.12)],R*.13,ink)
+        for q in (up,dn): q.parent=e; q.location=(0,-R*.3,0)
+        s.lids.append((g,up,dn,sd,R)); return e
     def brow(s,x,y,z,w,m,sgn):
-        b=tube([(-w,0,-w*.12),(0,0,w*.12),(w,0,-w*.12)],w*.24,m); b.location=(x,y,z); s.own(b); s.brows.append((b,Vector((x,y,z)),sgn)); return b
+        b=tube([(-w*.62,0,-w*.1),(0,0,w*.1),(w*.62,0,-w*.1)],w*.13,m); b.location=(x,y,z); s.own(b); s.brows.append((b,Vector((x,y,z)),sgn)); return b
     def mouth(s,x,y,z,w,back=False):
-        g=empty((x,y,z)); g.rotation_euler=(0,0,PI if back else 0); s.own(g); sh={}; ink=mat("3A1620",.5,bump=0)
-        for k,P in {"smile":((-.85,.17),(0,-.2),(.85,.17)),"flat":((-.6,-.02),(0,.03),(.6,-.02)),"sad":((-.7,-.17),(0,.13),(.7,-.17))}.items(): o=tube([(a*w,0,b*w) for a,b in P],w*.085,ink); o.location=(0,-.03,0); o.parent=g; sh[k]=o
-        o=ball((0,-.02,0),w*.3,ink,(1,.35,1.15)); o.parent=g; sh["o"]=o
-        hole=ball((0,0,0),1,mat("43101C",.5,bump=0)); tg=ball((0,-w*.12,-w*.2),1,mat("E8707F",.4,coat=.5,bump=.03)); te=cube((0,-w*.17,w*.28),(w*.95,w*.14,w*.15),WHITE,.02)
-        for q in (hole,tg,te): q.parent=g
-        s.mouths.append((sh,hole,tg,te,w)); return g
-def face(c,z,y,gap,r,iris,lid,brow,mz,mw,x=0,mouth=True,my=0,by=0,bz=1.62):
-    for d in (-1,1): c.eye(x+d*gap,y,z,r,iris,lid,sd=d); c.brow(x+d*gap*1.05,y-r*.55+by,z+r*bz,r*.72,brow,d)
+        w*=.82; g=empty((x,y,z)); g.rotation_euler=(0,0,PI if back else 0); s.own(g); sh={}; ink=mat("3A1B2C",.45,bump=0)
+        for k,P in {"smile":((-.8,.2),(0,-.24),(.8,.2)),"flat":((-.42,0),(0,.02),(.42,0)),"sad":((-.55,-.14),(0,.12),(.55,-.14))}.items(): o=tube([(a*w,0,b*w) for a,b in P],w*.095,ink); o.location=(0,-.03,0); o.parent=g; sh[k]=o
+        o=ball((0,-.02,0),w*.24,mat("5A2136",.5,bump=0),(1,.3,1.1)); o.parent=g; sh["o"]=o
+        n=28; V=[(0,0,0)]+[(math.cos(PI+i*PI/n),0,math.sin(PI+i*PI/n)) for i in range(n+1)]; V=[(a,0,(b-.04 if b<0 else 0)) for a,_,b in V]; F=[(0,i,i+1) for i in range(1,n+1)]      # an open smile: flat on top, round underneath
+        hole=mesh("open",V,F,mat("5A2136",.5,bump=0)); m=hole.modifiers.new("s","SOLIDIFY"); m.thickness=.12; bv=hole.modifiers.new("b","BEVEL"); bv.width=.05; bv.segments=3
+        tg=ball((0,0,0),1,mat("FF8FA0",.45,coat=.3,bump=0),seg=24)
+        for q in (hole,tg): q.parent=g
+        s.mouths.append((sh,hole,tg,w)); return g
+def cap2(r,m): return ball((0,0,0),r,m,seg=24)
+def blush(c,x,y,z,r,h="FF8E9E"): return c.own(ball((x,y,z),r,mat(h,.8,bump=0,vary=0),(1,.16,.62),20))
+def face(c,z,y,gap,r,iris,lid,brow,mz,mw,x=0,mouth=True,my=0,by=0,bz=1.75,bl=True):
+    for d in (-1,1):
+        c.eye(x+d*gap,y,z,r,iris,lid,sd=d); c.brow(x+d*gap*1.05,y-r*.42+by,z+r*bz,r*.72,brow,d)
+        if bl: blush(c,x+d*(gap+r*1.05),y+.07+by*.6,z-r*1.25,r*.62)
     if mouth: c.mouth(x,y-.03-my,mz,mw)
     c.head=z
 def svg(name,depth,m):
@@ -162,38 +169,38 @@ def svg(name,depth,m):
     for o in L: o.data.extrude=depth; o.data.bevel_depth=depth*.62; o.data.bevel_resolution=8; put(o,m)
     return L
 def pinky():
-    c=Char("pinky"); pk=paint("EE6BA6",sss=.08,coat=.4,wear=.6); a=svg("pinky_body",.0085,pk)+svg("pinky_mane",.0118,paint("A62F72",wear=.5)); bpy.context.view_layer.update()
+    c=Char("pinky"); pk=paint("FF86B9",sss=.1,coat=.4); a=svg("pinky_body",.0085,pk)+svg("pinky_mane",.0118,paint("E0528F")); bpy.context.view_layer.update()
     P=[o.matrix_world@Vector(q) for o in a for q in o.bound_box]; lo=Vector([min(p[i] for p in P) for i in range(3)]); hi=Vector([max(p[i] for p in P) for i in range(3)]); k=2.45/(hi.y-lo.y); art=empty()
     for o in a: adopt(o,art)
     art.scale=(k,k,k); art.rotation_euler=(PI/2,0,0); art.location=(-(lo.x+hi.x)/2*k,0,-lo.y*k+.22); c.own(art)
     def at(sx,sy): u=(sx-117)/(365-117); return (-.5+u)*(hi.x-lo.x)*k,.22+max(0,(376-sy)/336)*2.45
     for sd in (-1,1):
-        x,z=at(188,146); c.eye(x,.215*sd,z,.215,"6B2450",pk,sd); c.brow(x+.03,.27*sd,z+.36,.15,paint("8E2F63"),.8)
-        x,z=at(150,206); c.mouth(x,.275*sd,z,.16,sd>0); x,z=at(180,183); c.own(ball((x,.205*sd,z-.02),.13,mat("F0568F",.7,bump=.05),(1,.28,.7)))
+        x,z=at(188,146); c.eye(x,.25*sd,z,.2,"B03A7A",pk,sd); c.brow(x+.02,.27*sd,z+.34,.15,paint("8E2F63"),.8)
+        x,z=at(150,206); c.mouth(x,.275*sd,z,.16,sd>0); x,z=at(180,183); c.own(ball((x,.205*sd,z-.02),.13,mat("FF8FB4",.8,bump=0),(1,.2,.62)))
     c.own(lathe((0,0,0),[(0,0),(.82,0),(.84,.07),(.8,.15),(.7,.2),(.62,.24),(0,.25)],paint("8A2D60")),torus((0,0,.23),.63,.045,BRASS)); c.h=2.7; c.head=2.0; c.w=1.7; c.profile=True; return c.done()
 def tock():
-    c=Char("tock"); t=paint("2C8F88",coat=.5); c.own(cyl((0,0,1.02),.86,.62,t,(PI/2,0,0),.1),torus((0,-.31,1.02),.74,.07,BRASS,(PI/2,0,0)),cyl((0,-.3,1.02),.72,.05,mat("F6EBD3",.55,bump=.05,vary=.1),(PI/2,0,0)))
+    c=Char("tock"); t=paint("4FBDB0",coat=.5); c.own(cyl((0,0,1.02),.86,.62,t,(PI/2,0,0),.1),torus((0,-.31,1.02),.74,.07,BRASS,(PI/2,0,0)),cyl((0,-.3,1.02),.72,.05,mat("F6EBD3",.55,bump=.05,vary=.1),(PI/2,0,0)))
     for a in range(12):
         q=a*PI/6; b=a%3==0; c.own(cube((math.sin(q)*.6,-.335,1.02+math.cos(q)*.6),(.045 if b else .025,.02,.11 if b else .07),INK,0,(0,q,0)))
     for d in (-1,1): c.own(cyl((d*.52,0,.17),.09,.42,BRASS,(0,-d*.45,0)),ball((d*.6,0,.06),.11,BRASS),lathe((d*.46,0,1.78),[(.33,0),(.33,.05),(.3,.16),(.2,.27),(.06,.32),(0,.33)],BRASS),cyl((d*.46,0,2.14),.04,.1,BRASS))
     c.own(tube([(-.3,0,2.1),(0,0,2.42),(.3,0,2.1)],.045,BRASS),cyl((0,0,2.0),.05,.28,BRASS))
-    face(c,1.24,-.36,.25,.175,"A8622A",t,INK,.7,.17); H=[]
-    for L,w in ((.3,.05),(.5,.034)):
-        e=empty((0,-.42,1.02)); o=cone((0,0,L/2),w,.012,L,INK,bev=0,v=12); o.parent=e; c.own(e); H.append(e)
-    c.own(ball((0,-.43,1.02),.055,BRASS,(1,.6,1))); c.extra["hands"]=H; c.h=2.45; c.head=1.2; return c.done()
+    face(c,1.16,-.4,.27,.165,"C07A35",t,INK,.8,.17); H=[]
+    for L,w in ((.3,.045),(.5,.032)):
+        e=empty((0,-.345,1.02)); o=cone((0,0,L/2),w,.012,L,BRASS,bev=0,v=12); o.parent=e; c.own(e); H.append(e)
+    c.own(ball((0,-.35,1.02),.05,BRASS,(1,.5,1))); c.extra["hands"]=H; c.h=2.45; c.head=1.2; return c.done()
 def crumbs():
     c=Char("crumbs"); b=metal("C9CCD2",.27); c.own(cube((0,0,.88),(1.75,1.1,1.42),b,.4),cube((0,0,.15),(1.8,1.14,.22),INK,.08),cube((.95,0,.95),(.2,.24,.1),INK,.04),cyl((.52,-.57,.42),.1,.08,paint("B3262B"),(PI/2,0,0)))
     for d in (-.32,.32): c.own(cube((d,0,1.585),(.26,.74,.04),BLACK,.02)); c.own(cube((d,0,1.5),(.15,.62,.6),mat("B97A3E",.9,bump=.5,vary=.3),.06))
     face(c,1.06,-.56,.3,.2,"3F74A0",metal("AEB2BA",.35),INK,.6,.22); c.h=1.85; c.head=1.0; c.w=2; return c.done()
 def admiral():
-    c=Char("admiral"); y=mat("F4C22F",.38,coat=.35,sss=.15,bump=.08,wear=.2); o_=mat("E0721F",.4,coat=.3,sss=.1)
+    c=Char("admiral"); y=mat("FFD34A",.4,coat=.3,sss=.15,bump=0); o_=mat("E0721F",.4,coat=.3,sss=.1)
     c.own(ball((0,.05,.66),.84,y,(1.06,1,.8)),ball((0,-.02,1.6),.6,y),ball((0,.75,.95),.24,y,(.8,1.3,.9)))
     for d in (-1,1): c.own(ball((d*.8,.08,.78),.34,y,(.38,1,.68)))
     up=c.own(ball((0,-.62,1.44),.25,o_,(1.3,.95,.38))); lo=c.own(ball((0,-.58,1.35),.2,mat("B9541A",.45),(1.25,.9,.32))); c.extra["beak"]=lo
     face(c,1.76,-.5,.25,.165,"35705A",y,mat("8A5A12",.6),1.3,.2,mouth=False,by=.13,bz=1.42)
     n=mat("22345E",.8,bump=.2,fine=60); c.own(lathe((0,.02,2.09),[(.46,0),(.47,.1),(.44,.13),(.56,.3),(.55,.37),(.3,.42),(0,.43)],n),torus((0,.02,2.16),.47,.04,BRASS),ball((0,-.48,2.33),.07,BRASS,(1,.5,1))); c.h=2.5; c.head=1.65; return c.done()
 def prickle():
-    c=Char("prickle"); g=mat("4F8F58",.7,bump=.25,vary=.25,sss=.05); rr=random.Random(7); tc=mat("B9623C",.85,bump=.3,vary=.25)
+    c=Char("prickle"); g=mat("74BE7B",.6,bump=.03,sss=.05); rr=random.Random(7); tc=mat("E58A5E",.7,bump=.03)
     c.own(lathe((0,0,0),[(0,0),(.42,0),(.58,.5),(.66,.5),(.67,.68),(.6,.69),(.57,.6),(0,.58)],tc,wob=.02)); V=[]; n=14
     prof=[(0,2.35),(.25,2.3),(.45,2.1),(.56,1.75),(.58,1.35),(.53,.95),(.45,.6)]
     b=lathe((0,0,0),prof[::-1],g,112); 
@@ -208,12 +215,12 @@ def prickle():
     F=[c.own(ball((math.cos(a*PI/4)*.17,math.sin(a*PI/4)*.17,2.4),.14,mat("F3A9C4",.6,sss=.2),(1,1,.45))) for a in range(8)]+[c.own(ball((0,0,2.44),.1,mat("F2C14E",.7,bump=.4)))]
     c.extra["flower"]=F; c.h=2.5; c.head=1.5; c.w=1.9; return c.done()
 def steam():
-    c=Char("steam"); r=paint("B93A36",coat=.7,rough=.3,wear=.7)
+    c=Char("steam"); r=paint("F0685C",coat=.7,rough=.3)
     c.own(lathe((0,0,0),[(0,.04),(.62,.04),(.8,.2),(.93,.55),(.92,.9),(.78,1.25),(.55,1.47),(.5,1.52)],r,64),lathe((0,0,1.5),[(.52,0),(.5,.08),(.3,.2),(.08,.25),(.06,.33),(.13,.4),(.12,.5),(0,.54)],CREAM),cyl((0,0,.05),.66,.1,INK))
     c.own(tube([(.72,0,.75),(1.1,0,.92),(1.22,0,1.3),(1.42,0,1.46)],.13,r)); c.own(tube([(-.7,0,1.28),(-.62,0,2.0),(0,0,2.3),(.62,0,2.0),(.7,0,1.28)],.055,BRASS)); c.own(tube([(-.32,0,2.24),(0,0,2.3),(.32,0,2.24)],.095,wood("4A2A1A","8A5636")))
     face(c,1.04,-.8,.28,.19,"2F6074",r,INK,.6,.2,my=.13,by=.13,bz=1.5); c.h=2.35; c.head=.95; c.w=2; return c.done()
 def snowman(c,k,z0):
-    w=mat("F4F7FA",.9,bump=.5,sss=.25,fine=40,vary=.05); P=[ball((0,0,z0+.5*k),.66*k,w),ball((0,-.02,z0+1.4*k),.5*k,w),cone((0,-.66*k,z0+1.39*k),.085*k,.008,.5*k,mat("E07B2C",.7,bump=.3),(PI/2,0,0)),torus((0,0,z0+.97*k),.4*k,.11*k,felt("B23A3F")),cube((.26*k,-.42*k,z0+.76*k),(.18*k,.1*k,.5*k),felt("B23A3F"),.03)]
+    w=mat("FAFCFF",.85,bump=.08,sss=.25); P=[ball((0,0,z0+.5*k),.66*k,w),ball((0,-.02,z0+1.4*k),.5*k,w),cone((0,-.66*k,z0+1.39*k),.085*k,.008,.5*k,mat("E07B2C",.7,bump=.3),(PI/2,0,0)),torus((0,0,z0+.97*k),.4*k,.11*k,felt("B23A3F")),cube((.26*k,-.42*k,z0+.76*k),(.18*k,.1*k,.5*k),felt("B23A3F"),.03)]
     P+=[ball((0,-.64*k,z0+q*k),.06*k,INK) for q in (.42,.68)]+[cyl((0,.03*k,z0+1.9*k),.5*k,.06*k,felt("2A2630")),cyl((0,.03*k,z0+2.16*k),.32*k,.5*k,felt("2A2630")),torus((0,.03*k,z0+1.96*k),.33*k,.045*k,felt("B23A3F"))]
     c.own(*P)
     for d in (-1,1): c.own(tube([(d*.55*k,0,z0+.75*k),(d*.85*k,-.05,z0+.98*k),(d*1.02*k,-.1,z0+1.22*k)],.03*k,wood("3A2618","5E4028")))
@@ -225,10 +232,10 @@ def frost():
         a,r,z=rr.uniform(0,2*PI),math.sqrt(rr.random()),rr.uniform(-1,1); R=1.08*math.sqrt(1-z*z*.96)*r; o=ball((0,0,0),rr.uniform(.014,.03),glow("FFFFFF",.9),seg=8); o.parent=c.body; F.append((o,a,R,z,rr.uniform(.6,1.4)))
     c.extra["flakes"]=F; c.h=2.75; c.head=1.75; c.w=2.4; return c.done()
 def king():
-    c=Char("king"); k=mat("55565F",.5,coat=.25,wear=.7,bump=.2); c.own(lathe((0,0,0),[(0,0),(.82,0),(.84,.1),(.74,.2),(.78,.3),(.6,.42),(.44,.8),(.36,1.35),(.4,1.55),(.56,1.62),(.56,1.74),(.44,1.8),(.44,1.9),(.62,2.35),(.6,2.42),(.34,2.52),(0,2.6)],k,64,.01),cube((0,0,2.8),(.12,.12,.42),k,.03),cube((0,0,2.84),(.34,.12,.12),k,.03))
+    c=Char("king"); k=mat("8C8FA6",.45,coat=.3); c.own(lathe((0,0,0),[(0,0),(.82,0),(.84,.1),(.74,.2),(.78,.3),(.6,.42),(.44,.8),(.36,1.35),(.4,1.55),(.56,1.62),(.56,1.74),(.44,1.8),(.44,1.9),(.62,2.35),(.6,2.42),(.34,2.52),(0,2.6)],k,64,.01),cube((0,0,2.8),(.12,.12,.42),k,.03),cube((0,0,2.84),(.34,.12,.12),k,.03))
     face(c,2.2,-.5,.2,.135,"88A9C4",k,mat("26262C",.6),1.98,.14); c.h=3.0; c.head=2.1; return c.done()
 def mitten():
-    c=Char("mitten"); m=felt("3F7F9C",bump=.2,knit=6); L=[ball((0,0,1.12),.72,m,(1,.56,1.12)),ball((.72,0,.98),.3,m,(.8,.9,1.45))]; L[1].rotation_euler=(0,.6,0)
+    c=Char("mitten"); m=felt("6DB3D6",bump=.2,knit=6); L=[ball((0,0,1.12),.72,m,(1,.56,1.12)),ball((.72,0,.98),.3,m,(.8,.9,1.45))]; L[1].rotation_euler=(0,.6,0)
     bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active=L[0]; bpy.ops.object.join(); o=L[0]; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); r=o.modifiers.new("r","REMESH"); r.mode="VOXEL"; r.voxel_size=.05; r.use_smooth_shade=True; q=o.modifiers.new("s","SMOOTH"); q.factor=.7; q.iterations=9; c.own(o)
     cu=felt("F0E4CF",bump=.5)
     for i in range(22): a=i*2*PI/22; c.own(cyl((math.cos(a)*.52,math.sin(a)*.34,.27),.082,.5,cu,bev=.04,v=12))
