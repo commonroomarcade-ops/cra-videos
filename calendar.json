@@ -209,10 +209,6 @@
     "facebook": {
      "time": "15:40",
      "state": "planned"
-    },
-    "youtube": {
-     "time": "15:00",
-     "state": "planned"
     }
    }
   },
@@ -298,10 +294,6 @@
     },
     "facebook": {
      "time": "21:40",
-     "state": "planned"
-    },
-    "youtube": {
-     "time": "21:00",
      "state": "planned"
     }
    }
