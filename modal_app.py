@@ -6,13 +6,13 @@ MONTHLY_BUDGET=float(os.environ.get("CRA_BUDGET","30")); PER_DAY=5; AHEAD=5; SHA
 TRIES=2; GIVE_UP=4      # tries per run, and failures ever before an episode is left for a person to look at
 GPU_RATE=(1.95+6*.0472+12*.008)/3600; CPU_RATE=(4*.0472+6*.008)/3600      # L40S with 6 cores and 12 GiB; 4 cores and 6 GiB. Dollars a second
 BOOT=14      # seconds of waking up and shutting down that are paid for but not seen from inside
-QUALITY=(48,36,28,20,15,11)      # light samples per picture at each quality level, best first
+QUALITY=(40,32,26,20,15,11)      # light samples per picture at each quality level, best first
 NAME=os.environ.get("CRA_APP","cra-videos")      # tests use another name, so they never touch the live volume
 KOKORO="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 FONT="https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf"
 code=lambda i: i.env({"CRA_APP":NAME}).add_local_dir("pipeline","/app/pipeline").add_local_dir("assets","/app/assets").add_local_dir("episodes","/app/episodes")
 base=modal.Image.debian_slim(python_version="3.11")
-draw_image=code(base.apt_install("curl","ca-certificates","libxi6","libxxf86vm1","libxfixes3","libxrender1","libgl1","libsm6","libxkbcommon0").pip_install("bpy==4.2.0"))
+draw_image=code(base.apt_install("libxi6","libxxf86vm1","libxfixes3","libxrender1","libgl1","libsm6","libxkbcommon0").pip_install("bpy==4.2.0"))
 edit_image=code(base.apt_install("curl","ffmpeg","fluidsynth","fluid-soundfont-gm").pip_install("kokoro-onnx","soundfile","mido","opencv-python-headless")
  .run_commands(f"mkdir /m && cd /m && curl -fLO {KOKORO}/kokoro-v1.0.onnx && curl -fLO {KOKORO}/voices-v1.0.bin && curl -fL -o font.ttf {FONT}"))
 app=modal.App(NAME); vol=modal.Volume.from_name("cra-out" if NAME=="cra-videos" else NAME,create_if_missing=True)
@@ -34,21 +34,11 @@ def draw(name:str,timing:bytes,samples:int):
     bad=[p.wait() for p in P]
     for i in range(n):
         for j in range(k): print(i,j,"|",*open(f"/tmp/{i}{j}.log").read().strip().splitlines()[-2:],flush=True)
-    got=len(list(pathlib.Path(f"{W}/build/frames").glob("*.jpg")))
-    if any(bad) or got!=T["frames"]: raise RuntimeError(f"drew {got} of {T['frames']} pictures")
+    M={}; [M.update(json.loads(p.read_text())) for p in pathlib.Path(f"{W}/build/frames").glob("*.json")]; got=len(list(pathlib.Path(f"{W}/build/frames").glob("*.jpg")))
+    if any(bad) or len(M)!=T["frames"]: raise RuntimeError(f"drew {len(M)} of {T['frames']} pictures: "+open(f"/tmp/{bad.index(next(filter(None,bad)))//k if any(bad) else 0}0.log").read().strip()[-120:])
     (OUT/"work").mkdir(exist_ok=True)
     with tarfile.open(f"/out/work/{name}.tar","w") as t: t.add(f"{W}/build/frames",arcname="frames")
-    vol.commit(); s=time.time()-t0; print("GPU seconds",round(s),"for",got,"pictures",flush=True); return (s+BOOT)*GPU_RATE
-@app.function(image=draw_image,gpu=["L40S"],cpu=6,memory=12288,timeout=900,scaledown_window=3)
-def probe(timing:bytes,scene:int,frames:list,tests:dict):
-    """Times the same few pictures with different settings, one after another."""
-    fresh(); open(f"{W}/build/timing.json","wb").write(timing); print(subprocess.run("nvidia-smi --query-gpu=name,driver_version --format=csv,noheader; nproc; env | grep -i NVIDIA; ldconfig -p | grep -i 'optix\|rtcore\|nvidia-gpucomp'; true; : find / -name '*nvoptix*' -not -path '/proc/*' 2>/dev/null | head; true; : find / -name 'libnvidia-rtcore*' -not -path '/proc/*' 2>/dev/null | head -3",shell=True,capture_output=True,text=True).stdout,flush=True); got={}
-    V=subprocess.run("nvidia-smi --query-gpu=driver_version --format=csv,noheader",shell=True,capture_output=True,text=True).stdout.strip(); t0=time.time()
-    r=subprocess.run(f'''cd /tmp; for u in https://us.download.nvidia.com/tesla/{V} https://us.download.nvidia.com/XFree86/Linux-x86_64/{V}; do curl -sfL -o d.run $u/NVIDIA-Linux-x86_64-{V}.run && break; done; ls -la d.run; sh d.run -x --target /tmp/d >/dev/null 2>&1; ls /tmp/d | grep -i "optix\\|rtcore"; mkdir -p /opt/ox; cp /tmp/d/libnvoptix.so.{V} /opt/ox/libnvoptix.so.1; cp /tmp/d/libnvidia-rtcore.so.{V} /opt/ox/ 2>/dev/null; cp /tmp/d/nvoptix.bin /opt/ox/; mkdir -p /usr/share/nvidia; cp /tmp/d/nvoptix.bin /usr/share/nvidia/; ls -la /opt/ox''',shell=True,capture_output=True,text=True); print(r.stdout,r.stderr[-400:],round(time.time()-t0),"s",flush=True); os.environ["LD_LIBRARY_PATH"]="/opt/ox:"+os.environ.get("LD_LIBRARY_PATH","")
-    for k,v in tests.items():
-        os.makedirs(f"{W}/t_{k}",exist_ok=True); r=subprocess.run(["python","pipeline/film.py",str(scene),f"t_{k}",*map(str,frames)],cwd=W,env={**os.environ,"GPU":"1","SAMPLES":"28","SET":v},capture_output=True,text=True); print(k,"|",v,"|",(r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1],flush=True)
-        p=sorted(pathlib.Path(f"{W}/t_{k}").glob("*.jpg")); got[k]=p[-1].read_bytes() if p else b""
-    return got
+    vol.commit(); s=time.time()-t0; print("GPU seconds",round(s),"for",got,"drawn of",T["frames"],flush=True); return (s+BOOT)*GPU_RATE,round(s),got
 @app.function(image=edit_image,cpu=4,memory=6144,timeout=1200,volumes={"/out":vol})
 def finish(name:str,parts:dict):
     t0=time.time(); fresh(); vol.reload(); subprocess.run(f"cp /m/font.ttf {W}/build/ && tar xf /out/work/{name}.tar -C {W}/build",shell=True,check=True)
@@ -60,10 +50,10 @@ def finish(name:str,parts:dict):
 def make(name:str,quality:int=None):
     t0=time.time(); vol.reload(); q=load()["quality"] if quality is None else quality; cost=0; why=None; qa=None
     try:
-        parts,c=voices.remote(name); cost+=c; cost+=draw.remote(name,parts["timing.json"],QUALITY[q]); qa,c=finish.remote(name,parts); cost+=c
+        parts,c=voices.remote(name); cost+=c; g=draw.remote(name,parts["timing.json"],QUALITY[q]); cost+=g[0]; qa,c=finish.remote(name,parts); cost+=c
         if not qa["ok"]: why="; ".join(qa["problems"])
     except Exception as e: why=f"{type(e).__name__}: {str(e)[:160]}"; cost=cost or .02
-    vol.reload(); st=load(); x={"ep":name,"q":q,"cost":round(cost,3),"mins":round((time.time()-t0)/60,1),"day":time.strftime("%Y-%m-%d"),**({"failed":why} if why else {"qa":qa})}; st["log"].append(x)      # failed tries are logged too, because they cost money
+    vol.reload(); st=load(); x={"ep":name,"q":q,"cost":round(cost,3),"mins":round((time.time()-t0)/60,1),"day":time.strftime("%Y-%m-%d"),**({"failed":why} if why else {"gpu_secs":g[1],"drawn":g[2],"qa":qa})}; st["log"].append(x)      # failed tries are logged too, because they cost money
     if why: st.setdefault("fails",{})[name]=st.get("fails",{}).get(name,0)+1
     else:
         st.get("fails",{}).pop(name,None)

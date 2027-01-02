@@ -1,5 +1,5 @@
 """cut.py : joins the pictures and the sound. Adds slow smooth camera moves, captions, film grain and the last card, then makes the cover."""
-import json,subprocess,cv2,numpy as np,math,itertools,re,os
+import glob,json,subprocess,cv2,numpy as np,math,itertools,re,os
 T=json.load(open("build/timing.json")); FPS=T["fps"]; OUTF=24; W,H=1080,1920; SH=T["shots"]; DUR=T["secs"]
 END=next(s for s in SH if s.get("end") is True) if any(s.get("end") is True for s in SH) else SH[-1]
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
@@ -32,8 +32,19 @@ Style: U,Atkinson Hyperlegible,54,&H00A9D3FF,&H40141018,&H70141018,-1,1,4,2,8,60
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """+"\n".join(E)+"\n")
 GRADE="split[v][g];[g]scale=270:480,gblur=sigma=10,eq=brightness=-.16:contrast=1.35,scale=1080:1920,format=gbrp[g];[v]format=gbrp[w];[w][g]blend=all_mode=screen:all_opacity=.16,format=yuv420p,eq=contrast=1.03:saturation=1.06,unsharp=5:5:.35:3:3:0,vignette=angle=PI/8.5"
+MADE={int(k):v for p in glob.glob("build/frames/made_*.json") for k,v in json.load(open(p)).items()}; KEEP={}
+def picture(f):
+    """The finished picture for a moment: drawn whole, or the moving part laid over the first picture of its shot with a soft edge."""
+    m=MADE.get(f,{}); f=m.get("same",f); m=MADE.get(f,{})
+    if f in KEEP: return KEEP[f]
+    im=cv2.imread(f"build/frames/{f:05d}.jpg")
+    if "on" in m:
+        bg=picture(m["on"]).copy(); x,y=m["at"]; h,w=im.shape[:2]; H_,W_=bg.shape[:2]; e=28; ramp=lambda n,lo,hi: np.minimum(np.clip(np.arange(n)/e,0,1) if lo else 1,np.clip((n-1-np.arange(n))/e,0,1) if hi else 1)*np.ones(n)
+        k=(ramp(h,y>0,y+h<H_)[:,None]*ramp(w,x>0,x+w<W_)[None,:])[...,None]; bg[y:y+h,x:x+w]=(bg[y:y+h,x:x+w]*(1-k)+im*k+.5).astype(np.uint8); im=bg
+    for q in [q for q in KEEP if q<f-90]: del KEEP[q]
+    KEEP[f]=im; return im
 def frame(f,u,mv):
-    im=cv2.imread(f"build/frames/{f:05d}.jpg"); h,w=im.shape[:2]; z,dx,dy={"in":(1+.055*u,0,0),"out":(1.055-.055*u,0,0),"left":(1.05,24-48*u,0),"right":(1.05,-24+48*u,0),"up":(1.05,0,30-60*u),"still":(1.0,0,0)}[mv]; z*=W/w; return cv2.warpAffine(im,np.float32([[z,0,W/2-z*w/2+dx],[0,z,H/2-z*h*.5+dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    im=picture(f); h,w=im.shape[:2]; z,dx,dy={"in":(1+.055*u,0,0),"out":(1.055-.055*u,0,0),"left":(1.05,24-48*u,0),"right":(1.05,-24+48*u,0),"up":(1.05,0,30-60*u),"still":(1.0,0,0)}[mv]; z*=W/w; return cv2.warpAffine(im,np.float32([[z,0,W/2-z*w/2+dx],[0,z,H/2-z*h*.5+dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 if __name__=="__main__":
     p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(OUTF),"-i","-","-i","build/mix.wav","-filter_complex",f"[0]{GRADE},noise=alls=3:allf=t,ass=build/words.ass:fontsdir=build[o]","-map","[o]","-map","1:a","-c:v","libx264","-preset","slow" if not os.environ.get("DRAFT") else "veryfast","-crf","19","-maxrate","9M","-bufsize","18M","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-af","loudnorm=I=-15:TP=-1.5:LRA=13","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],stdin=subprocess.PIPE)
     n=round(DUR*OUTF)

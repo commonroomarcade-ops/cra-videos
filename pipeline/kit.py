@@ -16,8 +16,8 @@ def mat(h,rough=.45,coat=0,metal=0,emit=0,grain=14,bump=.12,wear=0,vary=.16,sss=
     if sheen: p.inputs["Sheen Weight"].default_value=sheen; p.inputs["Sheen Roughness"].default_value=.5
     if emit: p.inputs["Emission Color"].default_value=c; p.inputs["Emission Strength"].default_value=emit
     else:
-        tc=n.new("ShaderNodeTexCoord"); a=n.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value=grain; a.inputs["Detail"].default_value=5; l.new(tc.outputs["Object"],a.inputs["Vector"])
-        big=n.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value=1.7; big.inputs["Detail"].default_value=2; l.new(tc.outputs["Object"],big.inputs["Vector"])
+        tc=n.new("ShaderNodeTexCoord"); a=n.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value=grain; a.inputs["Detail"].default_value=2; l.new(tc.outputs["Object"],a.inputs["Vector"])
+        big=n.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value=1.7; big.inputs["Detail"].default_value=0; l.new(tc.outputs["Object"],big.inputs["Vector"])
         r=n.new("ShaderNodeMapRange"); r.inputs["To Min"].default_value=max(.04,rough*.7); r.inputs["To Max"].default_value=min(1,rough*1.35); l.new(a.outputs["Fac"],r.inputs["Value"]); l.new(r.outputs["Result"],p.inputs["Roughness"])
         hs=n.new("ShaderNodeHueSaturation"); hs.inputs["Color"].default_value=c; v=n.new("ShaderNodeMapRange"); v.inputs["From Min"].default_value=.3; v.inputs["From Max"].default_value=.7; v.inputs["To Min"].default_value=1-vary; v.inputs["To Max"].default_value=1+vary*.6; l.new(big.outputs["Fac"],v.inputs["Value"]); l.new(v.outputs["Result"],hs.inputs["Value"]); col=hs.outputs["Color"]
         if wear:
@@ -27,7 +27,7 @@ def mat(h,rough=.45,coat=0,metal=0,emit=0,grain=14,bump=.12,wear=0,vary=.16,sss=
         if bump:
             b=n.new("ShaderNodeBump"); b.inputs["Strength"].default_value=bump; b.inputs["Distance"].default_value=.04; l.new(a.outputs["Fac"],b.inputs["Height"]); last=b
             if fine:
-                f=n.new("ShaderNodeTexNoise"); f.inputs["Scale"].default_value=fine; f.inputs["Detail"].default_value=2; l.new(tc.outputs["Object"],f.inputs["Vector"]); b2=n.new("ShaderNodeBump"); b2.inputs["Strength"].default_value=.5; b2.inputs["Distance"].default_value=.02; l.new(f.outputs["Fac"],b2.inputs["Height"]); l.new(b.outputs["Normal"],b2.inputs["Normal"]); last=b2
+                f=n.new("ShaderNodeTexNoise"); f.inputs["Scale"].default_value=fine; f.inputs["Detail"].default_value=0; l.new(tc.outputs["Object"],f.inputs["Vector"]); b2=n.new("ShaderNodeBump"); b2.inputs["Strength"].default_value=.5; b2.inputs["Distance"].default_value=.02; l.new(f.outputs["Fac"],b2.inputs["Height"]); l.new(b.outputs["Normal"],b2.inputs["Normal"]); last=b2
             if knit:      # rows of stitches
                 wv=[]
                 for ax,sc_ in (("X",knit),("Z",knit*.8)): q=n.new("ShaderNodeTexWave"); q.bands_direction=ax; q.inputs["Scale"].default_value=sc_; q.inputs["Distortion"].default_value=.6; l.new(tc.outputs["Object"],q.inputs["Vector"]); wv.append(q)
@@ -42,7 +42,7 @@ def wood(h1="6E4128",h2="A76E45",stretch=(.5,7,7),rough=.45,coat=.15):
     k=("w",h1,h2,stretch,rough)
     if k in _M: return _M[k]
     m=bpy.data.materials.new("wood"); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; p=n["Principled BSDF"]; p.inputs["Coat Weight"].default_value=coat; p.inputs["Coat Roughness"].default_value=.25
-    tc=n.new("ShaderNodeTexCoord"); mp=n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=stretch; a=n.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value=1.3; a.inputs["Detail"].default_value=9; a.inputs["Distortion"].default_value=.7
+    tc=n.new("ShaderNodeTexCoord"); mp=n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=stretch; a=n.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value=1.3; a.inputs["Detail"].default_value=4; a.inputs["Distortion"].default_value=.7
     cr=n.new("ShaderNodeValToRGB"); e=cr.color_ramp.elements; e[0].position=.3; e[0].color=lin(h1); e[1].position=.72; e[1].color=lin(h2); r=n.new("ShaderNodeMapRange"); r.inputs["To Min"].default_value=rough*.75; r.inputs["To Max"].default_value=rough*1.4
     b=n.new("ShaderNodeBump"); b.inputs["Strength"].default_value=.3; b.inputs["Distance"].default_value=.04
     l.new(tc.outputs["Object"],mp.inputs[0]); l.new(mp.outputs[0],a.inputs["Vector"]); l.new(a.outputs["Fac"],cr.inputs[0]); l.new(cr.outputs[0],p.inputs["Base Color"]); l.new(a.outputs["Fac"],b.inputs["Height"]); l.new(b.outputs["Normal"],p.inputs["Normal"]); l.new(a.outputs["Fac"],r.inputs["Value"]); l.new(r.outputs["Result"],p.inputs["Roughness"]); _M[k]=m; return m

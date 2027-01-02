@@ -35,8 +35,8 @@ def plan(s,n):
     return d,K,ev,mood
 LINES=[l for s in T["shots"] for l in s["lines"]]; PUFF=[ball((0,0,-50),.2,mat("FFFFFF",1,emit=.35),seg=14) for _ in range(7)]; TEAR=ball((0,0,-50),.045,clear("E8F4FF",1.0,.9),(1,.7,1.3),16)
 def pose(n,P,t,f):
-    c=CAST[n]; d,K,ev,mood=P; g=lambda k:K[k].at(t,d[k]); x,y,z=g("pos"); jr=random.Random(f*7+hash(n)%97 if False else f*7+sum(map(ord,n))); j=lambda s_: jr.uniform(-s_,s_)
-    turn,pitch,roll,look=g("turn"),g("pitch"),g("roll"),g("look"); sq=1+.008*math.sin(t*2.1+len(n)); wave=0
+    c=CAST[n]; d,K,ev,mood=P; g=lambda k:K[k].at(t,d[k]); x,y,z=g("pos"); h=(f//2*2)/FPS; jr=random.Random(f//2*7+sum(map(ord,n))); j=lambda s_: jr.uniform(-s_,s_)
+    turn,pitch,roll,look=g("turn"),g("pitch"),g("roll"),g("look"); sq=1+.008*math.sin(h*2.1+len(n)); wave=0
     for k,a,b in ev:
         if not a<=t<=b: continue
         u=(t-a)/(b-a)
@@ -72,7 +72,7 @@ def pose(n,P,t,f):
     if "flakes" in X:
         sw=[(t-a)/(b-a) for k,a,b in ev if k=="swirl" and a<=t<=b]; s_=(1-sw[0])**1.2 if sw else 0
         for i,(o,a,R,zz,v) in enumerate(X["flakes"]):
-            q=1.5+zz*1.05; lo=.62+.02*(i%5); fall=(t*.16*v+i*.37)%2.2; hh=lo+((q-lo+2.2-fall)%2.0); hh=min(2.55,hh); Rm=math.sqrt(max(.02,1.1**2-(hh-1.5)**2)); rad=min(R,Rm*.95); ang=a+t*.25*v+s_*9*v; o.location=(math.cos(ang)*rad,math.sin(ang)*rad,hh)
+            q=1.5+zz*1.05; lo=.62+.02*(i%5); fall=(h*.16*v+i*.37)%2.2; hh=lo+((q-lo+2.2-fall)%2.0); hh=min(2.55,hh); Rm=math.sqrt(max(.02,1.1**2-(hh-1.5)**2)); rad=min(R,Rm*.95); ang=a+h*.25*v+s_*9*v; o.location=(math.cos(ang)*rad,math.sin(ang)*rad,hh)
             o.hide_render=not (sw and True) and i%3!=0
     if "flower" in X:
         b=[min(1,(t-a)/1.5) for k,a,_ in ev if k=="bloom" and t>=a]; v=b[0] if b else (1 if sc["cast"][n].get("flower") else .01)
@@ -82,7 +82,7 @@ def pose(n,P,t,f):
         if k=="puff" and t>=a:
             for i,o in enumerate(PUFF): u=(t-a)*.55-i*.17; o.location=(x+1.45+u*.35+.08*math.sin(u*9+i),y,z+1.6+u*1.5) if 0<u<1 else (0,0,-50); o.scale=(.4+u*1.3,)*3 if 0<u<1 else (1,1,1)
         if k=="tear" and t>=a: u=min(1,(t-a)/2.2); sd=-.2; TEAR.location=(x+math.sin(math.radians(turn))*.5+sd,y-math.cos(math.radians(turn))*.62-.02,z+c.head-.16-.42*u*u)
-    return x,y,z
+    return tuple(round(v,4) for v in (*c.root.location,*c.root.rotation_euler,*c.body.rotation_euler,*c.body.scale,lid,gx,*M,talk or 0,g('clock')))+(lip,any(a<=t<=b for k,a,b in ev if k in('swirl','puff','tear','bloom')) and f)
 def set_lamp(v):
     for L,e in LAMPS: L.energy=e*v
     for s_,e in GLOWS: s_.default_value=e*v if e<3.1 or sc["set"] in("stove","shelf") else e
@@ -111,12 +111,32 @@ if os.environ.get("GPU"):
     print("rendering with",kind,flush=True); C.device="GPU"; C.denoising_use_gpu=True
 for kv in filter(None,os.environ.get('SET','').split(';')): exec(kv)
 import time; n_=0; T0=time.time(); first=0
+from bpy_extras.object_utils import world_to_camera_view as view
+def area(P,a,b):
+    """The part of the picture where anybody moves during a shot, in pixels: left, top, right, bottom."""
+    X=[]; Y=[]
+    for n in P:
+        c=CAST[n]; w=c.w/2+.42
+        for t in {a/FPS,b/FPS,*(a/FPS+(b-a)/FPS*q/8 for q in range(8))}:
+            x,y,z=P[n][1]["pos"].at(t,P[n][0]["pos"]); hop=1.5 if any(k=="jump" for k,_,_ in P[n][2]) else .35
+            for p in [(x+i*w,y+j*.7,z+q) for i in(-1,1) for j in(-1,1) for q in(-.25,c.h+hop)]: v=view(S,cam,Vector(p)); X.append(v.x); Y.append(1-v.y)
+    W_,H_=R.resolution_x*R.resolution_percentage//100,R.resolution_y*R.resolution_percentage//100; L=max(0,int(min(X)*W_)); t_=max(0,int(min(Y)*H_)); r=min(W_,int(max(X)*W_)+1); bt=min(H_,int(max(Y)*H_)+1); return L//8*8,t_//8*8,min(W_,(r+7)//8*8),min(H_,(bt+7)//8*8)
+MAN={}; STILL=sc.get("weather","clear") not in("rain","snow","petals"); smp=C.samples
+def clean():
+    for o in PUFF: o.location=(0,0,-50)
+    TEAR.location=(0,0,-50)
 for i,s in SHOTS:
-    a,b=round(s["start"]*FPS),round(s["end"]*FPS); P={n:plan(s,n) for n in sc["cast"]}; todo=[f for f in range(a,b) if (f%PART[1]==PART[0] if PART else not ONLY or f in ONLY)]
+    a,b=round(s["start"]*FPS),round(s["end"]*FPS); P={n:plan(s,n) for n in sc["cast"]}; todo=[f for f in range(a,b) if (((f-a)//2)%PART[1]==PART[0] if PART else not ONLY or f in ONLY)]
     if not todo: continue
-    aim(s,P,(s["start"]+s["end"])/2 if s["cam"]!="wide" else s["start"])
+    aim(s,P,(s["start"]+s["end"])/2 if s["cam"]!="wide" else s["start"]); bpy.context.view_layer.update(); W_,H_=R.resolution_x*R.resolution_percentage//100,R.resolution_y*R.resolution_percentage//100
+    puffs=any(k=="puff" for n in P for k,_,_ in P[n][2]); lampy=any(x[1]=="lamp" for x in s.get("acts",[])); box=area(P,a,b) if STILL and not ONLY and not puffs and not lampy else (0,0,W_,H_); full=(box[2]-box[0])*(box[3]-box[1])>.9*W_*H_; last=None
     for f in todo:
-        t=f/FPS+1e-4; PUFF_=[o.__setattr__("location",(0,0,-50)) for o in PUFF]; TEAR.location=(0,0,-50)
-        for n in P: pose(n,P[n],t,f)
-        set_lamp(next(iter(P.values()))[1]["lamp"].at(t,float(sc.get("lamp",1)))*(1+.012*math.sin(f*2.3))); W.at(t); S.frame_set(1); R.filepath=f"{OUT}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True); n_+=1; first=first or time.time()-T0
+        t=f/FPS+1e-4; clean(); sig=tuple(pose(n,P[n],t,f) for n in P); plate=f==a
+        if STILL and last and last[0]==sig and last[1]==f-1: MAN[f]={"same":last[2]}; last=(sig,f,last[2]); continue
+        set_lamp(next(iter(P.values()))[1]["lamp"].at(t,float(sc.get("lamp",1)))*(1+.012*math.sin(f*2.3) if full and not STILL else 1)); W.at(t)
+        crop=not full and not plate; R.use_border=R.use_crop_to_border=crop; C.samples=smp if not plate else int(smp*1.6)
+        if crop: R.border_min_x,R.border_max_x,R.border_min_y,R.border_max_y=box[0]/W_,box[2]/W_,1-box[3]/H_,1-box[1]/H_; MAN[f]={"on":a,"at":box[:2]}
+        else: MAN[f]={}
+        S.frame_set(1); R.filepath=f"{OUT}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True); n_+=1; first=first or time.time()-T0; last=(sig,f,f)
+json.dump(MAN,open(f"{OUT}/made_{SCN}_{PART[0] if PART else 0}.json","w"))
 print("DREW",n_,"in",round(time.time()-T0,1),"s, built in",round(T0-TB,1),"first picture",round(first,1),C.device,flush=True)
