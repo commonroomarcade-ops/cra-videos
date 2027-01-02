@@ -246,10 +246,11 @@
  "202": {
   "ok": true,
   "secs": 33.8,
-  "mb": 22.4,
+  "mb": 22.8,
   "db": -18.3,
   "file": true,
-  "render": 44
+  "render": 46,
+  "cover_ms": 1708
  },
  "203": {
   "ok": true,
