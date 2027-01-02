@@ -7,7 +7,7 @@ def sc(set_,time,cast,props=(),puzzle=None,lamp=1): return {"set":set_,"time":ti
 count=lambda scene=1,**k: S("puzzle",scene=scene,count=4,pre=0,post=0,min=4.3,**k)
 def end(who,lamp,other,scene=0): return S("wide",[(who,END)],[(lamp,"bulb",.35,1),(lamp,"mood",.4,"beam"),(lamp,"hop",.5,1),(other,"mood",.4,"happy")],.9,1.0,move="out",end=True,scene=scene)
 # 3
-film(303,"The king who has never won a single game","tender","Win this for|the pink side","The king has never won a game. Can you beat him too? Comment the column.","#connectfour #fourinarow","Comment the column",{"lead":"clarinet","key":7,"bpm":94},
+film(303,"The king who has never won a single game","tender","Win this for|the pink side","The king has never won a game. Can you beat him too? Comment the column.","#fourinarow #boardgames","Comment the column",{"lead":"clarinet","key":7,"bpm":94},
  {"kind":"drop","board":["PP", "YP", "PP", "YYPP", "YPY", "PYYPY", "YY"],"answer":3},
  [sc("window","golden",{"king":{"at":[1.2,-1.1]},"pinky":{"at":[-1.15,-1.0],"turn":62}},["lamp","books"]),sc("window","golden",{},["lamp"],[0,-2.9,0])],
  [S("close:king",[("king","I have never won a single game.")],[("king","mood",0,"worried"),("king","look",0,-.4)]),
