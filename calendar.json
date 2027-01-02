@@ -20,7 +20,7 @@
    "posts": {
     "tiktok": {
      "time": "12:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "12:25",
@@ -32,7 +32,7 @@
     },
     "youtube": {
      "time": "12:00",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -50,7 +50,7 @@
    "posts": {
     "tiktok": {
      "time": "15:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "15:25",
@@ -80,7 +80,7 @@
    "posts": {
     "tiktok": {
      "time": "17:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "17:55",
@@ -92,7 +92,7 @@
     },
     "youtube": {
      "time": "17:30",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -110,7 +110,7 @@
    "posts": {
     "tiktok": {
      "time": "19:40",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "19:55",
@@ -122,7 +122,7 @@
     },
     "youtube": {
      "time": "19:30",
-     "state": "planned"
+     "state": "scheduled"
     }
    }
   },
@@ -140,7 +140,7 @@
    "posts": {
     "tiktok": {
      "time": "21:10",
-     "state": "planned"
+     "state": "scheduled"
     },
     "instagram": {
      "time": "21:25",

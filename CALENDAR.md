@@ -6,11 +6,11 @@ Made automatically from the registry. Times are UK time. For machines: [calendar
 
 | Video | Place | With | TikTok | Instagram | Facebook | YouTube |
 |---|---|---|---|---|---|---|
-| The clock forgot one word. Can you find it? | the window table | Tock, Pinky | 12:10 planned | 12:25 planned | 12:40 planned | 12:00 planned |
-| One of these ducks is NOT a duck | the bookcase | The Admiral, Mr Frost | 15:10 planned | 15:25 planned | 15:40 planned | 15:00 planned |
-| The king who has never won a single game | the window table | The Grey King, Pinky | 17:40 planned | 17:55 planned | 18:10 planned | 17:30 planned |
-| She lost one button. Keep your eye on it. | the stove | Madame Steam, Mitten | 19:40 planned | 19:55 planned | 20:10 planned | 19:30 planned |
-| How much is the duck? | the bookcase | Crumbs, The Admiral | 21:10 planned | 21:25 planned | 21:40 planned | 21:00 planned |
+| The clock forgot one word. Can you find it? | the window table | Tock, Pinky | 12:10 scheduled | 12:25 planned | 12:40 planned | 12:00 scheduled |
+| One of these ducks is NOT a duck | the bookcase | The Admiral, Mr Frost | 15:10 scheduled | 15:25 planned | 15:40 planned | 15:00 planned |
+| The king who has never won a single game | the window table | The Grey King, Pinky | 17:40 scheduled | 17:55 planned | 18:10 planned | 17:30 scheduled |
+| She lost one button. Keep your eye on it. | the stove | Madame Steam, Mitten | 19:40 scheduled | 19:55 planned | 20:10 planned | 19:30 scheduled |
+| How much is the duck? | the bookcase | Crumbs, The Admiral | 21:10 scheduled | 21:25 planned | 21:40 planned | 21:00 planned |
 
 ## Tuesday 5 January
 
