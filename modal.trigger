@@ -7,4 +7,4 @@ T={"rt":"print('USING',cp.compute_device_type)","rt14":"print('USING',cp.compute
 with modal.enable_output(), app.run():
     g=probe.remote(open("tools/probe.json","rb").read(),2,list(range(300,312)),T)
 P
-CRA_APP=cra-videos-test python /tmp/p.py > /tmp/p.log 2>&1; grep -A40 "✓ Created Function finish" /tmp/p.log
+CRA_APP=cra-videos-test python /tmp/p.py > /tmp/p.log 2>&1 || true; grep -v "Uploaded\|Created" /tmp/p.log | tail -c 5000
