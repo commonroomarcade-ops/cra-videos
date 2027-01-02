@@ -65,7 +65,19 @@
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-301/301.mp4",
   "seconds": 23.0,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=RRd56A8pF0o",
+    "state": "scheduled",
+    "post_id": "57eb6aaa-2fc5-4a94-913e-a248ddd9653a"
+   },
+   "tiktok": {
+    "due": "2027-01-04T12:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b391dac5491fab350ccf2f7"
+   }
+  }
  },
  "302": {
   "id": "CRA-V302",
@@ -87,7 +99,14 @@
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-302/302.mp4",
   "seconds": 25.5,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "tiktok": {
+    "due": "2027-01-04T15:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b391dac392b2fb2d35c37e0"
+   }
+  }
  },
  "303": {
   "id": "CRA-V303",
@@ -109,7 +128,19 @@
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-303/303.mp4",
   "seconds": 24.0,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=41aGdH5jyyA",
+    "state": "scheduled",
+    "post_id": "51808736-297c-46a7-8f76-d59f1abc91ce"
+   },
+   "tiktok": {
+    "due": "2027-01-04T17:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b391dad6f411e80c72371e8"
+   }
+  }
  },
  "304": {
   "id": "CRA-V304",
@@ -131,7 +162,19 @@
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-304/304.mp4",
   "seconds": 25.6,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=bBwDTDgjDzE",
+    "state": "scheduled",
+    "post_id": "39991c6b-c5c5-4177-a6ae-4179e922e28b"
+   },
+   "tiktok": {
+    "due": "2027-01-04T19:40:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b391dad7dc5efb273e3009c"
+   }
+  }
  },
  "305": {
   "id": "CRA-V305",
@@ -153,7 +196,14 @@
   },
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-305/305.mp4",
   "seconds": 24.0,
-  "state": "ready"
+  "state": "ready",
+  "posts": {
+   "tiktok": {
+    "due": "2027-01-04T21:10:00.000Z",
+    "state": "scheduled",
+    "post_id": "6b391dad5871fb99d512c318"
+   }
+  }
  },
  "306": {
   "id": "CRA-V306",
