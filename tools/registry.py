@@ -35,6 +35,7 @@ def caption(n,pf):
     c=EPS[n]["caption"]; return c.replace("commonroomarcade.com",LINKS["home"]) if pf=="facebook" else c
 def cover_ms(n): return EPS[n].get("cover_ms") or CHECKS.get(n,{}).get("cover_ms",1400)      # the moment shown as the still picture where only a frame can be chosen
 def owner(n,k): return "dot" if HAND and k in DOT and str(day(n))>=HAND else "claude"      # exactly one publisher per video on each platform
+def wanted(n,k): return k!="youtube" or bool(YTB) or (int(n)-FIRST)%PER in(0,2,3)      # until YouTube is in Buffer, vidIQ posts three of the five
 def walk(x):
     if isinstance(x,dict):
         yield x
@@ -114,7 +115,7 @@ def plan(d,r):
                 if owner(n,k)=="dot": continue
                 p=r[n].get("posts",{}).get(k)
                 if p and p["state"]!="failed": last[k]=when(p.get("due")) or due(n,k); continue
-                if k=="youtube" and not YTB and (i or sum(a["platform"]=="youtube" for a in out)>=3): hold.append(f"{n} on YouTube: vidIQ allows 3 a day and only on the day") if not i else None; continue
+                if not wanted(n,k) or (k=="youtube" and not YTB and sum(a["platform"]=="youtube" for a in out)>=3): continue      # vidIQ allows 3 uploads a day
                 if k in CH and waiting[k]>=QUEUE: hold.append(f"{n} on {NAMES[k]} waits for tomorrow: queue full"); continue
                 t=due(n,k)
                 t=max(t,now()+D.timedelta(minutes=20))      # running late: spread out what is left
@@ -129,18 +130,18 @@ def plan(d,r):
     if not hold and not out: print("NOTE everything is already scheduled")
     return out,hold
 def missing(d,r):
-    m=[f"{n} on {NAMES[k]}: {state(n,k,r.get(n,{}).get('posts',{}).get(k)) or 'never scheduled'}" for n in of(d) for k in PF if due(n,k)+D.timedelta(minutes=30)<now() and state(n,k,r.get(n,{}).get("posts",{}).get(k)) not in("published","verified")]
-    left=sum(due(n,k)+D.timedelta(minutes=30)>=now() for n in of(d) for k in PF)
+    m=[f"{n} on {NAMES[k]}: {state(n,k,r.get(n,{}).get('posts',{}).get(k)) or 'never scheduled'}" for n in of(d) for k in PF if wanted(n,k) and due(n,k)+D.timedelta(minutes=30)<now() and state(n,k,r.get(n,{}).get("posts",{}).get(k)) not in("published","verified")]
+    left=sum(due(n,k)+D.timedelta(minutes=30)>=now() for n in of(d) for k in PF if wanted(n,k))
     print("\n".join(m) or ("Nothing was due." if not of(d) else f"Everything due so far is out, {left} posts still to come today." if left else f"All {len(of(d))} videos went out on all 4 platforms on {d:%-d %B}.")); return m
 def money(d):
     m=[x for x in COSTS if x["day"].startswith(d.isoformat()[:7])]; return sum(x["cost"] for x in m),len(m)
 def report(d,r):
-    m=[(n,k) for n in of(d) for k in PF if state(n,k,r[n].get("posts",{}).get(k)) not in("published","verified")]
+    m=[(n,k) for n in of(d) for k in PF if wanted(n,k) and state(n,k,r[n].get("posts",{}).get(k)) not in("published","verified")]
     print(f"**{f'All {len(of(d))} videos went out on all 4 platforms' if not m else str(len(m))+' posts are missing: '+', '.join(f'{n} {NAMES[k]}' for n,k in m)}** ({d:%-d %B})\n\n| Video | "+" | ".join(NAMES[k] for k in PF)+" | Render | Cost |\n|---|"+"---|"*6)
     for n in of(d) or [q for q in r if day(q)==d]:
         c=[]
         for k in PF:
-            p=r[n].get("posts",{}).get(k) or {}; s=p.get("stats"); c.append((f"[{s['views']} views, {s['likes']} likes, {s['comments']} comments]" if s else "[not in yet]")+f"({p['url']})" if p.get("url") else (f"{s['views']} views" if s else state(n,k,p) or "missing"))
+            p=r[n].get("posts",{}).get(k) or {}; s=p.get("stats"); c.append((f"[{s['views']} views, {s['likes']} likes, {s['comments']} comments]" if s else "[not in yet]")+f"({p['url']})" if p.get("url") else (f"{s['views']} views" if s else state(n,k,p) or ("missing" if wanted(n,k) else "-")))
         x=r[n].get("render",{}); print(f"| {r[n]['title']} | "+" | ".join(c)+f" | {x.get('minutes','?')} min | ${x.get('cost_usd',0):.2f} |")
     T={k:sum((e.get("posts",{}).get(k,{}).get("stats") or {}).get("views",0) for e in r.values()) for k in PF}; best=max(r,key=lambda n:sum((p.get("stats") or {}).get("views",0) for p in r[n].get("posts",{}).values()))
     print(f"\nTotal views so far: {sum(T.values())} ("+", ".join(f"{NAMES[k]} {v}" for k,v in T.items())+f"). Best video: {r[best]['title']}.")
