@@ -148,7 +148,7 @@ def stove(sc,T,rr):
     """The corner where it's always warm."""
     ir=mat("2B2A2E",.5,metal=.6,bump=.25,wear=.3); cube((0,-.9,-.16),(5.6,3.2,.32),ir,.1); cube((0,-.9,-2.3),(5.1,2.8,4),ir,.1)
     for r in (.95,.72,.16): torus((0,-.9,.0),r,.028,metal("55545A",.35))
-    fl=litmat("FF5212",1.1); cube((0,-2.33,-1.6),(1.7,.05,1.0),fl,0); [cube((x,-2.38,-1.6),(.07,.06,1.1),ir,.02) for x in (-.6,-.3,0,.3,.6)]; cube((0,-.9,-4.4),(30,14,.3),wood("3B2117","6B4128"),0)
+    fl=litmat("FF3A06",1.5); fl.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(0,0,0,1); cube((0,-2.33,-1.6),(1.7,.05,1.0),fl,0); [cube((x,-2.38,-1.6),(.07,.06,1.1),ir,.02) for x in (-.6,-.3,0,.3,.6)]; cube((0,-.9,-4.4),(30,14,.3),wood("3B2117","6B4128"),0)
     A=[]
     for i in range(-9,10):
         for j in range(-7,13): A.append((i*.78+(j%2)*.39,2.0,j*.78,.75,.12,.75,rr.choice((0,0,0,1,2))))

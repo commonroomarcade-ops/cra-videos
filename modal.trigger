@@ -1,9 +1,4 @@
-# the first three of the new series
+# warmer fire and better framing for 202, wide-awake cover for 201
 modal deploy modal_app.py
-python - <<'P'
-import modal
-f=modal.Function.from_name('cra-videos','make')
-for n in ('202','201'):
-    try: print('RESULT',f.remote(n,quality=3))
-    except Exception as e: print('RESULT failed',n,e)
-P
+modal volume put cra-out brand/covers/201.cover.jpg 201.cover.jpg --force; gh release upload ep-201 brand/covers/201.cover.jpg --clobber
+python -c "import modal;print('RESULT',modal.Function.from_name('cra-videos','make').remote('202',quality=3))"

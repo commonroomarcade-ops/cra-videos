@@ -134,9 +134,9 @@ for i,s in SHOTS:
         t=f/FPS+1e-4; clean(); sig=tuple(pose(n,P[n],t,f) for n in P); plate=f==a
         if STILL and last and last[0]==sig and last[1]==f-1: MAN[f]={"same":last[2]}; last=(sig,f,last[2]); continue
         set_lamp(next(iter(P.values()))[1]["lamp"].at(t,float(sc.get("lamp",1)))*(1+.012*math.sin(f*2.3) if full and not STILL else 1)); W.at(t)
-        crop=not full and not plate; R.use_border=R.use_crop_to_border=crop; C.samples=smp if not plate else int(smp*1.6)
-        if crop: R.border_min_x,R.border_max_x,R.border_min_y,R.border_max_y=box[0]/W_,box[2]/W_,1-box[3]/H_,1-box[1]/H_; MAN[f]={"on":a,"at":box[:2]}
-        else: MAN[f]={}
+        crop=not full and not plate; R.use_border=R.use_crop_to_border=crop; C.samples=smp if not plate else int(smp*1.6); shut=any(q[13]>.6 for q in sig)
+        if crop: R.border_min_x,R.border_max_x,R.border_min_y,R.border_max_y=box[0]/W_,box[2]/W_,1-box[3]/H_,1-box[1]/H_; MAN[f]={"on":a,"at":box[:2],"shut":shut}
+        else: MAN[f]={"shut":shut}
         S.frame_set(1); R.filepath=f"{OUT}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True); n_+=1; first=first or time.time()-T0; last=(sig,f,f)
 json.dump(MAN,open(f"{OUT}/made_{SCN}_{PART[0] if PART else 0}.json","w"))
 print("DREW",n_,"in",round(time.time()-T0,1),"s, built in",round(T0-TB,1),"first picture",round(first,1),C.device,flush=True)

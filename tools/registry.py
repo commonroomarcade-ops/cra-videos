@@ -33,7 +33,7 @@ def when(s): return D.datetime.fromisoformat(s.replace("Z","+00:00")).astimezone
 def due(n,pf): h,m=SLOT[pf][(int(n)-FIRST)%PER].split(":"); return D.datetime.combine(day(n),D.time(int(h),int(m)),UK)
 def caption(n,pf):
     c=EPS[n]["caption"]; return c.replace("commonroomarcade.com",LINKS["home"]) if pf=="facebook" else c
-def cover_ms(n): return EPS[n].get("cover_ms",1400)      # the moment shown as the still picture where only a frame can be chosen
+def cover_ms(n): return EPS[n].get("cover_ms") or CHECKS.get(n,{}).get("cover_ms",1400)      # the moment shown as the still picture where only a frame can be chosen
 def owner(n,k): return "dot" if HAND and k in DOT and str(day(n))>=HAND else "claude"      # exactly one publisher per video on each platform
 def walk(x):
     if isinstance(x,dict):

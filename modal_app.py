@@ -43,7 +43,7 @@ def draw(name:str,timing:bytes,samples:int):
 def finish(name:str,parts:dict):
     t0=time.time(); fresh(); vol.reload(); subprocess.run(f"cp /m/font.ttf {W}/build/ && tar xf /out/work/{name}.tar -C {W}/build",shell=True,check=True)
     for k,v in parts.items(): open(f"{W}/build/{k}","wb").write(v)
-    sh("python","pipeline/cut.py"); r=subprocess.run(["python","pipeline/qa.py","build/reel.mp4","build/sheet.jpg"],cwd=W,capture_output=True,text=True); qa=json.loads(r.stdout)
+    sh("python","pipeline/cut.py"); r=subprocess.run(["python","pipeline/qa.py","build/reel.mp4","build/sheet.jpg"],cwd=W,capture_output=True,text=True); qa={**json.loads(r.stdout),**json.load(open(f"{W}/build/cover.json"))}
     for a,b in (("reel.mp4",f"{name}.mp4" if qa["ok"] else f"{name}.rejected.mp4"),("sheet.jpg",f"{name}.jpg"),("cover.jpg",f"{name}.cover.jpg")): subprocess.run(["cp",f"{W}/build/{a}",f"/out/{b}"])
     os.remove(f"/out/work/{name}.tar"); vol.commit(); return qa,(time.time()-t0+4)*CPU_RATE
 @app.function(image=base.env({"CRA_APP":NAME}),timeout=3600,volumes={"/out":vol},max_containers=1)
