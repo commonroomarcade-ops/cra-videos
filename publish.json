@@ -1,7 +1,7 @@
 {
  "about": "Finished Common Room Arcade videos, ready to publish. Read only. Made automatically.",
- "updated": "2027-01-02T15:47+00:00",
- "paused": true,
+ "updated": "2027-01-02T15:53+00:00",
+ "paused": false,
  "dot_from": "2027-01-04",
  "dot_platforms": [
   "instagram",
@@ -23,7 +23,7 @@
  "videos": [
   {
    "id": "CRA-V301",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "The clock forgot one word. Can you find it?",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-301/301.mp4",
@@ -48,7 +48,7 @@
   },
   {
    "id": "CRA-V302",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "One of these ducks is NOT a duck",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-302/302.mp4",
@@ -73,7 +73,7 @@
   },
   {
    "id": "CRA-V303",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "The king who has never won a single game",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-303/303.mp4",
@@ -98,7 +98,7 @@
   },
   {
    "id": "CRA-V304",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "She lost one button. Keep your eye on it.",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-304/304.mp4",
@@ -123,7 +123,7 @@
   },
   {
    "id": "CRA-V305",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-04",
    "title": "How much is the duck?",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-305/305.mp4",
@@ -148,7 +148,7 @@
   },
   {
    "id": "CRA-V306",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-05",
    "title": "Nobody ever sits next to a cactus",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-306/306.mp4",
@@ -172,8 +172,33 @@
    }
   },
   {
+   "id": "CRA-V307",
+   "publisher": "dot",
+   "date": "2027-01-05",
+   "title": "His cousins are trying to tell him something",
+   "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-307/307.mp4",
+   "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-307/307.cover.jpg",
+   "seconds": 21.7,
+   "handled_by_claude": [
+    "tiktok",
+    "youtube"
+   ],
+   "posts": {
+    "instagram": {
+     "at": "2027-01-05T15:25+00:00",
+     "state": "to do",
+     "text": "Four clocks, one pattern. What time comes next? Comment A, B or C.\n\nPlay more puzzles: commonroomarcade.com\n\n#patterns #iqtest #puzzle #brainteaser #animation"
+    },
+    "facebook": {
+     "at": "2027-01-05T15:40+00:00",
+     "state": "to do",
+     "text": "Four clocks, one pattern. What time comes next? Comment A, B or C.\n\nPlay more puzzles: https://commonroomarcade.com\n\n#patterns #iqtest #puzzle #brainteaser #animation"
+    }
+   }
+  },
+  {
    "id": "CRA-V308",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-05",
    "title": "Who ate the missing domino?",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-308/308.mp4",
@@ -198,7 +223,7 @@
   },
   {
    "id": "CRA-V309",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-05",
    "title": "One thing changed. He can't remember what.",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-309/309.mp4",
@@ -223,7 +248,7 @@
   },
   {
    "id": "CRA-V310",
-   "publisher": "on hold",
+   "publisher": "dot",
    "date": "2027-01-05",
    "title": "She's been one move from winning for years",
    "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-310/310.mp4",
