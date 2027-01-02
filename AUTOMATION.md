@@ -19,6 +19,14 @@ Agreed with the owner, 2 January 2027.
 
 Slots (UK): YouTube 12:00, 15:00, 17:30, 19:30, 21:00. TikTok 10 minutes later, Instagram 25, Facebook 40.
 
+## Looking after everything
+The owner asked Claude on 2 January 2027 to manage all of it: that posts go to plan, and that everything looks good. Every day, as part of the daily job:
+- **Posts, every platform.** Compare what went out yesterday with the plan. TikTok and Instagram are in Buffer's list (Dot's direct Instagram posts show as "network"), YouTube is in vidIQ, and Facebook comes from Dot's numbers on issue 6. Check each one has the right film, caption and time, and that nothing went out twice or uninvited. Fix Claude's own. For Dot's, write in the report exactly what the owner should tell Dot, ready to paste.
+- **Look.** Put tomorrow's five covers side by side and look once. They should read as one set and still be easy to tell apart: five different puzzles, no character on more than two covers in a row, no two neighbouring covers in the same room and light. Titles readable, nothing cut off, eyes open. Swap the order of unposted films, or redo a cover, if they clash. Never change a film's number, caption or time once it is scheduled or due the next day, because Dot has already read the list.
+- **Stock.** At least two days of finished films ahead at all times. If it drops below that, render at once, and say so in the report.
+- **Money.** On course for under $28 this month. If not, lower the quality one step before dropping a film.
+On Sundays, also look at the last 15 covers together as the profile grid would show them, and note one thing to improve in the next batch. Claude can't see the TikTok, Instagram or Facebook pages themselves, so once a week ask the owner for nothing, but ask Dot (in the report, ready to paste) for a screenshot only if the numbers or Buffer suggest something is wrong.
+
 ## Posting
 - `python3 tools/registry.py sync FILES`, then `plan`: prints exactly what to schedule for today and tomorrow, and skips what is already posted.
 - **TikTok, Buffer:** upload the video URL once per episode (`upload_asset`), then `create_post` with the printed fields. Put `thumbnailOffset` in the video asset's metadata.
