@@ -186,7 +186,7 @@ class Changed:
             if i%3==0: cube((x,y+.12,zz-.05),(4.2,.66,.07),W,.02)
             g=hold(mini(k),empty((px,y,zz))); sign(str(i+1),(px+.42,y-.28,zz+.1),.13,.19); s.M.append(g)
             if i==a: s.old=g; s.new=hold(mini(p["becomes"]),empty((px,y,zz)))
-        s.halo=torus((x+(a%3-1)*1.35,y-.3,z+.62+(2-a//3)*1.3),.58,.05,glow("FFE27A",1.5),(PI/2,0,0)); s.cloth=curtain(x-2.25,y-.55,z+.1,z+4.3,4.5,"F486B8",1); s.look=((x,y,z+2.1),12.2); s.zoom=((x+(a%3-1)*.9,y,z+.9+(2-a//3)*1.0),8.2); s.box=[(x-2.35,y-.9,z),(x+2.35,y-.9,z),(x-2.35,y+.5,z+4.4),(x+2.35,y+.5,z+4.4)]; s.top=z+4.3
+        s.halo=torus((x+(a%3-1)*1.35,y-.3,z+.62+(2-a//3)*1.3),.58,.05,glow("FFE27A",1.5),(PI/2,0,0)); s.cloth=curtain(x-2.25,y-.55,z+.1,z+4.3,4.5,"F486B8",1,0); s.look=((x,y,z+2.1),12.2); s.zoom=((x+(a%3-1)*.9,y,z+.9+(2-a//3)*1.0),8.2); s.box=[(x-2.35,y-.9,z),(x+2.35,y-.9,z),(x-2.35,y+.5,z+4.4),(x+2.35,y+.5,z+4.4)]; s.top=z+4.3
     def at(s,t,rv):
         a,b=s.tl["hide"]; down=ease((t-a)/.4)*ease((b-t)/.45); s.cloth.scale=(1,1,max(.001,down)); s.cloth.location=(0,0,s.top*(1-down)); s.cloth.hide_render=down<.01; swapped=t>(a+b)/2
         for g,on in((s.old,not swapped),(s.new,swapped)): g.scale=(1,1,1) if on else (0,0,0)

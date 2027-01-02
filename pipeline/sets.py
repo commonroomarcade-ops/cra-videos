@@ -92,10 +92,10 @@ def fairy(x0,x1,y,z,n,sag,h="FFD38A",e=9):
     tube([(x0+(x1-x0)*i/8,y,z-sag*math.sin(PI*i/8)) for i in range(9)],.012,INK); g=litmat(h,7); off=mat("E9DDC8",.25,coat=1,bump=0); m=litmat(h,7); BULB[0]=(m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"],7); GLOWS.pop()
     order=[n//2+(-1)**i*((i+1)//2) for i in range(n)]
     for k,i in enumerate(q for q in order if 0<=q<n): u=(i+.5)/n; b_=(x0+(x1-x0)*u,y,z-sag*math.sin(PI*u)-.1); ball(b_,.085,m if k==LITUP[0] else g if k<LITUP[0] else off,(1,1,1.35),16); cyl((b_[0],b_[1],b_[2]+.1),.035,.06,BRASS,v=12,bev=0)
-def curtain(x,y,z0,z1,w,h,side):
+def curtain(x,y,z0,z1,w,h,side,pinch_=.45):
     V=[]; F=[]; n=40; m=12
     for j in range(m):
-        v=j/(m-1); pinch=1-.45*math.exp(-((v-.36)/.16)**2)
+        v=j/(m-1); pinch=1-pinch_*math.exp(-((v-.36)/.16)**2)
         for i in range(n): u=i/(n-1); V.append((x+side*u*w*pinch,y+math.sin(u*26)*.1+math.sin(u*9+j*.3)*.04,z0+(z1-z0)*v))
     for j in range(m-1):
         for i in range(n-1): a=j*n+i; F.append((a,a+1,a+n+1,a+n))
