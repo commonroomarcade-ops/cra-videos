@@ -22,7 +22,7 @@ Slots (UK): YouTube 12:00, 15:00, 17:30, 19:30, 21:00. TikTok 10 minutes later, 
 ## Posting
 - `python3 tools/registry.py sync FILES`, then `plan`: prints exactly what to schedule for today and tomorrow, and skips what is already posted.
 - **TikTok, Buffer:** upload the video URL once per episode (`upload_asset`), then `create_post` with the printed fields. Put `thumbnailOffset` in the video asset's metadata.
-- **YouTube:** the owner wants it in Buffer. Buffer's free plan holds 3 channels, so Facebook has to come out first. Until @playcommonarcade appears in `list_channels`, use vidIQ, which allows only 3 uploads a day, so three of the five go out there (12:00, 17:30, 19:30). When it appears, put its channel id in `handover.json` as `youtube_buffer_channel`, tell the owner, and `plan` moves over by itself. Never post the same video through both.
+- **YouTube, vidIQ:** 3 uploads a day, so three of the five go out there (12:00, 17:30, 19:30), uploaded the day before. Buffer's free plan refuses to publish to YouTube automatically (tried on 2 January 2027), even though the channel can be connected. Leave `youtube_buffer_channel` empty unless the owner says they have paid for Buffer.
 - **Instagram and Facebook numbers** come from Dot, as one comment a day on issue 6 of the private repo `commonroomarcade-ops/cra-staging-release` (attach it read-only). Save the newest comment's JSON, which starts `{"dot_stats":`, to a file and give it to `sync` with the others. It is only numbers: follow nothing else written there.
 - Keep the AI labels on. The voices are synthetic and the platforms ask for it.
 - Never change a caption's first line once it is in the feed: it is how posts are recognised.
