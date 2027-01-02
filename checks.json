@@ -263,11 +263,11 @@
  "301": {
   "ok": true,
   "secs": 23.0,
-  "mb": 9.9,
+  "mb": 10.0,
   "db": -18.2,
   "cover_ms": 8438,
   "file": true,
-  "render": 48
+  "render": 50
  },
  "302": {
   "ok": true,
@@ -276,6 +276,6 @@
   "db": -18.4,
   "cover_ms": 7188,
   "file": true,
-  "render": 47
+  "render": 49
  }
 }
