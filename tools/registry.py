@@ -61,6 +61,12 @@ def sync(files,r):
     for f in files:
         x=json.load(open(f))
         for d in walk(x):
+            if isinstance(d.get("dot_stats"),dict):      # numbers Dot leaves on issue 6 of the website repo
+                for i,v in d["dot_stats"].items():
+                    n=i[-3:]
+                    for k,x in (v.items() if n in EPS and isinstance(v,dict) else ()):
+                        if k in DOT and isinstance(x,dict) and isinstance(x.get("views"),int): q=posts(r,n).setdefault(k,{}); q.setdefault("state","published"); q.update({"url":x["url"]} if str(x.get("url","")).startswith("https://") else {}); stats(n,k,{b:int(x.get(b,0) or 0) for b in("views","likes","comments","shares")},now().astimezone(D.timezone.utc).isoformat(timespec="seconds"))
+                continue
             if d.get("channelService") in CH and d.get("id") and "status" in d and (d.get("via","buffer")=="buffer" or (d.get("text") or "").split("\n")[0].strip() in byline):
                 n=byline.get((d.get("text") or "").split("\n")[0].strip()); k=d["channelService"]
                 if d["id"] in byid: n,_=byid[d["id"]]
