@@ -1,3 +1,2 @@
-# 309 again with a whole cloth
+# collect 15:45:22
 modal deploy modal_app.py
-python -c "import modal;print(modal.Function.from_name('cra-videos','make').spawn('309',quality=2).object_id)"

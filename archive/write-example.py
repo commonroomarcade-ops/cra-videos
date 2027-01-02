@@ -1,7 +1,7 @@
 import json
 END="Come and play. Common Room Arcade dot com."
 def film(n,title,tone,cover,cap,tags,ask,music,puzzle,scenes,shots):
-    json.dump({"title":title,"tone":tone,"cover":cover,"cover_shot":next(i for i,s in enumerate(shots) if s.get("count")),"caption":f"{cap}\n\nPlay more puzzles: commonroomarcade.com\n\n{tags} #puzzle #brainteaser #animation","ask":ask,"music":music,"puzzle":puzzle,"scenes":scenes,"shots":shots},open(f"episodes/{n}.json","w"),indent=1,ensure_ascii=False)
+    json.dump({"title":title,"tone":tone,"cover":cover,"cover_shot":0,"caption":f"{cap}\n\nPlay more puzzles: commonroomarcade.com\n\n{tags} #puzzle #brainteaser #animation","ask":ask,"music":music,"puzzle":puzzle,"scenes":scenes,"shots":shots},open(f"episodes/{n}.json","w"),indent=1,ensure_ascii=False)
 S=lambda cam,lines=(),acts=(),pre=.1,post=.2,**k: {"cam":cam,"move":k.pop("move","in"),"pre":pre,"post":post,"lines":[list(l) for l in lines],"acts":[list(a) for a in acts],**k}
 def sc(set_,time,cast,props=(),puzzle=None,lamp=1): return {"set":set_,"time":time,"weather":"clear","cast":cast,"props":list(props),"lamp":lamp,**({"puzzle":puzzle} if puzzle else {})}
 count=lambda scene=1,**k: S("puzzle",scene=scene,count=4,pre=0,post=0,min=4.3,**k)

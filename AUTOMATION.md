@@ -46,6 +46,7 @@ Copy the shape of 301 or 302: about 8 shots, 23 to 30 seconds. The fields:
   - `sums`: `rows` of [toy, toy, total], `ask`, `answer`. `changed`: nine `toys`, `becomes`, `answer`; one shot marked `"hide": true`. Toys are listed in `mini`.
   - `cups`: `start`, `swaps`, `answer`, optional `thing`; a shot marked `"show": true`, then one marked `"shuffle": true`.
   - `next`: `times`, `options`, `answer`. `domino`: `left`, `right`, `options`, `answer`.
+- `cover`: two short lines split with `|`. `cover_shot`: 0, a close-up of a face, so that the title never covers the puzzle.
 - Exactly one shot has `"count": 4`, and the next has `"reveal": true`. Shots that look at the puzzle use `cam: "puzzle"`; `"answer"` moves in on the right one.
 - The caption asks the question and must not give the answer.
 - `music`: `lead` (glock, marimba, kalimba, celesta, vibes, flute, clarinet, whistle, musicbox, piano), `key` in semitones, `bpm` 84 to 112. The tune lands on the answer by itself.
