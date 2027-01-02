@@ -181,7 +181,7 @@ def pinky():
 def tock():
     c=Char("tock"); t=paint("4FBDB0",coat=.5); c.own(cyl((0,0,1.02),.86,.62,t,(PI/2,0,0),.1),torus((0,-.31,1.02),.74,.07,BRASS,(PI/2,0,0)),cyl((0,-.3,1.02),.72,.05,mat("F6EBD3",.55,bump=.05,vary=.1),(PI/2,0,0)))
     for a in range(12):
-        q=a*PI/6; b=a%3==0; c.own(cube((math.sin(q)*.6,-.335,1.02+math.cos(q)*.6),(.045 if b else .025,.02,.11 if b else .07),INK,0,(0,q,0)))
+        q=a*PI/6; b=a%3==0; c.own(cube((math.sin(q)*.6,-.335,1.02+math.cos(q)*.6),(.04 if b else .025,.02,.1 if b else .06),mat("D9BFA6",.6,bump=0),0,(0,q,0)))
     for d in (-1,1): c.own(cyl((d*.52,0,.17),.09,.42,BRASS,(0,-d*.45,0)),ball((d*.6,0,.06),.11,BRASS),lathe((d*.46,0,1.78),[(.33,0),(.33,.05),(.3,.16),(.2,.27),(.06,.32),(0,.33)],BRASS),cyl((d*.46,0,2.14),.04,.1,BRASS))
     c.own(tube([(-.3,0,2.1),(0,0,2.42),(.3,0,2.1)],.045,BRASS),cyl((0,0,2.0),.05,.28,BRASS))
     face(c,1.16,-.4,.27,.165,"C07A35",t,INK,.8,.17); H=[]

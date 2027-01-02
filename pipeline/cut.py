@@ -32,8 +32,8 @@ Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Borde
 Style: C,Atkinson Hyperlegible,78,&H00FFFFFF,&H003B2436,&H70141018,-1,1,7,2,2,90,110,470
 Style: Q,Atkinson Hyperlegible,74,&H003A2130,&H00D9F1FF,&H00D9F1FF,-1,3,18,0,2,60,60,560
 Style: K,Atkinson Hyperlegible,210,&H00FFFFFF,&H004A2747,&H70141018,-1,1,11,4,2,60,60,290
-Style: N,Atkinson Hyperlegible,86,&H00F4F8FF,&H40141018,&H70141018,-1,1,4,3,8,60,60,300
-Style: U,Atkinson Hyperlegible,54,&H00A9D3FF,&H40141018,&H70141018,-1,1,4,2,8,60,60,412
+Style: N,Atkinson Hyperlegible,86,&H00F4F8FF,&H40141018,&H70141018,-1,1,4,3,8,60,60,372
+Style: U,Atkinson Hyperlegible,54,&H00A9D3FF,&H40141018,&H70141018,-1,1,4,2,8,60,60,484
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """+"\n".join(E)+"\n")
@@ -59,6 +59,6 @@ if __name__=="__main__":
         if k>n-9: im=(im*((n-k)/9)).astype(np.uint8)
         p.stdin.write(im.tobytes())
     p.stdin.close(); assert p.wait()==0,"cutting failed"
-    L=T["cover"].split("|"); i=T.get("cover_shot",0); s=SH[i]; f=T.get("cover_at"); f=round((s["start"]+(s["end"]-s["start"])*.5 if f is None else f)*FPS); f=min((q for q in range(round(s["start"]*FPS),round(s["end"]*FPS)) if not MADE.get(MADE.get(q,{}).get("same",q),{}).get("shut")),key=lambda q:abs(q-f),default=f); json.dump({"cover_ms":round((f+.5)/FPS*1000)},open("build/cover.json","w")); cv2.imwrite("build/c.png",frame(f,.5,"in")); big=min(170,int(1500/max(map(len,L)))); y=230; F=[GRADE.replace("split","[0]split",1)]
+    L=T["cover"].split("|"); i=T.get("cover_shot",0); s=SH[i]; f=T.get("cover_at"); f=round((s["start"]+(s["end"]-s["start"])*.5 if f is None else f)*FPS); f=min((q for q in range(round(s["start"]*FPS),round(s["end"]*FPS)) if not MADE.get(MADE.get(q,{}).get("same",q),{}).get("shut")),key=lambda q:abs(q-f),default=f); json.dump({"cover_ms":round((f+.5)/FPS*1000)},open("build/cover.json","w")); cv2.imwrite("build/c.png",frame(f,.5,"in")); big=min(170,int(1500/max(map(len,L)))); y=330 if TOP else 230; F=[GRADE.replace("split","[0]split",1)]
     for j,x in enumerate(L): open(f"build/v{j}.txt","w").write(x); F.append(f"drawtext=fontfile=build/font.ttf:textfile=build/v{j}.txt:expansion=none:fontsize={big}:fontcolor=0xFFF8EC:shadowcolor=0x14101899:shadowx=0:shadowy=6:borderw=4:bordercolor=0x14101855:x=(w-tw)/2:y={y+j*int(big*1.12)}")
     subprocess.run(["ffmpeg","-y","-v","error","-i","build/c.png","-filter_complex",",".join(F),"-frames:v","1","-q:v","2","build/cover.jpg"],check=True)

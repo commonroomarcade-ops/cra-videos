@@ -2,7 +2,7 @@
 
 Five short films a day for Common Room Arcade, the same five on TikTok, YouTube, Instagram and Facebook. The series is **Leave the Light On**: read `STORY.md` before writing anything.
 
-**The switch:** `handover.json`. While `"paused": true`, nothing is posted anywhere. `start` is the first posting day, and videos go out in number order from 201, five a day.
+**The switch:** `handover.json`. While `"paused": true`, nothing is posted anywhere. `start` is the first posting day, and videos go out in number order from 301, five a day.
 
 ## Who does what
 Agreed with the owner, 2 January 2027.
@@ -37,18 +37,21 @@ Write 10 at a time when fewer than 10 unrendered scripts are left. Follow the ch
 3. Look at every contact sheet the day it is made. Fix and re-render a bad one before its day: `python -c "import modal;print(modal.Function.from_name('cra-videos','make').remote('NNN'))"` in `modal.trigger`.
 
 ### Writing one
-Copy the shape of 201, 202 or 203. The fields:
-- `tone`: tender, funny and warm, or quiet wonder. Each day: two, two and one.
-- `music`: `lead` (piano, musicbox, celesta, guitar, cello, flute, clarinet, vibes, harp, violin), `key` in semitones, `bpm` 60 to 84, `turn` = the number of the shot where the strings come in, `amb`.
-- `scenes`: up to 3, each with `set`, `time` (dawn, day, golden, dusk, night), `weather` (clear, rain, snow, petals), `cast` with positions `[x,y]` (x from -2 to 2, y about -1), optional `turn`, `mood`, `props`. Rain and snow cost about a third more, because the whole picture changes: two such films a day at most.
-- Sets so far: `window` (props lamp, board, books), `gate`, `stove` (die, cups), `shelf` (card, die). Add a new one in `pipeline/sets.py` about once a week, so that the place keeps growing.
-- `shots`: `cam` is `close:name`, `two` or `wide`; `ang` turns it, `zoom` under 1 moves closer; `move` is in, out, left, right, up or still; `pre` and `post` are silence; `min` holds a quiet shot. The last one has `"end": true`.
+Copy the shape of 301 or 302: about 8 shots, 23 to 30 seconds. The fields:
+- `tone`: tender, funny and warm, or quiet wonder. `ask`: the label during the countdown ("Comment the number").
+- `puzzle`: `kind` and its settings (see `pipeline/puzzles.py`). `tiles`: `show`, `answer`. `odd`: `items`, `answer` (1 to 12); add a new kind of item for each use. Put `"puzzle": [x,y,z]` in the scene where it stands.
+- Exactly one shot has `"count": 4`, and the next has `"reveal": true`. Shots that look at the puzzle use `cam: "puzzle"`; `"answer"` moves in on the right one.
+- The caption asks the question and must not give the answer.
+- `music`: `lead` (glock, marimba, kalimba, celesta, vibes, flute, clarinet, whistle, musicbox, piano), `key` in semitones, `bpm` 84 to 112. The tune lands on the answer by itself.
+- `scenes`: up to 3, each with `set`, `time` (dawn, day, golden, dusk, night), `weather` (clear, rain, snow, petals), `cast` with positions `[x,y]`, optional `turn`, `mood`, `props`. Rain and snow cost a third more: one a day at most.
+- Sets: `window` (props lamp, board, books), `gate`, `stove` (die, cups), `shelf` (card, die). Add a new one about once a week.
+- `shots`: `cam` is `close:name`, `two`, `wide`, `puzzle` or `answer`; `ang` turns it, `zoom` under 1 moves closer; `move` is in, out, left, right, up or still; `pre` and `post` are silence; `min` holds a quiet shot. The last one has `"end": true` and a `bulb` action, which lights the next lamp.
 - `lines`: `[who, words, pause before]`. `acts`: `[who, action, seconds into the shot, value, how long]`.
-- Actions: mood, turn, pitch (lean forward), roll (lean sideways), look (-1 to 1), lid, at, walk, jump, hop, nod, shake, wave, shiver, clock, lamp, and swirl (Mr Frost), puff (Madame Steam), bloom (Prickle).
-- Moods: calm, happy, soft, sad, worried, flat, cross, wide, asleep.
+- Actions: mood, turn, pitch (lean forward), roll (lean sideways), look (-1 to 1), at, walk, jump, hop, nod, shake, wave, shiver, clock, lamp, bulb, swirl (Mr Frost), puff (Madame Steam), bloom (Prickle).
+- Moods: calm, happy, beam (eyes closed, smiling), soft, sad, worried, flat, cross, wide, asleep.
 - Each shot starts from the scene's own positions. If somebody moved earlier, place them again with `at`.
 
-No two films on the same day may share the same set and time of day, or the same two characters. Never reuse a line, an ending or a twist.
+Five different puzzle kinds a day. No two films on the same day may share the same set and time of day, or the same two characters. Never reuse a line, an ending or an answer.
 
 ## The files
 One writer per file. Claude writes `registry.json`, `episodes/`, `handover.json` and `STORY.md`. The workflows write `checks.json`, `costs.json`, `calendar.json`, `publish.json` and `CALENDAR.md`: don't commit those. They commit to this repo too, so always `git pull --rebase` before pushing.

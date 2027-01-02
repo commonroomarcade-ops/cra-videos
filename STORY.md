@@ -50,6 +50,12 @@ Each time 25 lamps are lit, one line of Mr Finch's letter to Wren can be read in
 ## Puzzle kinds (five different ones every day)
 Built: `tiles` (unscramble a word), `odd` (one of twelve doesn't belong). To build before launch, each like a real game on the site: four in a row, noughts and crosses, mate in one, dominoes, dice sums, follow the cup, what comes next, what changed.
 
+## How the films look and sound (the owner's notes, 2 January 2027)
+- Smooth: every picture is drawn, 24 a second. Never go back to 12.
+- Never creepy: bead eyes, small simple mouths, no heavy eyelids, no teeth, clean soft surfaces, bright pastel rooms.
+- Music warm and playful, never mournful.
+- The puzzle comes first. The story is the reward.
+
 ## Done
 - 1. Tiles, LIGHT. Tock has forgotten the word for what you leave on for somebody who's late.
 - 2. Odd one out, number 8. One of the Admiral's ducks is a lemon. He's the best sailor they've got.

@@ -70,7 +70,7 @@ def pose(n,P,t,f):
         op=talk is not None and talk>.1
         for k,o in sh.items(): o.hide_render=op or k!=lip
         for o in (hole,tg): o.hide_render=not op
-        if op: e1=min(1,talk); wd=.62+.16*math.sin(t*11)+.1*e1; h_=w*(.3+.75*e1); hole.scale=(w*wd,1,h_); hole.location=(0,-.02,h_*.42); tg.scale=(w*wd*.55,.05,h_*.34); tg.location=(0,-.075,h_*.42-h_*.72)
+        if op: e1=min(1,talk); wd=.62+.16*math.sin(t*11)+.1*e1; h_=w*(.3+.75*e1); hole.scale=(w*wd,1,h_); hole.location=(0,-.02,h_*.42); tg.scale=(w*wd*.44,.02,h_*.24); tg.location=(0,-.07,h_*.42-h_*.62)
     X=c.extra
     if "beak" in X: X.setdefault("b0",X["beak"].location.copy()); X["beak"].location=X["b0"]+Vector((0,0,-.13*(talk or 0)-(.05 if lip=="o" else 0)))
     if "hands" in X: q=g("clock"); X["hands"][0].rotation_euler=(0,q/720*2*PI,0); X["hands"][1].rotation_euler=(0,q/60*2*PI,0)
