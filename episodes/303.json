@@ -1,0 +1,229 @@
+{
+ "title": "The king who has never won a single game",
+ "tone": "tender",
+ "cover": "Win this for|the pink side",
+ "cover_shot": 2,
+ "caption": "The king has never won a game. Can you beat him too? Comment the column.\n\nPlay more puzzles: commonroomarcade.com\n\n#connectfour #fourinarow #puzzle #brainteaser #animation",
+ "ask": "Comment the column",
+ "music": {
+  "lead": "clarinet",
+  "key": 7,
+  "bpm": 94
+ },
+ "puzzle": {
+  "kind": "drop",
+  "board": [
+   "PP",
+   "YP",
+   "PP",
+   "YYPP",
+   "YPY",
+   "PYYPY",
+   "YY"
+  ],
+  "answer": 3
+ },
+ "scenes": [
+  {
+   "set": "window",
+   "time": "golden",
+   "weather": "clear",
+   "cast": {
+    "king": {
+     "at": [
+      1.2,
+      -1.1
+     ]
+    },
+    "pinky": {
+     "at": [
+      -1.15,
+      -1.0
+     ],
+     "turn": 62
+    }
+   },
+   "props": [
+    "lamp",
+    "books"
+   ],
+   "lamp": 1
+  },
+  {
+   "set": "window",
+   "time": "golden",
+   "weather": "clear",
+   "cast": {},
+   "props": [
+    "lamp"
+   ],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -2.9,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:king",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "king",
+     "I have never won a single game."
+    ]
+   ],
+   "acts": [
+    [
+     "king",
+     "mood",
+     0,
+     "worried"
+    ],
+    [
+     "king",
+     "look",
+     0,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "pinky",
+     "Pink needs four in a row. Where?"
+    ]
+   ],
+   "acts": [],
+   "scene": 1
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 1.5,
+   "post": 0.3,
+   "lines": [
+    [
+     "king",
+     "Ah. Well played."
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "close:pinky",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "pinky",
+     "You saw that coming, didn't you?"
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "mood",
+     0,
+     "flat"
+    ]
+   ]
+  },
+  {
+   "cam": "close:king",
+   "move": "in",
+   "pre": 0.5,
+   "post": 0.7,
+   "lines": [
+    [
+     "king",
+     "Of course. But winners always stay for another game."
+    ]
+   ],
+   "acts": [
+    [
+     "king",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "king",
+     "look",
+     0,
+     -0.5
+    ],
+    [
+     "king",
+     "mood",
+     2.6,
+     "beam"
+    ]
+   ],
+   "ang": -5
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "pinky",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "pinky",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "pinky",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "king",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

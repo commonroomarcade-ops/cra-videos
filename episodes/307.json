@@ -1,0 +1,237 @@
+{
+ "title": "His cousins are trying to tell him something",
+ "tone": "quiet wonder",
+ "cover": "What time|comes next?",
+ "cover_shot": 2,
+ "caption": "Four clocks, one pattern. What time comes next? Comment A, B or C.\n\nPlay more puzzles: commonroomarcade.com\n\n#patterns #iqtest #puzzle #brainteaser #animation",
+ "ask": "Comment A, B or C",
+ "music": {
+  "lead": "celesta",
+  "key": 3,
+  "bpm": 92
+ },
+ "puzzle": {
+  "kind": "next",
+  "times": [
+   3,
+   4.5,
+   6,
+   7.5
+  ],
+  "options": [
+   8,
+   9,
+   10.5
+  ],
+  "answer": "B"
+ },
+ "scenes": [
+  {
+   "set": "window",
+   "time": "night",
+   "weather": "clear",
+   "cast": {
+    "tock": {
+     "at": [
+      1.2,
+      -1.1
+     ]
+    },
+    "frost": {
+     "at": [
+      -1.15,
+      -1.2
+     ]
+    }
+   },
+   "props": [
+    "lamp",
+    "books"
+   ],
+   "lamp": 1
+  },
+  {
+   "set": "window",
+   "time": "night",
+   "weather": "clear",
+   "cast": {},
+   "props": [
+    "lamp"
+   ],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -2.9,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:tock",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "tock",
+     "My cousins are trying to tell me something."
+    ]
+   ],
+   "acts": [
+    [
+     "tock",
+     "mood",
+     0,
+     "worried"
+    ],
+    [
+     "tock",
+     "look",
+     0,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "frost",
+     "Ooh. What time comes next?"
+    ]
+   ],
+   "acts": [],
+   "scene": 1
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.8,
+   "post": 0.3,
+   "lines": [
+    [
+     "tock",
+     "Nine o'clock!"
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "close:frost",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "frost",
+     "What happens at nine o'clock?"
+    ]
+   ],
+   "acts": [
+    [
+     "frost",
+     "mood",
+     0,
+     "happy"
+    ],
+    [
+     "frost",
+     "look",
+     0,
+     0.5
+    ]
+   ],
+   "ang": 5
+  },
+  {
+   "cam": "close:tock",
+   "move": "in",
+   "pre": 0.5,
+   "post": 0.7,
+   "lines": [
+    [
+     "tock",
+     "Nothing. I just like it when somebody asks."
+    ]
+   ],
+   "acts": [
+    [
+     "tock",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "tock",
+     "look",
+     0,
+     -0.5
+    ],
+    [
+     "tock",
+     "mood",
+     2.4,
+     "beam"
+    ]
+   ],
+   "ang": -5
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "frost",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "frost",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "frost",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "frost",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "tock",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

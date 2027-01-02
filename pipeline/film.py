@@ -10,6 +10,7 @@ if sc["set"]=="gate": pass
 CAST={n:MAKE[n]() for n in sc["cast"]}
 from puzzles import *
 RV=next((s["start"]+.12 for s in T["shots"] if s.get("reveal")),1e9); BOARD=PUZZLES[T["puzzle"]["kind"]](T["puzzle"],sc["puzzle"]) if sc.get("puzzle") and T.get("puzzle") else None
+if BOARD: BOARD.tl={k:(s["start"],s["end"]) for s in T["shots"] for k in ("shuffle","hide","show") if s.get(k)}
 BULB_AT=next((s["start"]+a[2] for s in T["shots"] for a in s.get("acts",[]) if a[1]=="bulb"),1e9)
 S.world=bpy.data.worlds.new("w"); S.world.use_nodes=True; bg=S.world.node_tree.nodes["Background"]; bg.inputs[0].default_value=TM[5]+(1,); bg.inputs[1].default_value=.16*TM[6]
 # ---- acting: every value is a track of moves, and each shot starts from where its own list of actions puts it
@@ -95,7 +96,7 @@ def set_lamp(v):
 cam=bpy.data.objects.new("cam",bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera=cam; cam.data.lens=50; cam.data.dof.use_dof=True; cam.data.clip_end=300
 def aim(s,P,t):
     name=s["cam"]; ang=math.radians(s.get("ang",0)); pos=lambda n: P[n][1]["pos"].at(t,P[n][0]["pos"])
-    if name in("puzzle","answer") and BOARD: look,d=BOARD.look if name=="puzzle" else BOARD.zoom; look=Vector(look); foc=Vector((look.x,BOARD.y,look.z)); up=.45; fs=2.6
+    if name in("puzzle","answer") and BOARD: look,d=BOARD.look if name=="puzzle" else BOARD.zoom; look=Vector(look); foc=Vector((look.x,BOARD.y,look.z)); up=.45+getattr(BOARD,'high',0); fs=3.4
     elif name=="wide": look,d=META["wide"]; look=Vector(look); foc=Vector((0,-1.2,1.4)); up=.35; fs=1.6
     elif name.startswith("close:"):
         n=name[6:]; c=CAST[n]; x,y,z=pos(n); tr=P[n][1]["turn"].at(t,P[n][0]["turn"]); ox=-.28 if n=="pinky" and tr<0 else .28 if n=="pinky" else 0

@@ -1,0 +1,247 @@
+{
+ "title": "She lost one button. Keep your eye on it.",
+ "tone": "funny and warm",
+ "cover": "Follow|the button",
+ "cover_shot": 3,
+ "caption": "Keep your eye on the button. Which cup is it under? Comment 1, 2 or 3.\n\nPlay more puzzles: commonroomarcade.com\n\n#cupgame #shellgame #puzzle #brainteaser #animation",
+ "ask": "Comment your cup",
+ "music": {
+  "lead": "marimba",
+  "key": 2,
+  "bpm": 108
+ },
+ "puzzle": {
+  "kind": "cups",
+  "thing": "button",
+  "start": 2,
+  "swaps": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "answer": 1
+ },
+ "scenes": [
+  {
+   "set": "stove",
+   "time": "golden",
+   "weather": "clear",
+   "cast": {
+    "steam": {
+     "at": [
+      0.55,
+      -0.95
+     ]
+    },
+    "mitten": {
+     "at": [
+      -1.35,
+      -1.5
+     ]
+    }
+   },
+   "props": [
+    "cups"
+   ],
+   "lamp": 1
+  },
+  {
+   "set": "stove",
+   "time": "golden",
+   "weather": "clear",
+   "cast": {},
+   "props": [],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -1.15,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:mitten",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "mitten",
+     "Watch my button. It's the only one I've got."
+    ]
+   ],
+   "acts": [
+    [
+     "mitten",
+     "mood",
+     0,
+     "worried"
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "show": true,
+   "min": 1.7
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "shuffle": true,
+   "min": 3.7
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.6,
+   "post": 0.4,
+   "lines": [
+    [
+     "steam",
+     "There it is!"
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "close:mitten",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "mitten",
+     "I used to have two."
+    ]
+   ],
+   "acts": [
+    [
+     "mitten",
+     "mood",
+     0,
+     "sad"
+    ],
+    [
+     "mitten",
+     "look",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "cam": "two",
+   "move": "in",
+   "pre": 0.3,
+   "post": 0.6,
+   "lines": [
+    [
+     "steam",
+     "One's plenty, love. That's how you know which is yours."
+    ]
+   ],
+   "acts": [
+    [
+     "steam",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "steam",
+     "look",
+     0,
+     -0.5
+    ],
+    [
+     "mitten",
+     "mood",
+     1.8,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "steam",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "mitten",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "mitten",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "mitten",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "steam",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

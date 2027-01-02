@@ -48,7 +48,7 @@ Each time 25 lamps are lit, one line of Mr Finch's letter to Wren can be read in
 **After 300:** Wren reopens the games room. New toys, new lamps.
 
 ## Puzzle kinds (five different ones every day)
-Built: `tiles` (unscramble a word), `odd` (one of twelve doesn't belong). To build before launch, each like a real game on the site: four in a row, noughts and crosses, mate in one, dominoes, dice sums, follow the cup, what comes next, what changed.
+tiles (unscramble a word), odd (one of twelve), drop (four in a row), ttt (noughts and crosses), chess (mate in one), domino (fill the gap), sums (picture sums), cups (follow the cup), next (what comes next), changed (what changed). Add a new kind about once a fortnight.
 
 ## How the films look and sound (the owner's notes, 2 January 2027)
 - Smooth: every picture is drawn, 24 a second. Never go back to 12.
@@ -59,3 +59,11 @@ Built: `tiles` (unscramble a word), `odd` (one of twelve doesn't belong). To bui
 ## Done
 - 1. Tiles, LIGHT. Tock has forgotten the word for what you leave on for somebody who's late.
 - 2. Odd one out, number 8. One of the Admiral's ducks is a lemon. He's the best sailor they've got.
+- 3. Four in a row. The Grey King always loses, because winners stay for another game.
+- 4. Cups. Mitten has one button left, and that's how she knows it's hers.
+- 5. Picture sums. The duck costs two, which is all the money Crumbs has.
+- 6. Noughts and crosses. Nobody sits next to a cactus, except a glove.
+- 7. What comes next. Nothing happens at nine. Tock just likes being asked.
+- 8. Dominoes. Crumbs toasted the missing one because it looked cold.
+- 9. What changed. The lemon again. Mr Frost doesn't know him, but he remembers Mr Frost. (The lemon is a running joke: about one film in ten.)
+- 10. Chess. Pinky has been one move from winning for years, and won't, because then they'd stop playing.

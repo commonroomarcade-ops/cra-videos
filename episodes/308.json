@@ -1,0 +1,277 @@
+{
+ "title": "Who ate the missing domino?",
+ "tone": "funny and warm",
+ "cover": "Which one|fits the gap?",
+ "cover_shot": 2,
+ "caption": "Which domino fits the gap? Comment A, B or C.\n\nPlay more puzzles: commonroomarcade.com\n\n#dominoes #logic #puzzle #brainteaser #animation",
+ "ask": "Comment A, B or C",
+ "music": {
+  "lead": "marimba",
+  "key": 9,
+  "bpm": 106
+ },
+ "puzzle": {
+  "kind": "domino",
+  "left": [
+   2,
+   4
+  ],
+  "right": [
+   1,
+   6
+  ],
+  "options": [
+   [
+    4,
+    3
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  "answer": "C"
+ },
+ "scenes": [
+  {
+   "set": "stove",
+   "time": "day",
+   "weather": "clear",
+   "cast": {
+    "crumbs": {
+     "at": [
+      -1.2,
+      -1.1
+     ]
+    },
+    "steam": {
+     "at": [
+      1.0,
+      -0.95
+     ]
+    }
+   },
+   "props": [
+    "die"
+   ],
+   "lamp": 1
+  },
+  {
+   "set": "stove",
+   "time": "day",
+   "weather": "clear",
+   "cast": {},
+   "props": [],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -1.1,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:crumbs",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "crumbs",
+     "A domino is missing, and it wasn't me."
+    ]
+   ],
+   "acts": [
+    [
+     "crumbs",
+     "mood",
+     0,
+     "worried"
+    ],
+    [
+     "crumbs",
+     "look",
+     0,
+     0.6
+    ],
+    [
+     "crumbs",
+     "look",
+     1.3,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "steam",
+     "Which one fits the gap?"
+    ]
+   ],
+   "acts": [],
+   "scene": 1
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.8,
+   "post": 0.3,
+   "lines": [
+    [
+     "steam",
+     "C! Both ends match."
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "close:steam",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "steam",
+     "Crumbs. Did you toast the old one?"
+    ]
+   ],
+   "acts": [
+    [
+     "steam",
+     "mood",
+     0,
+     "flat"
+    ],
+    [
+     "steam",
+     "look",
+     0,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "cam": "close:crumbs",
+   "move": "in",
+   "pre": 0.5,
+   "post": 0.5,
+   "lines": [
+    [
+     "crumbs",
+     "It looked cold."
+    ]
+   ],
+   "acts": [
+    [
+     "crumbs",
+     "mood",
+     0,
+     "sad"
+    ],
+    [
+     "crumbs",
+     "look",
+     0,
+     0.4
+    ]
+   ],
+   "ang": 5
+  },
+  {
+   "cam": "close:steam",
+   "move": "in",
+   "pre": 0.2,
+   "post": 0.6,
+   "lines": [
+    [
+     "steam",
+     "Come here, you."
+    ]
+   ],
+   "acts": [
+    [
+     "steam",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "steam",
+     "mood",
+     0.9,
+     "beam"
+    ],
+    [
+     "steam",
+     "puff",
+     0.3,
+     1
+    ]
+   ],
+   "ang": -5
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "crumbs",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "steam",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "steam",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "steam",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "crumbs",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

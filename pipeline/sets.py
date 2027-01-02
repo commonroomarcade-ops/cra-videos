@@ -3,7 +3,7 @@ from kit import *
 TIMES={  #      sky top, horizon, sky light | sun or moon colour, strength | soft fill colour, strength | lamps | windows lit | exposure
 "dawn":  ("8FA9DD","FFC3A0",1.1,(1,.78,.6),1500,(.95,.92,1),.9,.5,.25,.25),
 "day":   ("8ED0F5","F1FAFF",1.6,(1,.96,.88),1700,(.93,.97,1),1.3,.0,.0,.08),
-"golden":("FFC08A","FFE6B5",1.3,(1,.76,.48),1900,(1,.93,.84),1.0,.5,.3,.18),
+"golden":("FF9E66","FFD68C",1.25,(1,.76,.48),1900,(1,.93,.84),1.0,.5,.3,.18),
 "dusk":  ("5A6BB8","FFAE9E",.95,(1,.74,.72),700,(.82,.82,1),.85,1,.7,.5),
 "night": ("26356F","6A7FC4",.7,(.72,.8,1),520,(.86,.82,1),.8,1,.55,.62)}
 LAMPS=[]      # (light, full strength): dimmed together by the "lamp" action
@@ -99,7 +99,7 @@ def curtain(x,y,z0,z1,w,h,side):
         for i in range(n): u=i/(n-1); V.append((x+side*u*w*pinch,y+math.sin(u*26)*.1+math.sin(u*9+j*.3)*.04,z0+(z1-z0)*v))
     for j in range(m-1):
         for i in range(n-1): a=j*n+i; F.append((a,a+1,a+n+1,a+n))
-    o=mesh("curtain",V,F,felt(h,sss=.1),smooth=True); o.modifiers.new("s","SOLIDIFY").thickness=.03
+    o=mesh("curtain",V,F,felt(h,sss=.1),smooth=True); o.modifiers.new("s","SOLIDIFY").thickness=.03; return o
 def room_fill(T,x=-5,key=1.0):
     c,e=T[5],T[6]; light((x,-9,7),(0,-1,1.4),900*e*key,5,c); light((6,-8,3.5),(0,0,1.5),240*e*key,4,c); light((3.5,-8.5,4.5),(0,-1,1.3),190 if T[7] else 60,2.5,(1,.74,.48))
 # ---------------- the sets
@@ -124,7 +124,7 @@ def window(sc,T,rr):
     return {"wide":((-.1,-1.2,3.1),13.2)}
 def gate(sc,T,rr):
     """On top of the garden wall outside, with the street going down the hill."""
-    st=mat("8D8378",.95,bump=.6,vary=.35); sn=mat("F5F8FC",.85,bump=.5,sss=.2,fine=30,vary=.04)
+    st=mat("D2C0AD",.95,bump=.2,vary=.12); sn=mat("F5F8FC",.85,bump=.5,sss=.2,fine=30,vary=.04)
     L=[]
     for r in range(5):
         x=-9+(r%2)*.6
@@ -134,35 +134,35 @@ def gate(sc,T,rr):
         for i in range(n): x=-9+18*i/(n-1); y=-1.25+j*.34; e=min(j,7-j)/3.5; V.append((x,y,-.34+.33*min(1,e*1.5)**.5+.05*noise.noise(Vector((x*1.3,y*2,0)))))
     for j in range(7):
         for i in range(n-1): a=j*n+i; F.append((a,a+1,a+n+1,a+n))
-    mesh("snow",V,F,sn,smooth=True).modifiers.new("s","SUBSURF"); iron=metal("2B2F38",.45)
+    mesh("snow",V,F,sn,smooth=True).modifiers.new("s","SUBSURF"); iron=paint("5E7FA8")
     for i in range(-9,10):
         if i!=1: cyl((i*.75,.75,1.15),.045,2.5,iron); cone((i*.75,.75,2.5),.1,.0,.28,iron); ball((i*.75,.75,2.62),.075,sn,(1,1,.6),16)
     for z in (.45,1.95): cube((0,.75,z),(14.5,.09,.09),iron,.02)
     for i in range(-9,9): ball((i*.75+.37,.75,2.02),.07,sn,(3.4,.9,.5),12)
     snow=True; sky(T,T[7]==1 and T[2]<.6); town(T,True,2,-5,2.4)
     # the old games room across the lane, lit up
-    B=paint("8A4B3E",rough=.85,coat=0,bump=.5); cube((-4.6,13,2.2),(6.2,3,7.5),B,.05); cube((-4.6,11.45,2.3),(3.6,.3,2.5),paint("EADFC8"),.05); cube((-4.6,11.28,2.3),(3.2,.1,2.1),litmat("FFBE66",3.4),0)
+    B=paint("F0988A",rough=.85,coat=0,bump=.15); cube((-4.6,13,2.2),(6.2,3,7.5),B,.05); cube((-4.6,11.45,2.3),(3.6,.3,2.5),paint("EADFC8"),.05); cube((-4.6,11.28,2.3),(3.2,.1,2.1),litmat("FFBE66",3.4),0)
     for x in (-5.4,-4.6,-3.8): cube((x,11.2,2.3),(.08,.1,2.1),paint("EADFC8"),0)
-    cube((-4.6,11.3,4.35),(4.2,.25,.7),paint("2C4B45"),.04); text("GAMES ROOM",(-4.6,11.14,4.35),.5,litmat("FFE0A6",1.6)); cube((-4.6,13,6.1),(7,4,.5),sn,.2)
+    cube((-4.6,11.3,4.35),(4.2,.25,.7),paint("4FA79B"),.04); text("GAMES ROOM",(-4.6,11.14,4.35),.5,litmat("FFE0A6",1.6)); cube((-4.6,13,6.1),(7,4,.5),sn,.2)
     cyl((3.35,5,3.2),.09,9,iron); lathe((3.35,5,7.1),[(.1,0),(.36,.12),(.42,.9),(.5,.95),(.1,1.35),(0,1.5)],litmat("FFCF86",2.6)); light((3.35,4.4,7.4),(0,0,0),900,.4,(1,.68,.36),"POINT",True)
     light((-4.6,10,2.6),(0,0,1),900,2.4,(1,.66,.34),"AREA",True); c,e=T[3],T[4]; light((-7,-7,9),(0,0,1.2),e*1.9,5,c); light((5,-9,5),(0,0,1.3),420,4,(1,.86,.72)); light((2,9,10),(0,0,1),e*1.6,4,T[5])
     return {"wide":((-.2,0,2.35),11.6)}
 def stove(sc,T,rr):
     """The corner where it's always warm."""
-    ir=mat("2B2A2E",.5,metal=.6,bump=.25,wear=.3); cube((0,-.9,-.16),(5.6,3.2,.32),ir,.1); cube((0,-.9,-2.3),(5.1,2.8,4),ir,.1)
+    ir=paint("F6E3C6",coat=.6); cube((0,-.9,-.16),(5.6,3.2,.32),ir,.1); cube((0,-.9,-2.3),(5.1,2.8,4),ir,.1)
     for r in (.95,.72,.16): torus((0,-.9,.0),r,.028,metal("55545A",.35))
     fl=litmat("FF2E00",.55); fl.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(0,0,0,1); cube((0,-2.33,-1.6),(1.7,.05,1.0),fl,0); [cube((x,-2.38,-1.6),(.07,.06,1.1),ir,.02) for x in (-.6,-.3,0,.3,.6)]; cube((0,-.9,-4.4),(30,14,.3),wood("3B2117","6B4128"),0)
     A=[]
     for i in range(-9,10):
         for j in range(-7,13): A.append((i*.78+(j%2)*.39,2.0,j*.78,.75,.12,.75,rr.choice((0,0,0,1,2))))
-    boxes(A,[mat(h,.25,coat=.9,bump=.12,vary=.2) for h in ("D9CDB4","C7BCA6","7FA39A")],.04); cube((0,2.1,2),(30,.1,24),mat("8F8574",.9),0)
-    W=wood("5A3422","8E5A38"); cube((0,1.45,4.55),(7.4,1.1,.16),W,.04)
+    boxes(A,[mat(h,.25,coat=.9,bump=.12,vary=.2) for h in ("FFF3E0","F9E2CF","A9DCD2")],.04); cube((0,2.1,2),(30,.1,24),mat("E8D6BE",.9),0)
+    W=wood("B98254","E0B07E"); cube((0,1.45,4.55),(7.4,1.1,.16),W,.04)
     for x,h in ((-2.5,"E5D9C3"),(-1.75,"B93A36"),(-1.05,"2F6074")): mug(x,1.35,4.63,h)
     for x,h,c in ((.2,1.1,"D8A441"),(.9,1.4,"8A5A3E"),(1.6,1.0,"7F9A5E")): cyl((x,1.45,4.63+h*.36),.27,h*.72,mat(c,.8,bump=.5)); cyl((x,1.45,4.63+h/2),.3,h,clear("F4FBFF"),bev=.05); cyl((x,1.45,4.63+h+.07),.3,.14,wood("7A5030","A87A4E"))
     for i,x in enumerate((-2.3,-1.5,-.7,.9,1.7,2.4)): torus((x,.95,4.12),.1,.02,BRASS,(0,PI/2,0)); L=rr.uniform(.9,1.3); cube((x,.95,4.05-L/2),(.07,.04,L),CHROME if i%2 else BRASS,.01); ball((x,.95,4.05-L),.2,CHROME if i%2 else BRASS,(1,.3,1.3),20)
     if "cups" in sc.get("props",[]): mug(2.1,-.2,0,"E5D9C3"); cube((-2.2,-.1,.05),(.9,.9,.1),felt("C79A3E"),.04)
     if "die" in sc.get("props",[]): die(2.0,-1.9,0,.34,.5)
-    o=curtain(3.4,1.2,-.5,3.8,.9,"C7683E",1); light((0,-3.4,-1.4),(0,-1.4,1.5),190,1.6,(1,.45,.16),"AREA",True); light((-3.2,-3.6,-1.0),(-1,-1,1.4),260,1.5,(1,.5,.2),"AREA",True)
+    o=curtain(3.4,1.2,-.5,3.8,.9,"F2A585",1); light((0,-3.4,-1.4),(0,-1.4,1.5),190,1.6,(1,.45,.16),"AREA",True); light((-3.2,-3.6,-1.0),(-1,-1,1.4),260,1.5,(1,.5,.2),"AREA",True)
     light((2.4,.2,6.6),(0,-1,0),420,.5,(1,.7,.4),"POINT",True); light((-5,-7,6),(0,-1,1),520,4,(1,.8,.62)); light((6,-5,5),(0,-1,1),300*T[6]+90,4,T[5]); light((-4,1,7),(0,-1,1),260,2,(.6,.72,1))
     return {"wide":((0,-.9,2.0),11.4)}
 def shelf(sc,T,rr):

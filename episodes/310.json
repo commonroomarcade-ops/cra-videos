@@ -1,0 +1,212 @@
+{
+ "title": "She's been one move from winning for years",
+ "tone": "quiet wonder",
+ "cover": "One move|wins. Which?",
+ "cover_shot": 2,
+ "caption": "The pink knight moves and wins at once. Comment A, B or C.\n\nPlay more puzzles: commonroomarcade.com\n\n#chess #chesspuzzle #puzzle #brainteaser #animation",
+ "ask": "Comment A, B or C",
+ "music": {
+  "lead": "piano",
+  "key": 8,
+  "bpm": 90
+ },
+ "puzzle": {
+  "kind": "chess",
+  "fen": "r4brk/6pp/8/4N3/8/8/PP3PPP/6K1 w - - 0 1",
+  "piece": "e5",
+  "moves": [
+   "d7",
+   "g6",
+   "f7"
+  ],
+  "answer": "C"
+ },
+ "scenes": [
+  {
+   "set": "window",
+   "time": "dawn",
+   "weather": "clear",
+   "cast": {
+    "pinky": {
+     "at": [
+      -1.15,
+      -1.0
+     ],
+     "turn": 62
+    },
+    "king": {
+     "at": [
+      1.2,
+      -1.1
+     ]
+    }
+   },
+   "props": [
+    "lamp",
+    "books"
+   ],
+   "lamp": 1
+  },
+  {
+   "set": "window",
+   "time": "dawn",
+   "weather": "clear",
+   "cast": {},
+   "props": [],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -3.2,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:pinky",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "pinky",
+     "I've been one move from winning for years."
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "mood",
+     0,
+     "worried"
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "king",
+     "The pink knight moves. Which square wins?"
+    ]
+   ],
+   "acts": [],
+   "scene": 1
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.85,
+   "post": 0.3,
+   "lines": [
+    [
+     "king",
+     "Checkmate. Beautiful."
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "close:king",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "king",
+     "You could have played that any day."
+    ]
+   ],
+   "acts": [
+    [
+     "king",
+     "mood",
+     0,
+     "flat"
+    ],
+    [
+     "king",
+     "look",
+     0,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "cam": "close:pinky",
+   "move": "in",
+   "pre": 0.5,
+   "post": 0.9,
+   "lines": [
+    [
+     "pinky",
+     "Then we'd have stopped playing."
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "mood",
+     0,
+     "soft"
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "king",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "pinky",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "pinky",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "king",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "title": "How much is the duck?",
+ "tone": "funny and warm",
+ "cover": "How much is|the duck?",
+ "cover_shot": 2,
+ "caption": "Work out the price of the duck. Comment the number.\n\nPlay more puzzles: commonroomarcade.com\n\n#mathspuzzle #maths #puzzle #brainteaser #animation",
+ "ask": "Comment the number",
+ "music": {
+  "lead": "kalimba",
+  "key": 5,
+  "bpm": 100
+ },
+ "puzzle": {
+  "kind": "sums",
+  "rows": [
+   [
+    "lemon",
+    "lemon",
+    10
+   ],
+   [
+    "lemon",
+    "cup",
+    8
+   ],
+   [
+    "cup",
+    "duck",
+    5
+   ]
+  ],
+  "ask": "duck",
+  "answer": 2
+ },
+ "scenes": [
+  {
+   "set": "shelf",
+   "time": "golden",
+   "weather": "clear",
+   "cast": {
+    "crumbs": {
+     "at": [
+      1.15,
+      -0.7
+     ]
+    },
+    "admiral": {
+     "at": [
+      -1.15,
+      -0.75
+     ]
+    }
+   },
+   "props": [
+    "die"
+   ],
+   "lamp": 1
+  },
+  {
+   "set": "shelf",
+   "time": "golden",
+   "weather": "clear",
+   "cast": {},
+   "props": [],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -0.9,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:crumbs",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "crumbs",
+     "I've put a price on everything in the room."
+    ]
+   ],
+   "acts": [
+    [
+     "crumbs",
+     "mood",
+     0,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "crumbs",
+     "So how much is the duck?"
+    ]
+   ],
+   "acts": [],
+   "scene": 1
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.45,
+   "post": 0.6,
+   "lines": [
+    [
+     "crumbs",
+     "Two!"
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "close:admiral",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "admiral",
+     "Two? Is that all I'm worth?"
+    ]
+   ],
+   "acts": [
+    [
+     "admiral",
+     "mood",
+     0,
+     "worried"
+    ],
+    [
+     "admiral",
+     "look",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "cam": "close:crumbs",
+   "move": "in",
+   "pre": 0.5,
+   "post": 0.5,
+   "lines": [
+    [
+     "crumbs",
+     "It's all the money I have."
+    ]
+   ],
+   "acts": [
+    [
+     "crumbs",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "crumbs",
+     "look",
+     0,
+     -0.5
+    ]
+   ],
+   "ang": -5
+  },
+  {
+   "cam": "close:admiral",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [
+    [
+     "admiral",
+     "mood",
+     0,
+     "wide"
+    ],
+    [
+     "admiral",
+     "mood",
+     0.5,
+     "happy"
+    ],
+    [
+     "admiral",
+     "look",
+     0,
+     0.5
+    ]
+   ],
+   "min": 1.5
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "crumbs",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "admiral",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "admiral",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "admiral",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "crumbs",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

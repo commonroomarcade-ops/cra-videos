@@ -1,0 +1,219 @@
+{
+ "title": "Nobody ever sits next to a cactus",
+ "tone": "tender",
+ "cover": "Win this|for pink",
+ "cover_shot": 2,
+ "caption": "One move wins it. Comment the square, 1 to 9.\n\nPlay more puzzles: commonroomarcade.com\n\n#tictactoe #noughtsandcrosses #puzzle #brainteaser #animation",
+ "ask": "Comment the square",
+ "music": {
+  "lead": "flute",
+  "key": 0,
+  "bpm": 98
+ },
+ "puzzle": {
+  "kind": "ttt",
+  "cells": "...XOXXOO",
+  "answer": 1
+ },
+ "scenes": [
+  {
+   "set": "gate",
+   "time": "day",
+   "weather": "clear",
+   "cast": {
+    "prickle": {
+     "at": [
+      1.1,
+      -0.1
+     ]
+    },
+    "mitten": {
+     "at": [
+      -1.35,
+      -0.35
+     ]
+    }
+   },
+   "props": [],
+   "lamp": 1
+  },
+  {
+   "set": "gate",
+   "time": "day",
+   "weather": "clear",
+   "cast": {},
+   "props": [],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -0.5,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:prickle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "prickle",
+     "Nobody ever sits next to me."
+    ]
+   ],
+   "acts": [
+    [
+     "prickle",
+     "mood",
+     0,
+     "sad"
+    ],
+    [
+     "prickle",
+     "look",
+     0,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "mitten",
+     "Noughts and crosses? Pink's turn. Where do I win?"
+    ]
+   ],
+   "acts": [],
+   "scene": 1
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.9,
+   "post": 0.3,
+   "lines": [
+    [
+     "mitten",
+     "Three in a row!"
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "two",
+   "move": "in",
+   "pre": 0.2,
+   "post": 0.3,
+   "lines": [
+    [
+     "mitten",
+     "Is that seat taken?"
+    ],
+    [
+     "prickle",
+     "I'm a cactus.",
+     0.35
+    ]
+   ],
+   "acts": [
+    [
+     "mitten",
+     "mood",
+     0,
+     "happy"
+    ],
+    [
+     "prickle",
+     "mood",
+     0,
+     "worried"
+    ]
+   ]
+  },
+  {
+   "cam": "close:mitten",
+   "move": "in",
+   "pre": 0.35,
+   "post": 0.8,
+   "lines": [
+    [
+     "mitten",
+     "I'm a glove."
+    ]
+   ],
+   "acts": [
+    [
+     "mitten",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "mitten",
+     "mood",
+     0.9,
+     "beam"
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "mitten",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "prickle",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "prickle",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "prickle",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "mitten",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

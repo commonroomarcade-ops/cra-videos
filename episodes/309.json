@@ -1,0 +1,234 @@
+{
+ "title": "One thing changed. He can't remember what.",
+ "tone": "funny and warm",
+ "cover": "What|changed?",
+ "cover_shot": 3,
+ "caption": "Nine things. One of them changes. Comment the number.\n\nPlay more puzzles: commonroomarcade.com\n\n#memorygame #spotthedifference #puzzle #brainteaser #animation",
+ "ask": "Comment the number",
+ "music": {
+  "lead": "vibes",
+  "key": 10,
+  "bpm": 96
+ },
+ "puzzle": {
+  "kind": "changed",
+  "toys": [
+   "cup",
+   "star",
+   "book",
+   "apple",
+   "heart",
+   "die",
+   "mushroom",
+   "candle",
+   "pawn"
+  ],
+  "becomes": "lemon",
+  "answer": 4
+ },
+ "scenes": [
+  {
+   "set": "shelf",
+   "time": "dusk",
+   "weather": "clear",
+   "cast": {
+    "frost": {
+     "at": [
+      1.15,
+      -0.6
+     ]
+    },
+    "admiral": {
+     "at": [
+      -1.15,
+      -0.75
+     ]
+    }
+   },
+   "props": [
+    "die"
+   ],
+   "lamp": 1
+  },
+  {
+   "set": "shelf",
+   "time": "dusk",
+   "weather": "clear",
+   "cast": {},
+   "props": [],
+   "lamp": 1,
+   "puzzle": [
+    0,
+    -0.9,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:frost",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "frost",
+     "I forget everything. You'll have to help me."
+    ]
+   ],
+   "acts": [
+    [
+     "frost",
+     "mood",
+     0,
+     "worried"
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 1.5,
+   "lines": [
+    [
+     "admiral",
+     "Nine things. Look carefully."
+    ]
+   ],
+   "acts": [],
+   "scene": 1
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "hide": true,
+   "min": 1.5
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0,
+   "post": 0,
+   "lines": [],
+   "acts": [],
+   "scene": 1,
+   "count": 4,
+   "min": 4.3
+  },
+  {
+   "cam": "answer",
+   "move": "in",
+   "pre": 0.4,
+   "post": 0.4,
+   "lines": [
+    [
+     "admiral",
+     "The apple's gone! It's the lemon again."
+    ]
+   ],
+   "acts": [],
+   "scene": 1,
+   "reveal": true
+  },
+  {
+   "cam": "close:frost",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "frost",
+     "Do I know him?"
+    ]
+   ],
+   "acts": [
+    [
+     "frost",
+     "mood",
+     0,
+     "worried"
+    ],
+    [
+     "frost",
+     "look",
+     0,
+     -0.5
+    ]
+   ],
+   "ang": -5
+  },
+  {
+   "cam": "close:admiral",
+   "move": "in",
+   "pre": 0.4,
+   "post": 0.6,
+   "lines": [
+    [
+     "admiral",
+     "He remembers you."
+    ]
+   ],
+   "acts": [
+    [
+     "admiral",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "admiral",
+     "look",
+     0,
+     0.5
+    ]
+   ],
+   "ang": 5
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "admiral",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "frost",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "frost",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "frost",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "admiral",
+     "mood",
+     0.4,
+     "happy"
+    ]
+   ],
+   "end": true,
+   "scene": 0
+  }
+ ]
+}

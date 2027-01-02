@@ -31,7 +31,7 @@ Slots (UK): YouTube 12:00, 15:00, 17:30, 19:30, 21:00. TikTok 10 minutes later, 
 Modal gives $30 a month free and stops at it. Renders stop at about $27.90. Quality moves one step at a time to keep each film near 17 cents. Never render on GitHub's machines.
 
 ## Making more films
-Write 10 at a time when fewer than 10 unrendered scripts are left. Follow the chapter list in `STORY.md`, then plan the next chapter's 25 there before writing it. Then:
+Write 10 at a time when fewer than 10 unposted scripts are left after tomorrow. `archive/write-example.py` shows a quick way to write many at once. Follow the chapter list in `STORY.md`, then plan the next chapter's 25 there before writing it. Then:
 1. `python3 tools/check.py` must pass.
 2. Push, with `modal deploy modal_app.py` and a comment holding the time in `modal.trigger`. **New scripts are only rendered after a deploy.**
 3. Look at every contact sheet the day it is made. Fix and re-render a bad one before its day: `python -c "import modal;print(modal.Function.from_name('cra-videos','make').remote('NNN'))"` in `modal.trigger`.
@@ -39,7 +39,13 @@ Write 10 at a time when fewer than 10 unrendered scripts are left. Follow the ch
 ### Writing one
 Copy the shape of 301 or 302: about 8 shots, 23 to 30 seconds. The fields:
 - `tone`: tender, funny and warm, or quiet wonder. `ask`: the label during the countdown ("Comment the number").
-- `puzzle`: `kind` and its settings (see `pipeline/puzzles.py`). `tiles`: `show`, `answer`. `odd`: `items`, `answer` (1 to 12); add a new kind of item for each use. Put `"puzzle": [x,y,z]` in the scene where it stands.
+- `puzzle`: one of ten kinds, below. Put `"puzzle": [x,y,z]` in the scene where it stands: `window` [0,-2.9,0] (chess [0,-3.2,0]), `shelf` [0,-0.9,0], `stove` [0,-1.1,0], `gate` [0,-0.5,0]. Everything but `tiles` needs a second scene with an empty cast, same set and time. `tools/check.py` works every puzzle out for itself and refuses wrong or double answers.
+  - `tiles`: `show`, `answer` (5 letters). `odd`: `items`, `answer` 1 to 12. So far only `ducks`: add a new one in `Odd` for each use.
+  - `drop` (four in a row): `board`, seven columns from the bottom up, P pink and Y yellow; `answer` 1 to 7. Find boards by random search with `solve`.
+  - `ttt`: `cells`, nine of X O and dot; `answer` 1 to 9. `chess`: `fen`, `piece`, three `moves`, `answer` A, B or C, mate in one.
+  - `sums`: `rows` of [toy, toy, total], `ask`, `answer`. `changed`: nine `toys`, `becomes`, `answer`; one shot marked `"hide": true`. Toys are listed in `mini`.
+  - `cups`: `start`, `swaps`, `answer`, optional `thing`; a shot marked `"show": true`, then one marked `"shuffle": true`.
+  - `next`: `times`, `options`, `answer`. `domino`: `left`, `right`, `options`, `answer`.
 - Exactly one shot has `"count": 4`, and the next has `"reveal": true`. Shots that look at the puzzle use `cam: "puzzle"`; `"answer"` moves in on the right one.
 - The caption asks the question and must not give the answer.
 - `music`: `lead` (glock, marimba, kalimba, celesta, vibes, flute, clarinet, whistle, musicbox, piano), `key` in semitones, `bpm` 84 to 112. The tune lands on the answer by itself.

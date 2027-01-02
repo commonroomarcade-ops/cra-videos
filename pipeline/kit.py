@@ -189,9 +189,9 @@ def tock():
         e=empty((0,-.345,1.02)); o=cone((0,0,L/2),w,.012,L,BRASS,bev=0,v=12); o.parent=e; c.own(e); H.append(e)
     c.own(ball((0,-.35,1.02),.05,BRASS,(1,.5,1))); c.extra["hands"]=H; c.h=2.45; c.head=1.2; return c.done()
 def crumbs():
-    c=Char("crumbs"); b=metal("C9CCD2",.27); c.own(cube((0,0,.88),(1.75,1.1,1.42),b,.4),cube((0,0,.15),(1.8,1.14,.22),INK,.08),cube((.95,0,.95),(.2,.24,.1),INK,.04),cyl((.52,-.57,.42),.1,.08,paint("B3262B"),(PI/2,0,0)))
+    c=Char("crumbs"); b=mat("B9A6F2",.35,coat=.6,bump=0); c.own(cube((0,0,.88),(1.75,1.1,1.42),b,.4),cube((0,0,.15),(1.8,1.14,.22),mat("FFF3DC",.4,coat=.4,bump=0),.08),cube((.95,0,.95),(.2,.24,.1),INK,.04),cyl((.52,-.57,.42),.1,.08,paint("B3262B"),(PI/2,0,0)))
     for d in (-.32,.32): c.own(cube((d,0,1.585),(.26,.74,.04),BLACK,.02)); c.own(cube((d,0,1.5),(.15,.62,.6),mat("B97A3E",.9,bump=.5,vary=.3),.06))
-    face(c,1.06,-.56,.3,.2,"3F74A0",metal("AEB2BA",.35),INK,.6,.22); c.h=1.85; c.head=1.0; c.w=2; return c.done()
+    face(c,1.06,-.56,.3,.2,"3F74A0",b,INK,.6,.22); c.h=1.85; c.head=1.0; c.w=2; return c.done()
 def admiral():
     c=Char("admiral"); y=mat("FFD34A",.4,coat=.3,sss=.15,bump=0); o_=mat("E0721F",.4,coat=.3,sss=.1)
     c.own(ball((0,.05,.66),.84,y,(1.06,1,.8)),ball((0,-.02,1.6),.6,y),ball((0,.75,.95),.24,y,(.8,1.3,.9)))
