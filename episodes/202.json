@@ -1,5 +1,5 @@
-{"title":"She thought she was half of something","cover":"Half of|a pair",
-"caption":"Too hot to hold. Made for holding.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#stopmotion #shortfilm #animation #storytime",
+{"tone":"funny and warm","title":"She thought she was half of something","cover":"Half of|a pair",
+"caption":"Too hot to hold. Made for holding.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime",
 "music":{"lead":"musicbox","key":5,"bpm":72,"turn":5,"amb":"wind"},
 "scenes":[
  {"set":"gate","time":"dusk","weather":"snow","cast":{"mitten":{"at":[0.75,0],"post":true},"pinky":{"at":[-1.15,-0.55],"turn":62}},"props":[]},

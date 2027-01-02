@@ -1,5 +1,5 @@
-{"title":"He forgets him every single night","cover":"Every|morning",
-"caption":"He can't remember his name. Watch what he does remember.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#stopmotion #shortfilm #animation #storytime",
+{"tone":"tender","title":"He forgets him every single night","cover":"Every|morning",
+"caption":"He can't remember his name. Watch what he does remember.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime",
 "music":{"lead":"celesta","key":7,"bpm":70,"turn":6,"amb":"room"},
 "scenes":[
  {"set":"shelf","time":"day","weather":"clear","cast":{"frost":{"at":[1.1,-0.6]},"admiral":{"at":[-1.15,-0.75]}},"props":["card","die"]},

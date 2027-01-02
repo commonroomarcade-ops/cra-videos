@@ -1,38 +1,48 @@
 {
- "101": {
-  "id": "CRA-V101",
-  "title": "Don't let the toaster win",
-  "format": "Save Me a Seat",
-  "game": "Four in a row",
-  "solution": "column 5",
-  "solution_checked": true,
+ "201": {
+  "id": "CRA-V201",
+  "title": "The clock that won't let it be five",
+  "format": "Leave the Light On",
+  "place": "window",
+  "cast": [
+   "Tock",
+   "Pinky"
+  ],
   "day": "2027-01-04",
-  "state": "ready",
-  "render": {
-   "tries": 1,
-   "cost_usd": 0.319,
-   "minutes": 8.7,
-   "quality": 1
-  },
-  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-101/101.mp4",
-  "seconds": 29.0
+  "state": "scripted"
  },
- "102": {
-  "id": "CRA-V102",
-  "title": "Nobody has ever beaten this duck",
-  "format": "Save Me a Seat",
-  "game": "Follow the cup",
-  "solution": "cup 3",
-  "solution_checked": true,
+ "202": {
+  "id": "CRA-V202",
+  "title": "She thought she was half of something",
+  "format": "Leave the Light On",
+  "place": "gate",
+  "cast": [
+   "Mitten",
+   "Pinky",
+   "Madame Steam"
+  ],
   "day": "2027-01-04",
-  "state": "ready",
+  "state": "scripted"
+ },
+ "203": {
+  "id": "CRA-V203",
+  "title": "He forgets him every single night",
+  "format": "Leave the Light On",
+  "place": "shelf",
+  "cast": [
+   "Mr Frost",
+   "The Admiral",
+   "Pinky"
+  ],
+  "day": "2027-01-04",
   "render": {
-   "tries": 1,
-   "cost_usd": 0.321,
-   "minutes": 8.7,
-   "quality": 1
+   "tries": 2,
+   "cost_usd": 0.533,
+   "minutes": 6.3,
+   "quality": 2
   },
-  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-102/102.mp4",
-  "seconds": 29.9
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-203/203.mp4",
+  "seconds": 32.3,
+  "state": "ready"
  }
 }

@@ -12,31 +12,28 @@ One writer per file: registry.json is written by `sync`; checks.json, costs.json
 States: scripted > rendered > ready (passed the checks, file published) > scheduled > published (the service says so) > verified (link opened, or the platform itself reported views)."""
 import datetime as D,glob,json,os,statistics as S,sys,time,urllib.parse,urllib.request
 from zoneinfo import ZoneInfo
-UK=ZoneInfo("Europe/London"); START=D.date(2027,1,4); FIRST=101; AHEAD=3; QUEUE=10      # Buffer's free plan holds 10 waiting posts per channel
+UK=ZoneInfo("Europe/London"); FIRST=201; PER=5; AHEAD=2; QUEUE=10      # Buffer's free plan holds 10 waiting posts per channel
 PF=("tiktok","instagram","facebook","youtube"); NAMES={"tiktok":"TikTok","instagram":"Instagram","facebook":"Facebook","youtube":"YouTube"}
-SLOT={"youtube":("12:00","17:00","20:00"),"tiktok":("12:10","17:10","20:10"),"instagram":("12:25","17:25","20:25"),"facebook":("12:40","17:40","20:40")}
+SLOT={"youtube":("12:00","15:00","17:30","19:30","21:00"),"tiktok":("12:10","15:10","17:40","19:40","21:10"),"instagram":("12:25","15:25","17:55","19:55","21:25"),"facebook":("12:40","15:40","18:10","20:10","21:40")}
 CH={"tiktok":"6b338d00ff36e1dda226dd5f","instagram":"6b339bdeff36e1dda227ac70","facebook":"6b33f81cff36e1dda22e6757"}; YT="UCF-vS6oZHbCA4_LnSRCG6oQ"
 FILE="https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-{0}/{0}.mp4"
-GAME={"drop":"Four in a row","cups":"Follow the cup","spot":"Odd one out","doors":"Truth and lies doors","vault":"Crack the code","ttt":"Noughts and crosses","matches":"Move one match","memory":"What changed?","chess":"Mate in one"}
-CAST={"toaster":"Crumbs","duck":"The Admiral","clock":"Tock","cactus":"Prickle","kettle":"Madame Steam","snowman":"Mr Frost","king":"The Grey King"}
+PLACE={"window":"the window table","gate":"the garden wall","stove":"the stove","shelf":"the bookcase"}
+CAST={"pinky":"Pinky","tock":"Tock","crumbs":"Crumbs","admiral":"The Admiral","prickle":"Prickle","steam":"Madame Steam","frost":"Mr Frost","king":"The Grey King","mitten":"Mitten","pip":"Pip"}
 def rd(p,d=None): return json.load(open(p)) if os.path.exists(p) else ({} if d is None else d)
 def wr(p,x): open(p,"w").write(json.dumps(x,indent=1,ensure_ascii=False)+"\n")
 now=lambda: D.datetime.fromisoformat(os.environ["CRA_NOW"]) if "CRA_NOW" in os.environ else D.datetime.now(UK)
 EPS={p[-8:-5]:json.load(open(p)) for p in sorted(glob.glob("episodes/*.json"))}
-_h=rd("handover.json"); HAND=_h.get("dot_from"); DOT=_h.get("platforms",[]); PAUSED=bool(_h.get("paused")); LINKS=rd("links.json"); CHECKS=rd("checks.json"); COSTS=rd("costs.json",[])
-day=lambda n: START+D.timedelta((int(n)-FIRST)//3) if int(n)>=FIRST else D.date(2026,12,29)
+_h=rd("handover.json"); HAND=_h.get("dot_from"); DOT=_h.get("platforms",[]); PAUSED=bool(_h.get("paused")); START=D.date.fromisoformat(_h["start"]); YTB=_h.get("youtube_buffer_channel"); CH.update({"youtube":YTB} if YTB else {}); LINKS=rd("links.json"); CHECKS=rd("checks.json"); COSTS=rd("costs.json",[])
+day=lambda n: START+D.timedelta((int(n)-FIRST)//PER) if int(n)>=FIRST else D.date(2026,12,29)
 of=lambda d: [n for n in EPS if int(n)>=FIRST and day(n)==d]
-kind=lambda n: EPS[n].get("kind","drop")
+who=lambda n: list(dict.fromkeys(CAST[c] for q in EPS[n]["scenes"] for c in q["cast"]))
+kind=lambda n: EPS[n]["scenes"][0]["set"]
 line=lambda n: EPS[n]["caption"].split("\n")[0].strip()
 def when(s): return D.datetime.fromisoformat(s.replace("Z","+00:00")).astimezone(UK) if s else None
-def due(n,pf): h,m=SLOT[pf][(int(n)-FIRST)%3].split(":"); return D.datetime.combine(day(n),D.time(int(h),int(m)),UK)
-def answer(n):
-    e=EPS[n]; a=e["answer"]
-    return {"drop":"column","cups":"cup","doors":"door","spot":"number","memory":"number","ttt":"square"}[kind(n)]+f" {a+1}" if isinstance(a,int) else str(a)
+def due(n,pf): h,m=SLOT[pf][(int(n)-FIRST)%PER].split(":"); return D.datetime.combine(day(n),D.time(int(h),int(m)),UK)
 def caption(n,pf):
-    g=LINKS["games"].get(kind(n)); c=EPS[n]["caption"]; old="Play at commonroomarcade.com"
-    new=(f"Play {g[0]}: {g[1]}" if g else f"Play more games: {LINKS['browse']}") if pf=="facebook" else f"Play {g[0]} at commonroomarcade.com" if g else old
-    return c.replace(old,new)
+    c=EPS[n]["caption"]; return c.replace("commonroomarcade.com",LINKS["home"]) if pf=="facebook" else c
+def cover_ms(n): return EPS[n].get("cover_ms",1400)      # the moment shown as the still picture where only a frame can be chosen
 def owner(n,k): return "dot" if HAND and k in DOT and str(day(n))>=HAND else "claude"      # exactly one publisher per video on each platform
 def walk(x):
     if isinstance(x,dict):
@@ -84,7 +81,7 @@ def sync(files,r):
                 if i in byyt and v is not None: s=d.get("statistics") or d; stats(byyt[i],"youtube",{"views":int(v),"likes":int(s.get("likeCount",s.get("likes",0)) or 0),"comments":int(s.get("commentCount",s.get("comments",0)) or 0)},now().astimezone(D.timezone.utc).isoformat(timespec="seconds"))
     for n in EPS:
         e=r.setdefault(n,{}); c=CHECKS.get(n,{}); done=[x for x in COSTS if x["ep"]==n]; good=[x for x in done if not x.get("failed")]
-        e.update(id=f"CRA-V{n}",title=EPS[n]["title"],format="Save Me a Seat",game=GAME[kind(n)],solution=answer(n),solution_checked=n>="003",day=str(day(n)))
+        e.update(id=f"CRA-V{n}",title=EPS[n]["title"],format="Leave the Light On",place=kind(n),cast=who(n),day=str(day(n)))
         if done: e["render"]={"tries":len(done),"cost_usd":round(sum(x["cost"] for x in done),3),"minutes":(good or done)[-1]["mins"],"quality":(good or done)[-1]["q"]}
         if c.get("file"): e["file"]=FILE.format(n)
         if c.get("secs"): e["seconds"]=c["secs"]
@@ -111,16 +108,16 @@ def plan(d,r):
                 if owner(n,k)=="dot": continue
                 p=r[n].get("posts",{}).get(k)
                 if p and p["state"]!="failed": last[k]=when(p.get("due")) or due(n,k); continue
-                if k=="youtube" and i: continue      # vidIQ allows 3 uploads a day, so YouTube is always done on the day
-                if k!="youtube" and waiting[k]>=QUEUE-1: hold.append(f"{n} on {NAMES[k]} waits for tomorrow: queue full"); continue
+                if k=="youtube" and not YTB and (i or sum(a["platform"]=="youtube" for a in out)>=3): hold.append(f"{n} on YouTube: vidIQ allows 3 a day and only on the day") if not i else None; continue
+                if k in CH and waiting[k]>=QUEUE: hold.append(f"{n} on {NAMES[k]} waits for tomorrow: queue full"); continue
                 t=due(n,k)
                 t=max(t,now()+D.timedelta(minutes=20))      # running late: spread out what is left
                 if k in last and t-last[k]<D.timedelta(minutes=90): t=last[k]+D.timedelta(minutes=90)
                 if t.date()!=x or (t.hour,t.minute)>(23,30): hold.append(f"{n} on {NAMES[k]}: too late for {x}"); continue
                 last[k]=t
                 a={"episode":n,"platform":k,"at":t.isoformat(timespec="minutes"),"title":EPS[n]["title"],"text":caption(n,k),"video":FILE.format(n)}
-                if k=="youtube": a.update(account=YT,privacyStatus="public",categoryId="20",containsSyntheticMedia=True)
-                else: a.update(channelId=CH[k],mode="customScheduled",schedulingType="automatic",metadata={"tiktok":{"tiktok":{"isAiGenerated":True,"isBrandOrganic":True}},"instagram":{"instagram":{"type":"reel","shouldShareToFeed":True,"isAiGenerated":True}},"facebook":{"facebook":{"type":"reel"}}}[k])
+                if k=="youtube" and not YTB: a.update(account=YT,privacyStatus="public",categoryId="1",containsSyntheticMedia=True)
+                else: a.update(channelId=CH[k],mode="customScheduled",schedulingType="automatic",thumbnailOffset=cover_ms(n),metadata={"youtube":{"youtube":{"type":"short","title":EPS[n]["title"],"categoryId":"1","privacy":"public","madeForKids":False,"isAiGenerated":True}},"tiktok":{"tiktok":{"isAiGenerated":True,"isBrandOrganic":True}},"instagram":{"instagram":{"type":"reel","shouldShareToFeed":True,"isAiGenerated":True}},"facebook":{"facebook":{"type":"reel"}}}[k])
                 out.append(a); waiting[k]+=1
     print(json.dumps(out,indent=1,ensure_ascii=False)); print("\n".join("NOTE "+h for h in hold))
     if not hold and not out: print("NOTE everything is already scheduled")
@@ -133,7 +130,7 @@ def money(d):
     m=[x for x in COSTS if x["day"].startswith(d.isoformat()[:7])]; return sum(x["cost"] for x in m),len(m)
 def report(d,r):
     m=[(n,k) for n in of(d) for k in PF if state(n,k,r[n].get("posts",{}).get(k)) not in("published","verified")]
-    print(f"**{'All 3 videos went out on all 4 platforms' if not m else str(len(m))+' posts are missing: '+', '.join(f'{n} {NAMES[k]}' for n,k in m)}** ({d:%-d %B})\n\n| Video | "+" | ".join(NAMES[k] for k in PF)+" | Render | Cost |\n|---|"+"---|"*6)
+    print(f"**{f'All {len(of(d))} videos went out on all 4 platforms' if not m else str(len(m))+' posts are missing: '+', '.join(f'{n} {NAMES[k]}' for n,k in m)}** ({d:%-d %B})\n\n| Video | "+" | ".join(NAMES[k] for k in PF)+" | Render | Cost |\n|---|"+"---|"*6)
     for n in of(d) or [q for q in r if day(q)==d]:
         c=[]
         for k in PF:
@@ -152,7 +149,7 @@ def insights(r):
             s=p.get("early") or p.get("stats")
             if s and s.get("views",0)>=20: rows.append((k,n,s))
     print("Views 36 to 72 hours after posting where available, compared with the usual video on the same platform.")
-    for label,key in (("game",lambda n:GAME[kind(n)]),("rival",lambda n:CAST.get(EPS[n].get("look",{}).get("foe"),"Crumbs")),("time slot",lambda n:("midday","5pm","8pm")[(int(n)-FIRST)%3] if n>="005" else None),("experiment",lambda n:(EPS[n].get("exp") or {}).get("arm") and f"{EPS[n]['exp']['name']}: {EPS[n]['exp']['arm']}")):
+    for label,key in (("lead",lambda n:who(n)[0]),("place",kind),("tone",lambda n:EPS[n].get("tone")),("time slot",lambda n:SLOT["youtube"][(int(n)-FIRST)%PER]),("experiment",lambda n:(EPS[n].get("exp") or {}).get("arm") and f"{EPS[n]['exp']['name']}: {EPS[n]['exp']['arm']}")):
         g={}
         for k,n,s in rows:
             med=S.median(x["views"] for q,_,x in rows if q==k); w=[x["watch"] for q,_,x in rows if q==k and x.get("watch")]
@@ -181,11 +178,10 @@ def feed(r):
     t=now().date(); it=[]
     for n in EPS:
         if not t-D.timedelta(2)<=day(n)<=t+D.timedelta(7) or int(n)<FIRST: continue
-        L=EPS[n]["look"]; ps=r.get(n,{}).get("posts",{})
-        it.append({"id":f"CRA-V{n}","date":str(day(n)),"title":EPS[n]["title"],"teaser":line(n),"game":GAME[kind(n)],"characters":["Pinky",CAST[L["foe"]]],"setting":L["theme"],"video":r.get(n,{}).get("state","scripted"),
+        ps=r.get(n,{}).get("posts",{})
+        it.append({"id":f"CRA-V{n}","date":str(day(n)),"title":EPS[n]["title"],"teaser":line(n),"characters":who(n),"setting":PLACE.get(kind(n),kind(n)),"video":r.get(n,{}).get("state","scripted"),
           "posts":{k:{"time":(when((ps.get(k) or {}).get("due")) or due(n,k)).strftime("%H:%M"),"state":state(n,k,ps.get(k)) or "planned",**({"url":ps[k]["url"]} if (ps.get(k) or {}).get("url") and state(n,k,ps[k])!="scheduled" else {})} for k in PF}})
-    wr("calendar.json",{"about":"Common Room Arcade video calendar. Read only. Times are UK time.","for":"Dot and anyone else planning CRA posts","rules":["Videos hold 12:00 to 13:00, 17:00 to 18:00 and 20:00 to 21:00. Please post supplementary content outside those hours.","Don't use the same kind of puzzle as a video on the same day (see avoid).","Never post a video's answer or a later chapter's story before that video is out.","Dot owns carousels, stories and community posts. This repository only ever posts the videos below."],"free_times":["07:00-11:00","14:00-16:00","21:30-23:00"],
-      "avoid":{str(d):sorted(GAME[kind(n)] for n in of(d)) for d in (t+D.timedelta(i) for i in range(8)) if of(d)},"videos":it})
+    wr("calendar.json",{"about":"Common Room Arcade video calendar. Read only. Times are UK time.","for":"Dot and anyone else planning CRA posts","rules":["These five videos are the only CRA posts each day. Nothing else is posted on any platform.","Never give away a later video or the ending of the story."],"videos":it})
     pub=[]
     for n in EPS:
         if int(n)<FIRST or day(n)<t or not CHECKS.get(n,{}).get("file") or not CHECKS[n].get("ok"): continue
@@ -195,15 +191,15 @@ def feed(r):
           **({"handled_by_claude":[k for k in PF if k not in mine]} if mine else {}),
           "posts":{k:{"at":(when((ps.get(k) or {}).get("due")) or due(n,k)).isoformat(timespec="minutes"),"state":state(n,k,ps.get(k)) or "to do","text":caption(n,k)} for k in show}})
     wr("publish.json",{"about":"Finished Common Room Arcade videos, ready to publish. Read only. Made automatically.","updated":now().isoformat(timespec="minutes"),"paused":PAUSED,"dot_from":HAND,"dot_platforms":DOT,
-      "rules":["Only publish a video where publisher is dot, and only on the platforms listed under its posts. Leave platforms in handled_by_claude alone.","Publish each id once per platform. Check the live account for the same caption first.","Use the video, cover, title, text and time as given. The same three videos go on every platform every day.","If paused is true, publish nothing."],
-      "settings":{"youtube":"Short, public, category 20 (Gaming), altered or synthetic content: yes, channel @playcommonarcade","tiktok":"AI-generated content: on, disclose your own brand: on","instagram":"Reel, share to feed: on, AI label: on","facebook":"Reel, on the Common Room Arcade Page"},"videos":pub})
+      "rules":["Only publish a video where publisher is dot, and only on the platforms listed under its posts. Leave platforms in handled_by_claude alone.","Publish each id once per platform. Check the live account for the same caption first.","Use the video, cover, title, text and time as given. The same five videos go on every platform every day.","Post nothing else: no carousels, stories, 2D shorts or extra videos.","If paused is true, publish nothing."],
+      "settings":{"youtube":"Short, public, category 1 (Film and Animation), not made for kids, altered or synthetic content: yes, channel @playcommonarcade","tiktok":"AI-generated content: on, disclose your own brand: on","instagram":"Reel, share to feed: on, AI label: on","facebook":"Reel, on the Common Room Arcade Page"},"videos":pub})
     o=["# Video calendar","","Made automatically from the registry. Times are UK time. For machines: [calendar.json](calendar.json).",""]
     for d in sorted({x["date"] for x in it}): 
-        o+=[f"## {D.date.fromisoformat(d):%A %-d %B}","","| Video | Game | With | "+" | ".join(NAMES[k] for k in PF)+" |","|---|---|---|"+"---|"*4]
+        o+=[f"## {D.date.fromisoformat(d):%A %-d %B}","","| Video | Place | With | "+" | ".join(NAMES[k] for k in PF)+" |","|---|---|---|"+"---|"*4]
         for x in it:
-            if x["date"]==d: o.append(f"| {x['title']} | {x['game']} | {x['characters'][1]} | "+" | ".join(f"[{q['time']} {q['state']}]({q['url']})" if q.get("url") else f"{q['time']} {q['state']}" for q in x["posts"].values())+" |")
+            if x["date"]==d: o.append(f"| {x['title']} | {x['setting']} | {', '.join(x['characters'])} | "+" | ".join(f"[{q['time']} {q['state']}]({q['url']})" if q.get("url") else f"{q['time']} {q['state']}" for q in x["posts"].values())+" |")
         o.append("")
-    o+=["Post other content between 07:00 and 11:00, 14:00 and 16:00, or after 21:30, with a different kind of puzzle from that day's videos."]; open("CALENDAR.md","w").write("\n".join(o)+"\n")
+    o+=["Nothing else is posted on any CRA page."]; open("CALENDAR.md","w").write("\n".join(o)+"\n")
 if __name__=="__main__":
     c,a=(sys.argv+["help"])[1],sys.argv[2:]; r=rd("registry.json"); d=lambda x: D.date.fromisoformat(a[0]) if a else x
     if c=="sync": sync(a,r)

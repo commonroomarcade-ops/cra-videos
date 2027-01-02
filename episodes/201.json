@@ -1,5 +1,5 @@
-{"title":"The clock that won't let it be five","cover":"Four minutes|to five",
-"caption":"He said he'd be home at five.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#stopmotion #shortfilm #animation #storytime",
+{"tone":"tender","title":"The clock that won't let it be five","cover":"Four minutes|to five",
+"caption":"He said he'd be home at five.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime",
 "music":{"lead":"piano","key":2,"bpm":66,"turn":5,"amb":"rain"},
 "scenes":[
  {"set":"window","time":"night","weather":"rain","cast":{"tock":{"at":[0.95,-1.5]},"pinky":{"at":[-3.4,-1.2],"turn":70}},"lamp":1,"props":["lamp","board","books"],"clock":"4:56"},
