@@ -335,11 +335,11 @@
  "309": {
   "ok": true,
   "secs": 25.7,
-  "mb": 9.2,
+  "mb": 9.0,
   "db": -17.7,
-  "cover_ms": 10854,
+  "cover_ms": 9567,
   "file": true,
-  "render": 57
+  "render": 60
  },
  "310": {
   "ok": true,
