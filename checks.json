@@ -267,7 +267,11 @@
   "db": -18.2,
   "cover_ms": 8438,
   "file": true,
-  "render": 50
+  "render": 50,
+  "double": [
+   50,
+   49
+  ]
  },
  "302": {
   "ok": true,
@@ -294,7 +298,11 @@
   "db": -17.9,
   "cover_ms": 10729,
   "file": true,
-  "render": 52
+  "render": 52,
+  "double": [
+   52,
+   53
+  ]
  },
  "305": {
   "ok": true,
@@ -312,7 +320,11 @@
   "db": -18.6,
   "cover_ms": 7604,
   "file": true,
-  "render": 54
+  "render": 54,
+  "double": [
+   54,
+   59
+  ]
  },
  "307": {
   "ok": true,
@@ -339,7 +351,11 @@
   "db": -17.7,
   "cover_ms": 9567,
   "file": true,
-  "render": 60
+  "render": 60,
+  "double": [
+   60,
+   58
+  ]
  },
  "310": {
   "ok": true,
