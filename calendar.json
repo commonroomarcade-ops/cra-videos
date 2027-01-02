@@ -65,6 +65,246 @@
      "state": "planned"
     }
    }
+  },
+  {
+   "id": "CRA-V303",
+   "date": "2027-01-04",
+   "title": "The king who has never won a single game",
+   "teaser": "The king has never won a game. Can you beat him too? Comment the column.",
+   "characters": [
+    "The Grey King",
+    "Pinky"
+   ],
+   "setting": "the window table",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:55",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "18:10",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:30",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V304",
+   "date": "2027-01-04",
+   "title": "She lost one button. Keep your eye on it.",
+   "teaser": "Keep your eye on the button. Which cup is it under? Comment 1, 2 or 3.",
+   "characters": [
+    "Madame Steam",
+    "Mitten"
+   ],
+   "setting": "the stove",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "19:40",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "19:55",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "20:10",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "19:30",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V305",
+   "date": "2027-01-04",
+   "title": "How much is the duck?",
+   "teaser": "Work out the price of the duck. Comment the number.",
+   "characters": [
+    "Crumbs",
+    "The Admiral"
+   ],
+   "setting": "the bookcase",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "21:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "21:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "21:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "21:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V306",
+   "date": "2027-01-05",
+   "title": "Nobody ever sits next to a cactus",
+   "teaser": "One move wins it. Comment the square, 1 to 9.",
+   "characters": [
+    "Prickle",
+    "Mitten"
+   ],
+   "setting": "the garden wall",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "12:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "12:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "12:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "12:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V307",
+   "date": "2027-01-05",
+   "title": "His cousins are trying to tell him something",
+   "teaser": "Four clocks, one pattern. What time comes next? Comment A, B or C.",
+   "characters": [
+    "Tock",
+    "Mr Frost"
+   ],
+   "setting": "the window table",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "15:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "15:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "15:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "15:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V308",
+   "date": "2027-01-05",
+   "title": "Who ate the missing domino?",
+   "teaser": "Which domino fits the gap? Comment A, B or C.",
+   "characters": [
+    "Crumbs",
+    "Madame Steam"
+   ],
+   "setting": "the stove",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:55",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "18:10",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:30",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V309",
+   "date": "2027-01-05",
+   "title": "One thing changed. He can't remember what.",
+   "teaser": "Nine things. One of them changes. Comment the number.",
+   "characters": [
+    "Mr Frost",
+    "The Admiral"
+   ],
+   "setting": "the bookcase",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "19:40",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "19:55",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "20:10",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "19:30",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V310",
+   "date": "2027-01-05",
+   "title": "She's been one move from winning for years",
+   "teaser": "The pink knight moves and wins at once. Comment A, B or C.",
+   "characters": [
+    "Pinky",
+    "The Grey King"
+   ],
+   "setting": "the window table",
+   "video": "scripted",
+   "posts": {
+    "tiktok": {
+     "time": "21:10",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "21:25",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "21:40",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "21:00",
+     "state": "planned"
+    }
+   }
   }
  ]
 }
