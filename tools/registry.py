@@ -35,7 +35,12 @@ def caption(n,pf):
     c=EPS[n]["caption"]; return c.replace("commonroomarcade.com",LINKS["home"]) if pf=="facebook" else c
 def cover_ms(n): return EPS[n].get("cover_ms") or CHECKS.get(n,{}).get("cover_ms",1400)      # the moment shown as the still picture where only a frame can be chosen
 def owner(n,k): return "dot" if HAND and k in DOT and str(day(n))>=HAND else "claude"      # exactly one publisher per video on each platform
-def wanted(n,k): return k!="youtube" or bool(YTB) or (int(n)-FIRST)%PER in(0,2,3)      # until YouTube is in Buffer, vidIQ posts three of the five
+def wanted(n,k): return k!="youtube" or bool(YTB) or day(n)==START or (int(n)-FIRST)%PER in(0,2,3)      # vidIQ allows three uploads a day, so two of them carry two films each
+def double(n):
+    """The film that shares a Short with this one on YouTube, if there is one."""
+    m=str(int(n)+1); return m if not YTB and day(n)>START and (int(n)-FIRST)%PER in(0,3) and m in EPS else None
+def yt_text(n): m=double(n); return caption(n,"youtube") if not m else f"Puzzle 1: {line(n)}\n\nPuzzle 2: {line(m)}\n\nPlay more puzzles: commonroomarcade.com\n\n#puzzle #brainteaser #animation #shorts"
+def yt_title(n): m=double(n); return EPS[n]["title"] if not m else ("Can you solve both? "+EPS[n]["title"])[:100]
 def walk(x):
     if isinstance(x,dict):
         yield x
@@ -47,7 +52,7 @@ def walk(x):
         except ValueError: pass
 def posts(r,n): return r.setdefault(n,{}).setdefault("posts",{})
 def sync(files,r):
-    byline={line(n):n for n in EPS}; byid={p.get("post_id"):(n,k) for n,e in r.items() for k,p in e.get("posts",{}).items()}; byyt={p["url"][-11:]:n for n,e in r.items() for k,p in e.get("posts",{}).items() if k=="youtube" and p.get("url")}
+    byline={**{line(n):n for n in EPS},**{"Puzzle 1: "+line(n):n for n in EPS}}; byid={p.get("post_id"):(n,k) for n,e in r.items() for k,p in e.get("posts",{}).items()}; byyt={p["url"][-11:]:n for n,e in r.items() for k,p in e.get("posts",{}).items() if k=="youtube" and p.get("url")}
     seen=set(); odd=[]
     def put(n,k,pid,**f):
         p=posts(r,n).get(k)
@@ -123,6 +128,9 @@ def plan(d,r):
                 if t.date()!=x or (t.hour,t.minute)>(23,30): hold.append(f"{n} on {NAMES[k]}: too late for {x}"); continue
                 last[k]=t
                 a={"episode":n,"platform":k,"at":t.isoformat(timespec="minutes"),"title":EPS[n]["title"],"text":caption(n,k),"video":FILE.format(n)}
+                if k=="youtube" and double(n):
+                    if not CHECKS.get(n,{}).get("double"): hold.append(f"{n} on YouTube: the double with {double(n)} isn't made yet"); continue
+                    a.update(title=yt_title(n),text=yt_text(n),video=FILE.format(n).replace(f"/{n}.mp4",f"/{n}-{double(n)}.mp4"))
                 if k=="youtube" and not YTB: a.update(account=YT,privacyStatus="public",categoryId="1",containsSyntheticMedia=True)
                 else: a.update(channelId=CH[k],mode="customScheduled",schedulingType="automatic",thumbnailOffset=cover_ms(n),metadata={"youtube":{"youtube":{"type":"short","title":EPS[n]["title"],"categoryId":"1","privacy":"public","madeForKids":False,"isAiGenerated":True}},"tiktok":{"tiktok":{"isAiGenerated":True,"isBrandOrganic":True}},"instagram":{"instagram":{"type":"reel","shouldShareToFeed":True,"isAiGenerated":True}},"facebook":{"facebook":{"type":"reel"}}}[k])
                 out.append(a); waiting[k]+=1
@@ -141,7 +149,7 @@ def report(d,r):
     for n in of(d) or [q for q in r if day(q)==d]:
         c=[]
         for k in PF:
-            p=r[n].get("posts",{}).get(k) or {}; s=p.get("stats"); c.append((f"[{s['views']} views, {s['likes']} likes, {s['comments']} comments]" if s else "[not in yet]")+f"({p['url']})" if p.get("url") else (f"{s['views']} views" if s else state(n,k,p) or ("missing" if wanted(n,k) else "-")))
+            p=r[n].get("posts",{}).get(k) or {}; s=p.get("stats"); c.append((f"[{s['views']} views, {s['likes']} likes, {s['comments']} comments]" if s else "[not in yet]")+f"({p['url']})" if p.get("url") else (f"{s['views']} views" if s else state(n,k,p) or ("missing" if wanted(n,k) else "with the film above")))
         x=r[n].get("render",{}); print(f"| {r[n]['title']} | "+" | ".join(c)+f" | {x.get('minutes','?')} min | ${x.get('cost_usd',0):.2f} |")
     T={k:sum((e.get("posts",{}).get(k,{}).get("stats") or {}).get("views",0) for e in r.values()) for k in PF}; best=max(r,key=lambda n:sum((p.get("stats") or {}).get("views",0) for p in r[n].get("posts",{}).values()))
     print(f"\nTotal views so far: {sum(T.values())} ("+", ".join(f"{NAMES[k]} {v}" for k,v in T.items())+f"). Best video: {r[best]['title']}.")
@@ -187,7 +195,7 @@ def feed(r):
         if not t-D.timedelta(2)<=day(n)<=t+D.timedelta(7) or int(n)<FIRST: continue
         ps=r.get(n,{}).get("posts",{})
         it.append({"id":f"CRA-V{n}","date":str(day(n)),"title":EPS[n]["title"],"teaser":line(n),"characters":who(n),"setting":PLACE.get(kind(n),kind(n)),"video":r.get(n,{}).get("state","scripted"),
-          "posts":{k:{"time":(when((ps.get(k) or {}).get("due")) or due(n,k)).strftime("%H:%M"),"state":state(n,k,ps.get(k)) or "planned",**({"url":ps[k]["url"]} if (ps.get(k) or {}).get("url") and state(n,k,ps[k])!="scheduled" else {})} for k in PF}})
+          "posts":{k:{"time":(when((ps.get(k) or {}).get("due")) or due(n,k)).strftime("%H:%M"),"state":state(n,k,ps.get(k)) or "planned",**({"url":ps[k]["url"]} if (ps.get(k) or {}).get("url") and state(n,k,ps[k])!="scheduled" else {})} for k in PF if wanted(n,k)}})
     wr("calendar.json",{"about":"Common Room Arcade video calendar. Read only. Times are UK time.","for":"Dot and anyone else planning CRA posts","rules":["These five videos are the only CRA posts each day. Nothing else is posted on any platform.","Never give away a later video or the ending of the story."],"videos":it})
     pub=[]
     for n in EPS:
@@ -204,7 +212,7 @@ def feed(r):
     for d in sorted({x["date"] for x in it}): 
         o+=[f"## {D.date.fromisoformat(d):%A %-d %B}","","| Video | Place | With | "+" | ".join(NAMES[k] for k in PF)+" |","|---|---|---|"+"---|"*4]
         for x in it:
-            if x["date"]==d: o.append(f"| {x['title']} | {x['setting']} | {', '.join(x['characters'])} | "+" | ".join(f"[{q['time']} {q['state']}]({q['url']})" if q.get("url") else f"{q['time']} {q['state']}" for q in x["posts"].values())+" |")
+            if x["date"]==d: o.append(f"| {x['title']} | {x['setting']} | {', '.join(x['characters'])} | "+" | ".join("with the film above" if not q else f"[{q['time']} {q['state']}]({q['url']})" if q.get("url") else f"{q['time']} {q['state']}" for q in (x["posts"].get(k) for k in PF))+" |")
         o.append("")
     o+=["Nothing else is posted on any CRA page."]; open("CALENDAR.md","w").write("\n".join(o)+"\n")
 if __name__=="__main__":

@@ -1,16 +1,326 @@
-{"title":"The clock forgot one word. Can you find it?","tone":"tender","cover":"Unscramble|the word","cover_shot": 0,
-"caption":"What do you leave on for someone who's late? Comment the word.\n\nPlay more puzzles: commonroomarcade.com\n\n#puzzle #wordgame #brainteaser #animation",
-"ask":"Comment the word",
-"music":{"lead":"glock","key":5,"bpm":96},
-"puzzle":{"kind":"tiles","show":"TGHIL","answer":"LIGHT"},
-"scenes":[{"set":"window","time":"dusk","weather":"clear","cast":{"tock":{"at":[1.25,-0.9]},"pinky":{"at":[-1.2,-0.8],"turn":62}},"lamp":1,"props":["lamp","books"],"puzzle":[0,-2.7,0]}],
-"shots":[
- {"cam":"close:tock","ang":-6,"move":"in","pre":0.1,"post":0.15,"lines":[["tock","I've forgotten a word. It's on the tip of my tick."]],"acts":[["tock","mood",0,"worried"],["tock","look",0,0.5],["tock","look",1.6,-0.5],["tock","hop",0.1,1]]},
- {"cam":"puzzle","move":"in","pre":0.1,"post":0.2,"lines":[["pinky","Five letters. You leave it on for somebody who's late."]],"acts":[["pinky","mood",0,"happy"],["tock","look",0,-0.6]]},
- {"cam":"puzzle","move":"in","count":4,"pre":0,"post":0,"min":4.3,"lines":[],"acts":[["tock","mood",0,"worried"],["tock","pitch",0.3,9,0.6],["tock","roll",1.6,7,0.5],["tock","roll",2.8,-6,0.5],["pinky","nod",2.2,1]]},
- {"cam":"puzzle","move":"out","reveal":true,"pre":0.75,"post":0.5,"lines":[["tock","Light!"]],"acts":[["tock","mood",0.7,"beam"],["tock","hop",0.75,1],["pinky","mood",0.7,"beam"],["pinky","hop",0.9,1]]},
- {"cam":"close:tock","ang":8,"move":"in","pre":0.25,"post":0.35,"lines":[["tock","I leave it on every single night."]],"acts":[["tock","mood",0,"soft"],["tock","look",0,-0.5]]},
- {"cam":"close:pinky","move":"in","pre":0.15,"post":0.3,"lines":[["pinky","Who for?"]],"acts":[["pinky","mood",0,"soft"]]},
- {"cam":"close:tock","ang":-4,"move":"in","pre":0.45,"post":0.7,"lines":[["tock","Whoever needs it."]],"acts":[["tock","mood",0,"soft"],["tock","look",0,0],["tock","mood",1.5,"happy"]]},
- {"cam":"wide","move":"out","end":true,"pre":0.9,"post":1.0,"lines":[["pinky","Come and play. Common Room Arcade dot com."]],"acts":[["pinky","bulb",0.35,1],["tock","mood",0.4,"beam"],["pinky","mood",0,"happy"],["tock","hop",0.5,1],["tock","mood",1.6,"happy"]]}
-]}
+{
+ "title": "The clock forgot one word. Can you find it?",
+ "tone": "tender",
+ "cover": "Unscramble|the word",
+ "cover_shot": 0,
+ "caption": "What do you leave on for someone who's late? Comment the word.\n\nPlay more puzzles: commonroomarcade.com\n\n#puzzle #wordgame #brainteaser #animation",
+ "ask": "Comment the word",
+ "music": {
+  "lead": "glock",
+  "key": 5,
+  "bpm": 96
+ },
+ "puzzle": {
+  "kind": "tiles",
+  "show": "TGHIL",
+  "answer": "LIGHT"
+ },
+ "scenes": [
+  {
+   "set": "window",
+   "time": "dusk",
+   "weather": "clear",
+   "cast": {
+    "tock": {
+     "at": [
+      1.25,
+      -0.9
+     ]
+    },
+    "pinky": {
+     "at": [
+      -1.2,
+      -0.8
+     ],
+     "turn": 62
+    }
+   },
+   "lamp": 1,
+   "props": [
+    "lamp",
+    "books"
+   ],
+   "puzzle": [
+    0,
+    -2.7,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close:tock",
+   "ang": -6,
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.15,
+   "lines": [
+    [
+     "tock",
+     "I've forgotten a word. It's on the tip of my tick."
+    ]
+   ],
+   "acts": [
+    [
+     "tock",
+     "mood",
+     0,
+     "worried"
+    ],
+    [
+     "tock",
+     "look",
+     0,
+     0.5
+    ],
+    [
+     "tock",
+     "look",
+     1.6,
+     -0.5
+    ],
+    [
+     "tock",
+     "hop",
+     0.1,
+     1
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "pre": 0.1,
+   "post": 0.2,
+   "lines": [
+    [
+     "pinky",
+     "Five letters. You leave it on for somebody who's late."
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "mood",
+     0,
+     "happy"
+    ],
+    [
+     "tock",
+     "look",
+     0,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "in",
+   "count": 4,
+   "pre": 0,
+   "post": 0,
+   "min": 4.3,
+   "lines": [],
+   "acts": [
+    [
+     "tock",
+     "mood",
+     0,
+     "worried"
+    ],
+    [
+     "tock",
+     "pitch",
+     0.3,
+     9,
+     0.6
+    ],
+    [
+     "tock",
+     "roll",
+     1.6,
+     7,
+     0.5
+    ],
+    [
+     "tock",
+     "roll",
+     2.8,
+     -6,
+     0.5
+    ],
+    [
+     "pinky",
+     "nod",
+     2.2,
+     1
+    ]
+   ]
+  },
+  {
+   "cam": "puzzle",
+   "move": "out",
+   "reveal": true,
+   "pre": 0.75,
+   "post": 0.5,
+   "lines": [
+    [
+     "tock",
+     "Light!"
+    ]
+   ],
+   "acts": [
+    [
+     "tock",
+     "mood",
+     0.7,
+     "beam"
+    ],
+    [
+     "tock",
+     "hop",
+     0.75,
+     1
+    ],
+    [
+     "pinky",
+     "mood",
+     0.7,
+     "beam"
+    ],
+    [
+     "pinky",
+     "hop",
+     0.9,
+     1
+    ]
+   ]
+  },
+  {
+   "cam": "close:tock",
+   "ang": 8,
+   "move": "in",
+   "pre": 0.25,
+   "post": 0.35,
+   "lines": [
+    [
+     "tock",
+     "I leave it on every single night."
+    ]
+   ],
+   "acts": [
+    [
+     "tock",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "tock",
+     "look",
+     0,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "cam": "close:pinky",
+   "move": "in",
+   "pre": 0.15,
+   "post": 0.3,
+   "lines": [
+    [
+     "pinky",
+     "Who for?"
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "mood",
+     0,
+     "soft"
+    ]
+   ]
+  },
+  {
+   "cam": "close:tock",
+   "ang": -4,
+   "move": "in",
+   "pre": 0.45,
+   "post": 0.7,
+   "lines": [
+    [
+     "tock",
+     "Whoever needs it."
+    ]
+   ],
+   "acts": [
+    [
+     "tock",
+     "mood",
+     0,
+     "soft"
+    ],
+    [
+     "tock",
+     "look",
+     0,
+     0
+    ],
+    [
+     "tock",
+     "mood",
+     1.5,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "move": "out",
+   "end": true,
+   "pre": 0.9,
+   "post": 1.0,
+   "lines": [
+    [
+     "pinky",
+     "Come and play. Common Room Arcade dot com."
+    ]
+   ],
+   "acts": [
+    [
+     "pinky",
+     "bulb",
+     0.35,
+     1
+    ],
+    [
+     "tock",
+     "mood",
+     0.4,
+     "beam"
+    ],
+    [
+     "pinky",
+     "mood",
+     0,
+     "happy"
+    ],
+    [
+     "tock",
+     "hop",
+     0.5,
+     1
+    ],
+    [
+     "tock",
+     "mood",
+     1.6,
+     "happy"
+    ]
+   ]
+  }
+ ],
+ "end_at": 18.4167
+}

@@ -61,6 +61,17 @@ def make(name:str,quality:int=None):
     (OUT/"state.json").write_text(json.dumps(st)); vol.commit(); print("COST",x,flush=True)
     if why: raise RuntimeError(f"{name} failed: {why}")
     return x
+@app.function(image=edit_image,cpu=4,memory=4096,timeout=900,volumes={"/out":vol})
+def join():
+    """YouTube takes three uploads a day for five films, so the 1st and 2nd of each day, and the 4th and 5th, are also made into one Short."""
+    fresh(); vol.reload(); log={x["ep"]:x for x in load()["log"] if x.get("qa")}; made=[]
+    for p in sorted(OUT.glob("[0-9][0-9][0-9].mp4")):
+        n=int(p.stem)
+        if n<FIRST or (n-FIRST)%PER_DAY not in(0,3): continue
+        b=OUT/f"{n+1}.mp4"; o=OUT/f"{n}-{n+1}.mp4"
+        if not b.exists() or(o.exists() and o.stat().st_mtime>max(p.stat().st_mtime,b.stat().st_mtime)): continue
+        cut=log[str(n)]["qa"].get("end_at") or json.load(open(f"/app/episodes/{n}.json")).get("end_at"); sh("python","pipeline/join.py",str(p),str(cut),str(b),f"{W}/j.mp4"); subprocess.run(["cp",f"{W}/j.mp4",str(o)],check=True); made.append(o.stem)
+    vol.commit(); print("joined",made,flush=True); return made
 def pick(st,names,have,day,extra=0):
     """Which episodes to render now. Nothing if today's are done or the month's credit is nearly used."""
     done={x["ep"] for x in st["log"] if x.get("day")==day and not x.get("failed")}
@@ -80,4 +91,4 @@ def run_all(todo,render,wait=60):
 def daily(extra:int=0):
     names=[p.stem for p in sorted(pathlib.Path("/app/episodes").glob("*.json"))]; vol.reload(); st=load()
     todo=pick(st,names,{p.stem for p in OUT.glob("[0-9][0-9][0-9].mp4")},time.strftime("%Y-%m-%d"),extra)
-    print("to render:",todo or "nothing","| spent this month",round(spent(st,time.strftime("%Y-%m")),2),flush=True); print(run_all(todo,make.remote),flush=True)
+    print("to render:",todo or "nothing","| spent this month",round(spent(st,time.strftime("%Y-%m")),2),flush=True); print(run_all(todo,make.remote),flush=True); print(join.remote(),flush=True)

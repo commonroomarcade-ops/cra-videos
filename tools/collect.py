@@ -19,4 +19,9 @@ for n,(i,x) in sorted(last.items()):
     r=run("gh","release","upload",f"ep-{n}",*files,"--clobber") if there else run("gh","release","create",f"ep-{n}",*files,"--title",f"Episode {n}","--notes","")
     if r.returncode: print("release failed",n,r.stderr[-200:]); continue
     c.pop("problem",None); c.update({**x.get("qa",{"ok":c.get("ok",True)}),"file":True,"render":i}); print("published",n)
+ls=run("modal","volume","ls","cra-out","--json"); have=[q.get("Filename") or q.get("filename") or "" for q in json.loads(ls.stdout or "[]")]      # doubles for YouTube
+for f in sorted(q for q in have if len(q)==11 and q[3]=="-" and q.endswith(".mp4")):
+    a,b=f[:3],f[4:7]; key=[C.get(a,{}).get("render"),C.get(b,{}).get("render")]
+    if C.get(a,{}).get("double")==key or not(C.get(a,{}).get("file") and C.get(b,{}).get("file")): continue
+    if get(f) and run("gh","release","upload",f"ep-{a}",f"/tmp/{f}","--clobber").returncode==0: C[a]["double"]=key; print("published double",f)
 json.dump(dict(sorted(C.items())),open("checks.json","w"),indent=1)
