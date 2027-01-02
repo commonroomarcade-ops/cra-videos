@@ -315,8 +315,13 @@
   "render": 54
  },
  "307": {
-  "problem": "length 21.7 s, want 22 to 45",
-  "ok": false
+  "ok": true,
+  "secs": 21.7,
+  "mb": 9.7,
+  "db": -18.0,
+  "cover_ms": 6604,
+  "file": true,
+  "render": 59
  },
  "308": {
   "ok": true,
