@@ -8,7 +8,7 @@ def check(v,sheet=None):
         V=next(s for s in p["streams"] if s["codec_type"]=="video"); r["secs"]=round(float(p["format"]["duration"]),1); r["mb"]=round(int(p["format"]["size"])/1e6,1)
     except Exception as e: return {"ok":False,"problems":[f"unreadable file: {type(e).__name__}"]}
     if (V["width"],V["height"])!=(1080,1920): bad.append(f"size is {V['width']}x{V['height']}")
-    if not 22<=r["secs"]<=45: bad.append(f"length {r['secs']} s, want 22 to 45")
+    if not 18<=r["secs"]<=40: bad.append(f"length {r['secs']} s, want 18 to 40")
     if not any(s["codec_type"]=="audio" for s in p["streams"]): bad.append("no sound track")
     e=run("ffmpeg","-hide_banner","-i",v,"-vf","scale=270:-1,blackdetect=d=1:pix_th=0.06,freezedetect=n=-60dB:d=2","-af","volumedetect","-f","null","-").stderr
     m=re.search(r"mean_volume: (-?[\d.]+)",e); r["db"]=float(m[1]) if m else None
