@@ -44,5 +44,225 @@
   "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-203/203.mp4",
   "seconds": 32.3,
   "state": "ready"
+ },
+ "301": {
+  "id": "CRA-V301",
+  "title": "The clock forgot one word. Can you find it?",
+  "format": "Leave the Light On",
+  "puzzle": "tiles",
+  "answer": "LIGHT",
+  "place": "window",
+  "cast": [
+   "Tock",
+   "Pinky"
+  ],
+  "day": "2027-01-04",
+  "render": {
+   "tries": 2,
+   "cost_usd": 0.261,
+   "minutes": 3.7,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-301/301.mp4",
+  "seconds": 23.0,
+  "state": "ready"
+ },
+ "302": {
+  "id": "CRA-V302",
+  "title": "One of these ducks is NOT a duck",
+  "format": "Leave the Light On",
+  "puzzle": "odd",
+  "answer": 8,
+  "place": "shelf",
+  "cast": [
+   "The Admiral",
+   "Mr Frost"
+  ],
+  "day": "2027-01-04",
+  "render": {
+   "tries": 2,
+   "cost_usd": 0.399,
+   "minutes": 5.6,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-302/302.mp4",
+  "seconds": 25.5,
+  "state": "ready"
+ },
+ "303": {
+  "id": "CRA-V303",
+  "title": "The king who has never won a single game",
+  "format": "Leave the Light On",
+  "puzzle": "drop",
+  "answer": 3,
+  "place": "window",
+  "cast": [
+   "The Grey King",
+   "Pinky"
+  ],
+  "day": "2027-01-04",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.108,
+   "minutes": 3.6,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-303/303.mp4",
+  "seconds": 24.0,
+  "state": "ready"
+ },
+ "304": {
+  "id": "CRA-V304",
+  "title": "She lost one button. Keep your eye on it.",
+  "format": "Leave the Light On",
+  "puzzle": "cups",
+  "answer": 1,
+  "place": "stove",
+  "cast": [
+   "Madame Steam",
+   "Mitten"
+  ],
+  "day": "2027-01-04",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.1,
+   "minutes": 3.1,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-304/304.mp4",
+  "seconds": 25.6,
+  "state": "ready"
+ },
+ "305": {
+  "id": "CRA-V305",
+  "title": "How much is the duck?",
+  "format": "Leave the Light On",
+  "puzzle": "sums",
+  "answer": 2,
+  "place": "shelf",
+  "cast": [
+   "Crumbs",
+   "The Admiral"
+  ],
+  "day": "2027-01-04",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.143,
+   "minutes": 4.5,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-305/305.mp4",
+  "seconds": 24.0,
+  "state": "ready"
+ },
+ "306": {
+  "id": "CRA-V306",
+  "title": "Nobody ever sits next to a cactus",
+  "format": "Leave the Light On",
+  "puzzle": "ttt",
+  "answer": 1,
+  "place": "gate",
+  "cast": [
+   "Prickle",
+   "Mitten"
+  ],
+  "day": "2027-01-05",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.081,
+   "minutes": 2.7,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-306/306.mp4",
+  "seconds": 23.6,
+  "state": "ready"
+ },
+ "307": {
+  "id": "CRA-V307",
+  "title": "His cousins are trying to tell him something",
+  "format": "Leave the Light On",
+  "puzzle": "next",
+  "answer": "B",
+  "place": "window",
+  "cast": [
+   "Tock",
+   "Mr Frost"
+  ],
+  "day": "2027-01-05",
+  "render": {
+   "tries": 2,
+   "cost_usd": 0.276,
+   "minutes": 4.5,
+   "quality": 2
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-307/307.mp4",
+  "seconds": 21.7,
+  "state": "ready"
+ },
+ "308": {
+  "id": "CRA-V308",
+  "title": "Who ate the missing domino?",
+  "format": "Leave the Light On",
+  "puzzle": "domino",
+  "answer": "C",
+  "place": "stove",
+  "cast": [
+   "Crumbs",
+   "Madame Steam"
+  ],
+  "day": "2027-01-05",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.102,
+   "minutes": 3.5,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-308/308.mp4",
+  "seconds": 23.8,
+  "state": "ready"
+ },
+ "309": {
+  "id": "CRA-V309",
+  "title": "One thing changed. He can't remember what.",
+  "format": "Leave the Light On",
+  "puzzle": "changed",
+  "answer": 4,
+  "place": "shelf",
+  "cast": [
+   "Mr Frost",
+   "The Admiral"
+  ],
+  "day": "2027-01-05",
+  "render": {
+   "tries": 2,
+   "cost_usd": 0.319,
+   "minutes": 5.3,
+   "quality": 2
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-309/309.mp4",
+  "seconds": 25.7,
+  "state": "ready"
+ },
+ "310": {
+  "id": "CRA-V310",
+  "title": "She's been one move from winning for years",
+  "format": "Leave the Light On",
+  "puzzle": "chess",
+  "answer": "C",
+  "place": "window",
+  "cast": [
+   "Pinky",
+   "The Grey King"
+  ],
+  "day": "2027-01-05",
+  "render": {
+   "tries": 1,
+   "cost_usd": 0.118,
+   "minutes": 4.2,
+   "quality": 3
+  },
+  "file": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-310/310.mp4",
+  "seconds": 23.2,
+  "state": "ready"
  }
 }
