@@ -31,7 +31,7 @@ Slots (UK): YouTube 12:00, 15:00, 17:30, 19:30, 21:00. TikTok 10 minutes later, 
 Modal gives $30 a month free and stops at it. Renders stop at about $27.90. Quality moves one step at a time to keep each film near 17 cents. Never render on GitHub's machines.
 
 ## Making more films
-Write 10 at a time when fewer than 10 unposted scripts are left after tomorrow. `archive/write-example.py` shows a quick way to write many at once. Follow the chapter list in `STORY.md`, then plan the next chapter's 25 there before writing it. Then:
+Write 10 at a time when fewer than 10 unrendered scripts are left. `archive/write-example.py` shows a quick way to write many at once. Follow the chapter list in `STORY.md`, then plan the next chapter's 25 there before writing it. Then:
 1. `python3 tools/check.py` must pass.
 2. Push, with `modal deploy modal_app.py` and a comment holding the time in `modal.trigger`. **New scripts are only rendered after a deploy.**
 3. Look at every contact sheet the day it is made. Fix and re-render a bad one before its day: `python -c "import modal;print(modal.Function.from_name('cra-videos','make').remote('NNN'))"` in `modal.trigger`.
