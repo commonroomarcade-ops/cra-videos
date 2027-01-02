@@ -123,7 +123,8 @@ def cap(r,ang,m,dx=0,dz=0):
         for i in range(n): a=1+j*n+i; b=1+j*n+(i+1)%n; F.append((a,b,b+n,a+n))
     o=mesh("cap",V,F,m,smooth=True); o.rotation_euler=(-dz,0,dx); return o
 # ---- characters. Each stands on z=0 at the origin and faces the camera (-y).
-MOODS={"calm":(0,0,.1,"smile"),"happy":(.05,.1,.06,"smile"),"soft":(-.13,.04,.3,"smile"),"sad":(-.34,.03,.36,"sad"),"worried":(-.3,.08,.04,"flat"),"flat":(0,-.01,.26,"flat"),"cross":(.3,-.06,.26,"flat"),"wide":(-.06,.16,0,"o"),"asleep":(-.06,-.02,1,"flat")}
+#            brow slope, brow height, upper lid, mouth, lid slope, lower lid raised
+MOODS={"calm":(-.04,0,.06,"smile",0,0),"happy":(-.05,.09,.02,"smile",0,.5),"soft":(-.24,.06,.1,"smile",-.16,.3),"sad":(-.42,.03,.15,"sad",-.3,.1),"worried":(-.38,.08,.0,"flat",-.12,0),"flat":(0,-.01,.17,"flat",0,0),"cross":(.34,-.07,.17,"flat",.3,.1),"wide":(-.1,.16,-.1,"o",0,0),"asleep":(-.1,-.02,1,"flat",0,0)}
 class Char:
     def __init__(s,name): s.name=name; s.root=empty(); s.body=empty(); s.body.parent=s.root; s.parts=[]; s.mouths=[]; s.lids=[]; s.iris=[]; s.brows=[]; s.h=2.0; s.head=1.3; s.w=1.7; s.base=0; s.extra={}
     def own(s,*o):
@@ -135,14 +136,14 @@ class Char:
         for o in s.parts:
             if o.parent is None: adopt(o,s.body)
         return s
-    def eye(s,x,y,z,r,iris,lid,side=-1,glint=1):
+    def eye(s,x,y,z,r,iris,lid,side=-1,sd=0):
         """side -1: on the front (towards the camera). side 1: on the back, for Pinky's other profile."""
         e=empty((x,y,z)); e.scale=(1,.6*-side,1.08); s.own(e)
         w=ball((0,0,0),r,WHITE); g=empty(); ir=cap(r*1.02,.66,mat(iris,.22,coat=1,bump=0,vary=.35)); pu=cap(r*1.035,.4,BLACK); hl=cap(r*1.05,.15,glow("FFFFFF",2.2),.24,.26); h2=cap(r*1.05,.075,glow("FFFFFF",1.3),-.22,-.24)
         for q in (ir,pu,hl,h2): q.parent=g
         g.parent=e; w.parent=e; s.iris.append((g,r))
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=36,ring_count=22,radius=r*1.13); L=bpy.context.object; bm=bmesh.new(); bm.from_mesh(L.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<-1e-4],context="VERTS"); bm.to_mesh(L.data); bm.free(); bpy.ops.object.shade_smooth(); so=L.modifiers.new("s","SOLIDIFY"); so.thickness=r*.06; put(L,lid); L.parent=e; s.lids.append(L)
-        low=L.copy(); low.data=L.data; S.collection.objects.link(low); low.parent=e; low.rotation_euler=(PI+.62,0,0); return e
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=36,ring_count=22,radius=r*1.13); L=bpy.context.object; bm=bmesh.new(); bm.from_mesh(L.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<-1e-4],context="VERTS"); bm.to_mesh(L.data); bm.free(); bpy.ops.object.shade_smooth(); so=L.modifiers.new("s","SOLIDIFY"); so.thickness=r*.06; put(L,lid); L.parent=e
+        low=L.copy(); low.data=L.data; S.collection.objects.link(low); low.parent=e; low.rotation_euler=(PI+.62,0,0); s.lids.append((L,low,sd)); return e
     def brow(s,x,y,z,w,m,sgn):
         b=tube([(-w,0,-w*.12),(0,0,w*.12),(w,0,-w*.12)],w*.24,m); b.location=(x,y,z); s.own(b); s.brows.append((b,Vector((x,y,z)),sgn)); return b
     def mouth(s,x,y,z,w,back=False):
@@ -153,7 +154,7 @@ class Char:
         for q in (hole,tg,te): q.parent=g
         s.mouths.append((sh,hole,tg,te,w)); return g
 def face(c,z,y,gap,r,iris,lid,brow,mz,mw,x=0,mouth=True,my=0,by=0,bz=1.62):
-    for d in (-1,1): c.eye(x+d*gap,y,z,r,iris,lid); c.brow(x+d*gap*1.05,y-r*.55+by,z+r*bz,r*.72,brow,d)
+    for d in (-1,1): c.eye(x+d*gap,y,z,r,iris,lid,sd=d); c.brow(x+d*gap*1.05,y-r*.55+by,z+r*bz,r*.72,brow,d)
     if mouth: c.mouth(x,y-.03-my,mz,mw)
     c.head=z
 def svg(name,depth,m):
@@ -212,11 +213,11 @@ def steam():
     c.own(tube([(.72,0,.75),(1.1,0,.92),(1.22,0,1.3),(1.42,0,1.46)],.13,r)); c.own(tube([(-.7,0,1.28),(-.62,0,2.0),(0,0,2.3),(.62,0,2.0),(.7,0,1.28)],.055,BRASS)); c.own(tube([(-.32,0,2.24),(0,0,2.3),(.32,0,2.24)],.095,wood("4A2A1A","8A5636")))
     face(c,1.04,-.8,.28,.19,"2F6074",r,INK,.6,.2,my=.13,by=.13,bz=1.5); c.h=2.35; c.head=.95; c.w=2; return c.done()
 def snowman(c,k,z0):
-    w=mat("F4F7FA",.9,bump=.5,sss=.25,fine=40,vary=.05); P=[ball((0,0,z0+.5*k),.66*k,w),ball((0,-.02,z0+1.4*k),.5*k,w),cone((0,-.66*k,z0+1.34*k),.085*k,.008,.5*k,mat("E07B2C",.7,bump=.3),(PI/2,0,0)),torus((0,0,z0+1.02*k),.4*k,.11*k,felt("B23A3F")),cube((.26*k,-.42*k,z0+.76*k),(.18*k,.1*k,.5*k),felt("B23A3F"),.03)]
-    P+=[ball((0,-.64*k,z0+q*k),.06*k,INK) for q in (.42,.68)]+[cyl((0,0,z0+1.83*k),.5*k,.06*k,felt("2A2630")),cyl((0,0,z0+2.1*k),.32*k,.5*k,felt("2A2630")),torus((0,0,z0+1.9*k),.33*k,.045*k,felt("B23A3F"))]
+    w=mat("F4F7FA",.9,bump=.5,sss=.25,fine=40,vary=.05); P=[ball((0,0,z0+.5*k),.66*k,w),ball((0,-.02,z0+1.4*k),.5*k,w),cone((0,-.66*k,z0+1.39*k),.085*k,.008,.5*k,mat("E07B2C",.7,bump=.3),(PI/2,0,0)),torus((0,0,z0+.97*k),.4*k,.11*k,felt("B23A3F")),cube((.26*k,-.42*k,z0+.76*k),(.18*k,.1*k,.5*k),felt("B23A3F"),.03)]
+    P+=[ball((0,-.64*k,z0+q*k),.06*k,INK) for q in (.42,.68)]+[cyl((0,.03*k,z0+1.9*k),.5*k,.06*k,felt("2A2630")),cyl((0,.03*k,z0+2.16*k),.32*k,.5*k,felt("2A2630")),torus((0,.03*k,z0+1.96*k),.33*k,.045*k,felt("B23A3F"))]
     c.own(*P)
     for d in (-1,1): c.own(tube([(d*.55*k,0,z0+.75*k),(d*.85*k,-.05,z0+.98*k),(d*1.02*k,-.1,z0+1.22*k)],.03*k,wood("3A2618","5E4028")))
-    face(c,z0+1.52*k,-.43*k,.2*k,.14*k,"3D6FA6",w,INK,z0+1.13*k,.15*k)
+    face(c,z0+1.52*k,-.43*k,.2*k,.14*k,"3D6FA6",w,INK,z0+1.2*k,.14*k,by=.06*k,bz=1.38)
 def frost():
     c=Char("frost"); bw=wood("4A2A1A","84512F",(3,3,9)); c.own(lathe((0,0,0),[(0,0),(1.05,0),(1.08,.1),(.98,.2),(.92,.36),(.98,.44),(.9,.5),(0,.5)],bw),torus((0,0,.47),.93,.05,BRASS)); snowman(c,.86,.55)
     c.own(ball((0,0,.42),.9,mat("F4F7FA",.9,bump=.6,sss=.2,fine=30,vary=.05),(1,1,.34)),ball((0,0,1.5),1.2,clear(),None,72)); rr=random.Random(3); F=[]

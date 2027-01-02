@@ -1,5 +1,5 @@
 """cut.py : joins the pictures and the sound. Adds slow smooth camera moves, captions, film grain and the last card, then makes the cover."""
-import json,subprocess,cv2,numpy as np,math,textwrap,os
+import json,subprocess,cv2,numpy as np,math,itertools,re,os
 T=json.load(open("build/timing.json")); FPS=T["fps"]; OUTF=24; W,H=1080,1920; SH=T["shots"]; DUR=T["secs"]
 END=next(s for s in SH if s.get("end") is True) if any(s.get("end") is True for s in SH) else SH[-1]
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
@@ -7,11 +7,13 @@ def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 E=[]
 for i,s in enumerate(SH):
     for j,l in enumerate(s["lines"]):
-        w=l["text"].split(); ph=[[]]
-        for x in w:
-            if ph[-1] and (len(" ".join(ph[-1]+[x]))>21 or ph[-1][-1][-1] in ".?!" or (ph[-1][-1][-1] in ",;" and len(" ".join(ph[-1]))>9)): ph.append([])
-            ph[-1].append(x)
-        if len(ph)>1 and len(ph[-1])==1 and len(ph[-1][0])<6 and ph[-2][-1][-1] not in ".?!" and len(" ".join(ph[-2]+ph[-1]))<27: ph[-2]+=ph.pop()
+        ph=[]
+        for sent in re.split(r"(?<=[.?!]) ",l["text"]):      # each sentence in even pieces, never one word left over
+            w=sent.split(); k=math.ceil(len(sent)/25); best=None
+            for c in itertools.combinations(range(1,len(w)),k-1):
+                P=[w[a:b] for a,b in zip((0,)+c,c+(len(w),))]; cost=max(len(" ".join(p)) for p in P)-sum(4 for p in P[:-1] if p[-1][-1] in ",;:")
+                if best is None or cost<best[0]: best=(cost,P)
+            ph+=best[1]
         tot=sum(len(" ".join(p))+3 for p in ph); t=l["start"]
         for k,p in enumerate(ph):
             d=(l["end"]-l["start"])*(len(" ".join(p))+3)/tot; stop=t+d if k<len(ph)-1 else min(l["end"]+.35,s["lines"][j+1]["start"] if j+1<len(s["lines"]) else s["end"]); E.append(f"Dialogue: 0,{ts(t)},{ts(stop)},C,,0,0,0,,{{\\fad(70,60)}}{' '.join(p)}"); t+=d

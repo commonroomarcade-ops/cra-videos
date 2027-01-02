@@ -1,3 +1,2 @@
-# film look: deploy, then render 203 to measure
-modal deploy modal_app.py
-python -c "import modal;print(modal.Function.from_name('cra-videos','make').remote('203',quality=2))"
+# read the render log
+timeout 25 modal app logs cra-videos 2>&1 | grep -i "DREW\|GPU sec\|COST\|MIX\|LENGTH\|rendering" | tail -20 || true

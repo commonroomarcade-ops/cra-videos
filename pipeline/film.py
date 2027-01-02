@@ -1,5 +1,5 @@
 """film.py SCENE_NUMBER OUT_DIR [PICTURES...] : builds one scene of build/timing.json and draws its pictures, 12 a second, the way stop motion is shot."""
-import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import sys,os,time; TB=time.time(); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sets import *
 A=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:]
 SCN,OUT=int(A[0]),A[1]; PART=[int(x) for x in A[2][1:].split('/')] if A[2:] and A[2][0]=='p' else None; ONLY=[] if PART else [int(x) for x in A[2:]]
@@ -48,7 +48,7 @@ def pose(n,P,t,f):
         elif k=="nod": pitch+=9*math.sin(u*2*PI)**2
         elif k=="shake": turn+=13*math.sin(u*4*PI)
     m=[v for a,v in mood if t>=a-1e-6][-1]; prev=[v for a,v in mood if t>=a-1e-6][-2:][0]; tm=[a for a,v in mood if t>=a-1e-6][-1]; u=min(1,max(0,(t-tm)/.25)) if tm>0 else 1
-    M=[a+(b-a)*u for a,b in zip(MOODS[prev][:3],MOODS[m][:3])]; lip=MOODS[m][3]
+    M=[a+(b-a)*u for a,b in zip(MOODS[prev][:3]+MOODS[prev][4:],MOODS[m][:3]+MOODS[m][4:])]; lip=MOODS[m][3]
     talk=None
     for l in LINES:
         if l["who"]==n and l["start"]<=t<l["end"]: i=int((t-l["start"])*FPS); E=l["env"]; talk=max(E[i:i+1] or [0]); ph=i
@@ -57,7 +57,7 @@ def pose(n,P,t,f):
     c.body.rotation_euler=(math.radians(pitch),0,0) if n!="pinky" else (0,math.radians(-pitch),0)
     c.body.rotation_euler.rotate_axis("Y" if n!="pinky" else "X",math.radians(roll+j(.15))); c.body.scale=(1/math.sqrt(sq),1/math.sqrt(sq),sq)
     bl=(t*1.0+len(n)*1.37)%(3.3+len(n)%3*.45); blink=1 if bl<.16 else 0; lid=max(M[2],g("lid"),blink)
-    for L in c.lids: L.rotation_euler=(math.radians(-38+lid*122),0,0)
+    for L,low,sd in c.lids: L.rotation_euler=(math.radians(-38+lid*122),-M[3]*sd if n!="pinky" else -M[3],0); low.rotation_euler=(PI+.62-.5*M[4],0,0)
     gx=max(-1,min(1,look-(turn/60 if n!="pinky" else 0)))*.42; 
     for e,r in c.iris: e.rotation_euler=(0,0,gx if n!="pinky" else gx*.4)
     for b,p,sd in c.brows: b.location=p+Vector((0,0,M[1]+(.05*talk if talk else 0))); b.rotation_euler=(0,-M[0]*sd if n!="pinky" else -M[0],0)
@@ -109,7 +109,7 @@ if os.environ.get("GPU"):
         if any(d.use for d in cp.devices): break
     else: raise SystemExit("no GPU found")
     print("rendering with",kind,flush=True); C.device="GPU"; C.denoising_use_gpu=True
-import time; n_=0; T0=time.time()
+import time; n_=0; T0=time.time(); first=0
 for i,s in SHOTS:
     a,b=round(s["start"]*FPS),round(s["end"]*FPS); P={n:plan(s,n) for n in sc["cast"]}; todo=[f for f in range(a,b) if (f%PART[1]==PART[0] if PART else not ONLY or f in ONLY)]
     if not todo: continue
@@ -117,5 +117,5 @@ for i,s in SHOTS:
     for f in todo:
         t=f/FPS+1e-4; PUFF_=[o.__setattr__("location",(0,0,-50)) for o in PUFF]; TEAR.location=(0,0,-50)
         for n in P: pose(n,P[n],t,f)
-        set_lamp(next(iter(P.values()))[1]["lamp"].at(t,float(sc.get("lamp",1)))*(1+.012*math.sin(f*2.3))); W.at(t); S.frame_set(1); R.filepath=f"{OUT}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True); n_+=1
-print("DREW",n_,"in",round(time.time()-T0,1),"s",flush=True)
+        set_lamp(next(iter(P.values()))[1]["lamp"].at(t,float(sc.get("lamp",1)))*(1+.012*math.sin(f*2.3))); W.at(t); S.frame_set(1); R.filepath=f"{OUT}/{f:05d}.jpg"; bpy.ops.render.render(write_still=True); n_+=1; first=first or time.time()-T0
+print("DREW",n_,"in",round(time.time()-T0,1),"s, built in",round(T0-TB,1),"first picture",round(first,1),C.device,flush=True)
