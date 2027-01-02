@@ -1,0 +1,45 @@
+"""cut.py : joins the pictures and the sound. Adds slow smooth camera moves, captions, film grain and the last card, then makes the cover."""
+import json,subprocess,cv2,numpy as np,math,textwrap,os
+T=json.load(open("build/timing.json")); FPS=T["fps"]; OUTF=24; W,H=1080,1920; SH=T["shots"]; DUR=T["secs"]
+END=next(s for s in SH if s.get("end") is True) if any(s.get("end") is True for s in SH) else SH[-1]
+def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
+# captions: a short phrase at a time, plain and quiet, like a film
+E=[]
+for i,s in enumerate(SH):
+    for j,l in enumerate(s["lines"]):
+        w=l["text"].split(); ph=[[]]
+        for x in w:
+            if ph[-1] and (len(" ".join(ph[-1]+[x]))>21 or ph[-1][-1][-1] in ".?!" or (ph[-1][-1][-1] in ",;" and len(" ".join(ph[-1]))>9)): ph.append([])
+            ph[-1].append(x)
+        if len(ph)>1 and len(ph[-1])==1 and len(ph[-1][0])<6 and ph[-2][-1][-1] not in ".?!" and len(" ".join(ph[-2]+ph[-1]))<27: ph[-2]+=ph.pop()
+        tot=sum(len(" ".join(p))+3 for p in ph); t=l["start"]
+        for k,p in enumerate(ph):
+            d=(l["end"]-l["start"])*(len(" ".join(p))+3)/tot; stop=t+d if k<len(ph)-1 else min(l["end"]+.35,s["lines"][j+1]["start"] if j+1<len(s["lines"]) else s["end"]); E.append(f"Dialogue: 0,{ts(t)},{ts(stop)},C,,0,0,0,,{{\\fad(70,60)}}{' '.join(p)}"); t+=d
+last=END["lines"][-1]["end"] if END["lines"] else END["start"]; a=END["start"]+.25
+E+=[f"Dialogue: 1,{ts(a)},{ts(DUR)},N,,0,0,0,,{{\\fad(600,250)}}Common Room Arcade",f"Dialogue: 1,{ts(a+.3)},{ts(DUR)},U,,0,0,0,,{{\\fad(600,250)}}commonroomarcade.com"]
+open("build/words.ass","w").write(f"""[Script Info]
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
+Style: C,Atkinson Hyperlegible,78,&H00FFFFFF,&H30141018,&H70141018,-1,1,5,3,2,90,130,470
+Style: N,Atkinson Hyperlegible,86,&H00F4F8FF,&H40141018,&H70141018,-1,1,4,3,8,60,60,300
+Style: U,Atkinson Hyperlegible,54,&H00A9D3FF,&H40141018,&H70141018,-1,1,4,2,8,60,60,412
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+"""+"\n".join(E)+"\n")
+GRADE="split[v][g];[g]scale=270:480,gblur=sigma=10,eq=brightness=-.16:contrast=1.35,scale=1080:1920,format=gbrp[g];[v]format=gbrp[w];[w][g]blend=all_mode=screen:all_opacity=.16,format=yuv420p,eq=contrast=1.03:saturation=1.06,unsharp=5:5:.35:3:3:0,vignette=angle=PI/8.5"
+def frame(f,u,mv):
+    im=cv2.imread(f"build/frames/{f:05d}.jpg"); h,w=im.shape[:2]; z,dx,dy={"in":(1+.055*u,0,0),"out":(1.055-.055*u,0,0),"left":(1.05,24-48*u,0),"right":(1.05,-24+48*u,0),"up":(1.05,0,30-60*u),"still":(1.0,0,0)}[mv]; z*=W/w; return cv2.warpAffine(im,np.float32([[z,0,W/2-z*w/2+dx],[0,z,H/2-z*h*.5+dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+if __name__=="__main__":
+    p=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(OUTF),"-i","-","-i","build/mix.wav","-filter_complex",f"[0]{GRADE},noise=alls=3:allf=t,ass=build/words.ass:fontsdir=build[o]","-map","[o]","-map","1:a","-c:v","libx264","-preset","slow" if not os.environ.get("DRAFT") else "veryfast","-crf","19","-maxrate","9M","-bufsize","18M","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-af","loudnorm=I=-15:TP=-1.5:LRA=13","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","build/reel.mp4"],stdin=subprocess.PIPE)
+    n=round(DUR*OUTF)
+    for k in range(n):
+        t=k/OUTF+1e-6; s=next((s for s in SH if s["start"]<=t<s["end"]),SH[-1]); u=(t-s["start"])/(s["end"]-s["start"]); f=min(T["frames"]-1,int(t*FPS)); im=frame(f,u,s.get("move","in"))
+        if k>n-9: im=(im*((n-k)/9)).astype(np.uint8)
+        p.stdin.write(im.tobytes())
+    p.stdin.close(); assert p.wait()==0,"cutting failed"
+    L=T["cover"].split("|"); i=T.get("cover_shot",0); s=SH[i]; f=T.get("cover_at"); f=round((s["start"]+(s["end"]-s["start"])*.5 if f is None else f)*FPS); cv2.imwrite("build/c.png",frame(f,.5,"in")); big=min(170,int(1500/max(map(len,L)))); y=230; F=[GRADE.replace("split","[0]split",1)]
+    for j,x in enumerate(L): open(f"build/v{j}.txt","w").write(x); F.append(f"drawtext=fontfile=build/font.ttf:textfile=build/v{j}.txt:expansion=none:fontsize={big}:fontcolor=0xFFF8EC:shadowcolor=0x14101899:shadowx=0:shadowy=6:borderw=4:bordercolor=0x14101855:x=(w-tw)/2:y={y+j*int(big*1.12)}")
+    subprocess.run(["ffmpeg","-y","-v","error","-i","build/c.png","-filter_complex",",".join(F),"-frames:v","1","-q:v","2","build/cover.jpg"],check=True)

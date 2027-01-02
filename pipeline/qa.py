@@ -17,7 +17,7 @@ def check(v,sheet=None):
     if dark>6: bad.append(f"black for {dark:.1f} s")
     if still>6: bad.append(f"picture frozen for {still:.1f} s")
     if "Error" in e or "corrupt" in e: bad.append("damaged frames")
-    if sheet and not bad: run("ffmpeg","-v","error","-y","-i",v,"-vf",f"fps=12/{r['secs']},scale=200:-1,tile=12x1","-frames:v","1",sheet)
+    if sheet and not bad: run("ffmpeg","-v","error","-y","-i",v,"-vf",f"fps=12/{r['secs']},scale=240:-1,tile=12x1","-frames:v","1",sheet)
     return {"ok":not bad,**r,**({"problems":bad} if bad else {})}
 if __name__=="__main__":
     r=check(*sys.argv[1:3]); print(json.dumps(r)); sys.exit(not r["ok"])
