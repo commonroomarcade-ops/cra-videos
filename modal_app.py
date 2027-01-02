@@ -39,10 +39,12 @@ def draw(name:str,timing:bytes,samples:int):
     (OUT/"work").mkdir(exist_ok=True)
     with tarfile.open(f"/out/work/{name}.tar","w") as t: t.add(f"{W}/build/frames",arcname="frames")
     vol.commit(); s=time.time()-t0; print("GPU seconds",round(s),"for",got,"pictures",flush=True); return (s+BOOT)*GPU_RATE
-@app.function(image=draw_image,gpu=["L40S"],cpu=6,memory=12288,timeout=900,scaledown_window=3)
+@app.function(image=draw_image.apt_install("curl","ca-certificates"),gpu=["L40S"],cpu=6,memory=12288,timeout=900,scaledown_window=3)
 def probe(timing:bytes,scene:int,frames:list,tests:dict):
     """Times the same few pictures with different settings, one after another."""
     fresh(); open(f"{W}/build/timing.json","wb").write(timing); print(subprocess.run("nvidia-smi --query-gpu=name,driver_version --format=csv,noheader; nproc; env | grep -i NVIDIA; ldconfig -p | grep -i 'optix\|rtcore\|nvidia-gpucomp'; find / -name '*nvoptix*' -not -path '/proc/*' 2>/dev/null | head; find / -name 'libnvidia-rtcore*' -not -path '/proc/*' 2>/dev/null | head -3",shell=True,capture_output=True,text=True).stdout,flush=True); got={}
+    V=subprocess.run("nvidia-smi --query-gpu=driver_version --format=csv,noheader",shell=True,capture_output=True,text=True).stdout.strip(); t0=time.time()
+    r=subprocess.run(f'''cd /tmp; for u in https://us.download.nvidia.com/tesla/{V} https://us.download.nvidia.com/XFree86/Linux-x86_64/{V}; do curl -sfL -o d.run $u/NVIDIA-Linux-x86_64-{V}.run && break; done; ls -la d.run; sh d.run -x --target /tmp/d >/dev/null 2>&1; ls /tmp/d | grep -i "optix\\|rtcore"; mkdir -p /opt/ox; cp /tmp/d/libnvoptix.so.{V} /opt/ox/libnvoptix.so.1; cp /tmp/d/libnvidia-rtcore.so.{V} /opt/ox/ 2>/dev/null; cp /tmp/d/nvoptix.bin /opt/ox/; mkdir -p /usr/share/nvidia; cp /tmp/d/nvoptix.bin /usr/share/nvidia/; ls -la /opt/ox''',shell=True,capture_output=True,text=True); print(r.stdout,r.stderr[-400:],round(time.time()-t0),"s",flush=True); os.environ["LD_LIBRARY_PATH"]="/opt/ox:"+os.environ.get("LD_LIBRARY_PATH","")
     for k,v in tests.items():
         os.makedirs(f"{W}/t_{k}",exist_ok=True); r=subprocess.run(["python","pipeline/film.py",str(scene),f"t_{k}",*map(str,frames)],cwd=W,env={**os.environ,"GPU":"1","SAMPLES":"28","SET":v},capture_output=True,text=True); print(k,"|",v,"|",(r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1],flush=True)
         p=sorted(pathlib.Path(f"{W}/t_{k}").glob("*.jpg")); got[k]=p[-1].read_bytes() if p else b""
