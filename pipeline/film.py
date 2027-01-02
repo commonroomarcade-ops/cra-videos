@@ -109,6 +109,7 @@ if os.environ.get("GPU"):
         if any(d.use for d in cp.devices): break
     else: raise SystemExit("no GPU found")
     print("rendering with",kind,flush=True); C.device="GPU"; C.denoising_use_gpu=True
+for kv in filter(None,os.environ.get('SET','').split(';')): exec(kv)
 import time; n_=0; T0=time.time(); first=0
 for i,s in SHOTS:
     a,b=round(s["start"]*FPS),round(s["end"]*FPS); P={n:plan(s,n) for n in sc["cast"]}; todo=[f for f in range(a,b) if (f%PART[1]==PART[0] if PART else not ONLY or f in ONLY)]

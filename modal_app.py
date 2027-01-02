@@ -39,6 +39,14 @@ def draw(name:str,timing:bytes,samples:int):
     (OUT/"work").mkdir(exist_ok=True)
     with tarfile.open(f"/out/work/{name}.tar","w") as t: t.add(f"{W}/build/frames",arcname="frames")
     vol.commit(); s=time.time()-t0; print("GPU seconds",round(s),"for",got,"pictures",flush=True); return (s+BOOT)*GPU_RATE
+@app.function(image=draw_image,gpu=["L40S"],cpu=6,memory=12288,timeout=900,scaledown_window=3)
+def probe(timing:bytes,scene:int,frames:list,tests:dict):
+    """Times the same few pictures with different settings, one after another."""
+    fresh(); open(f"{W}/build/timing.json","wb").write(timing); print(subprocess.run("nvidia-smi --query-gpu=name --format=csv,noheader; nproc",shell=True,capture_output=True,text=True).stdout); got={}
+    for k,v in tests.items():
+        os.makedirs(f"{W}/t_{k}",exist_ok=True); r=subprocess.run(["python","pipeline/film.py",str(scene),f"t_{k}",*map(str,frames)],cwd=W,env={**os.environ,"GPU":"1","SAMPLES":"28","SET":v},capture_output=True,text=True); print(k,"|",v,"|",(r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1],flush=True)
+        p=sorted(pathlib.Path(f"{W}/t_{k}").glob("*.jpg")); got[k]=p[-1].read_bytes() if p else b""
+    return got
 @app.function(image=edit_image,cpu=4,memory=6144,timeout=1200,volumes={"/out":vol})
 def finish(name:str,parts:dict):
     t0=time.time(); fresh(); vol.reload(); subprocess.run(f"cp /m/font.ttf {W}/build/ && tar xf /out/work/{name}.tar -C {W}/build",shell=True,check=True)
