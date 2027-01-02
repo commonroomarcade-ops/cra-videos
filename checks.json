@@ -259,5 +259,23 @@
   "db": -18.4,
   "file": true,
   "render": 43
+ },
+ "301": {
+  "ok": true,
+  "secs": 23.0,
+  "mb": 9.9,
+  "db": -18.2,
+  "cover_ms": 8438,
+  "file": true,
+  "render": 48
+ },
+ "302": {
+  "ok": true,
+  "secs": 25.5,
+  "mb": 9.9,
+  "db": -18.4,
+  "cover_ms": 7188,
+  "file": true,
+  "render": 47
  }
 }
