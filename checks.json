@@ -277,5 +277,63 @@
   "cover_ms": 7188,
   "file": true,
   "render": 49
+ },
+ "303": {
+  "ok": true,
+  "secs": 24.0,
+  "mb": 7.8,
+  "db": -18.3,
+  "cover_ms": 7354,
+  "file": true,
+  "render": 51
+ },
+ "304": {
+  "ok": true,
+  "secs": 25.6,
+  "mb": 8.4,
+  "db": -17.9,
+  "cover_ms": 10729,
+  "file": true,
+  "render": 52
+ },
+ "305": {
+  "ok": true,
+  "secs": 24.0,
+  "mb": 8.0,
+  "db": -18.4,
+  "cover_ms": 7854,
+  "file": true,
+  "render": 53
+ },
+ "306": {
+  "ok": true,
+  "secs": 23.6,
+  "mb": 6.9,
+  "db": -18.6,
+  "cover_ms": 7604,
+  "file": true,
+  "render": 54
+ },
+ "307": {
+  "problem": "length 21.7 s, want 22 to 45",
+  "ok": false
+ },
+ "308": {
+  "ok": true,
+  "secs": 23.8,
+  "mb": 8.1,
+  "db": -18.3,
+  "cover_ms": 7312,
+  "file": true,
+  "render": 56
+ },
+ "309": {
+  "ok": true,
+  "secs": 25.7,
+  "mb": 9.2,
+  "db": -17.7,
+  "cover_ms": 10854,
+  "file": true,
+  "render": 57
  }
 }
