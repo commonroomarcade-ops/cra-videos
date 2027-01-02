@@ -1,6 +1,6 @@
 {
  "about": "Finished Common Room Arcade videos, ready to publish. Read only. Made automatically.",
- "updated": "2027-01-01T23:50+00:00",
+ "updated": "2027-01-02T13:34+00:00",
  "paused": true,
  "dot_from": "2027-01-04",
  "dot_platforms": [
@@ -10,24 +10,25 @@
  "rules": [
   "Only publish a video where publisher is dot, and only on the platforms listed under its posts. Leave platforms in handled_by_claude alone.",
   "Publish each id once per platform. Check the live account for the same caption first.",
-  "Use the video, cover, title, text and time as given. The same three videos go on every platform every day.",
+  "Use the video, cover, title, text and time as given. The same five videos go on every platform every day.",
+  "Post nothing else: no carousels, stories, 2D shorts or extra videos.",
   "If paused is true, publish nothing."
  ],
  "settings": {
-  "youtube": "Short, public, category 20 (Gaming), altered or synthetic content: yes, channel @playcommonarcade",
+  "youtube": "Short, public, category 1 (Film and Animation), not made for kids, altered or synthetic content: yes, channel @playcommonarcade",
   "tiktok": "AI-generated content: on, disclose your own brand: on",
   "instagram": "Reel, share to feed: on, AI label: on",
   "facebook": "Reel, on the Common Room Arcade Page"
  },
  "videos": [
   {
-   "id": "CRA-V101",
+   "id": "CRA-V201",
    "publisher": "on hold",
    "date": "2027-01-04",
-   "title": "Don't let the toaster win",
-   "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-101/101.mp4",
-   "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-101/101.cover.jpg",
-   "seconds": 29.0,
+   "title": "The clock that won't let it be five",
+   "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-201/201.mp4",
+   "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-201/201.cover.jpg",
+   "seconds": 34.5,
    "handled_by_claude": [
     "tiktok",
     "youtube"
@@ -36,37 +37,62 @@
     "instagram": {
      "at": "2027-01-04T12:25+00:00",
      "state": "to do",
-     "text": "One move left. Which column wins for pink?\n\nPlay Four in a Row at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation"
+     "text": "He said he'd be home at five.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime"
     },
     "facebook": {
      "at": "2027-01-04T12:40+00:00",
      "state": "to do",
-     "text": "One move left. Which column wins for pink?\n\nPlay Four in a Row: https://commonroomarcade.com/board/four-in-a-row\n\n#puzzle #brainteaser #boardgames #animation"
+     "text": "He said he'd be home at five.\n\nPlay a game with someone you miss: https://commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime"
     }
    }
   },
   {
-   "id": "CRA-V102",
+   "id": "CRA-V202",
    "publisher": "on hold",
    "date": "2027-01-04",
-   "title": "Nobody has ever beaten this duck",
-   "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-102/102.mp4",
-   "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-102/102.cover.jpg",
-   "seconds": 29.9,
+   "title": "She thought she was half of something",
+   "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-202/202.mp4",
+   "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-202/202.cover.jpg",
+   "seconds": 33.8,
    "handled_by_claude": [
     "tiktok",
     "youtube"
    ],
    "posts": {
     "instagram": {
-     "at": "2027-01-04T17:25+00:00",
+     "at": "2027-01-04T15:25+00:00",
      "state": "to do",
-     "text": "Three cups, one ball, and a very smug duck. Which cup?\n\nPlay at commonroomarcade.com\n\n#puzzle #brainteaser #boardgames #animation"
+     "text": "Too hot to hold. Made for holding.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime"
     },
     "facebook": {
-     "at": "2027-01-04T17:40+00:00",
+     "at": "2027-01-04T15:40+00:00",
      "state": "to do",
-     "text": "Three cups, one ball, and a very smug duck. Which cup?\n\nPlay more games: https://commonroomarcade.com/browse\n\n#puzzle #brainteaser #boardgames #animation"
+     "text": "Too hot to hold. Made for holding.\n\nPlay a game with someone you miss: https://commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime"
+    }
+   }
+  },
+  {
+   "id": "CRA-V203",
+   "publisher": "on hold",
+   "date": "2027-01-04",
+   "title": "He forgets him every single night",
+   "video": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-203/203.mp4",
+   "cover": "https://github.com/commonroomarcade-ops/cra-videos/releases/download/ep-203/203.cover.jpg",
+   "seconds": 32.3,
+   "handled_by_claude": [
+    "tiktok",
+    "youtube"
+   ],
+   "posts": {
+    "instagram": {
+     "at": "2027-01-04T17:55+00:00",
+     "state": "to do",
+     "text": "He can't remember his name. Watch what he does remember.\n\nPlay a game with someone you miss: commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime"
+    },
+    "facebook": {
+     "at": "2027-01-04T18:10+00:00",
+     "state": "to do",
+     "text": "He can't remember his name. Watch what he does remember.\n\nPlay a game with someone you miss: https://commonroomarcade.com\n\n#3danimation #shortfilm #animation #storytime"
     }
    }
   }

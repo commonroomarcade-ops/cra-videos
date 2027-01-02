@@ -2,35 +2,21 @@
  "about": "Common Room Arcade video calendar. Read only. Times are UK time.",
  "for": "Dot and anyone else planning CRA posts",
  "rules": [
-  "Videos hold 12:00 to 13:00, 17:00 to 18:00 and 20:00 to 21:00. Please post supplementary content outside those hours.",
-  "Don't use the same kind of puzzle as a video on the same day (see avoid).",
-  "Never post a video's answer or a later chapter's story before that video is out.",
-  "Dot owns carousels, stories and community posts. This repository only ever posts the videos below."
+  "These five videos are the only CRA posts each day. Nothing else is posted on any platform.",
+  "Never give away a later video or the ending of the story."
  ],
- "free_times": [
-  "07:00-11:00",
-  "14:00-16:00",
-  "21:30-23:00"
- ],
- "avoid": {
-  "2027-01-04": [
-   "Follow the cup",
-   "Four in a row"
-  ]
- },
  "videos": [
   {
-   "id": "CRA-V101",
+   "id": "CRA-V201",
    "date": "2027-01-04",
-   "title": "Don't let the toaster win",
-   "teaser": "One move left. Which column wins for pink?",
-   "game": "Four in a row",
+   "title": "The clock that won't let it be five",
+   "teaser": "He said he'd be home at five.",
    "characters": [
-    "Pinky",
-    "Crumbs"
+    "Tock",
+    "Pinky"
    ],
-   "setting": "parlour",
-   "video": "ready",
+   "setting": "the window table",
+   "video": "scripted",
    "posts": {
     "tiktok": {
      "time": "12:10",
@@ -51,32 +37,63 @@
    }
   },
   {
-   "id": "CRA-V102",
+   "id": "CRA-V202",
    "date": "2027-01-04",
-   "title": "Nobody has ever beaten this duck",
-   "teaser": "Three cups, one ball, and a very smug duck. Which cup?",
-   "game": "Follow the cup",
+   "title": "She thought she was half of something",
+   "teaser": "Too hot to hold. Made for holding.",
    "characters": [
+    "Mitten",
     "Pinky",
-    "The Admiral"
+    "Madame Steam"
    ],
-   "setting": "beach",
-   "video": "ready",
+   "setting": "the garden wall",
+   "video": "scripted",
    "posts": {
     "tiktok": {
-     "time": "17:10",
+     "time": "15:10",
      "state": "planned"
     },
     "instagram": {
-     "time": "17:25",
+     "time": "15:25",
      "state": "planned"
     },
     "facebook": {
-     "time": "17:40",
+     "time": "15:40",
      "state": "planned"
     },
     "youtube": {
-     "time": "17:00",
+     "time": "15:00",
+     "state": "planned"
+    }
+   }
+  },
+  {
+   "id": "CRA-V203",
+   "date": "2027-01-04",
+   "title": "He forgets him every single night",
+   "teaser": "He can't remember his name. Watch what he does remember.",
+   "characters": [
+    "Mr Frost",
+    "The Admiral",
+    "Pinky"
+   ],
+   "setting": "the bookcase",
+   "video": "ready",
+   "posts": {
+    "tiktok": {
+     "time": "17:40",
+     "state": "planned"
+    },
+    "instagram": {
+     "time": "17:55",
+     "state": "planned"
+    },
+    "facebook": {
+     "time": "18:10",
+     "state": "planned"
+    },
+    "youtube": {
+     "time": "17:30",
      "state": "planned"
     }
    }
