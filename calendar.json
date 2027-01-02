@@ -7,10 +7,10 @@
  ],
  "videos": [
   {
-   "id": "CRA-V201",
+   "id": "CRA-V301",
    "date": "2027-01-04",
-   "title": "The clock that won't let it be five",
-   "teaser": "He said he'd be home at five.",
+   "title": "The clock forgot one word. Can you find it?",
+   "teaser": "What do you leave on for someone who's late? Comment the word.",
    "characters": [
     "Tock",
     "Pinky"
@@ -37,16 +37,15 @@
    }
   },
   {
-   "id": "CRA-V202",
+   "id": "CRA-V302",
    "date": "2027-01-04",
-   "title": "She thought she was half of something",
-   "teaser": "Too hot to hold. Made for holding.",
+   "title": "One of these ducks is NOT a duck",
+   "teaser": "One of these sailors is not a duck. Comment the number.",
    "characters": [
-    "Mitten",
-    "Pinky",
-    "Madame Steam"
+    "The Admiral",
+    "Mr Frost"
    ],
-   "setting": "the garden wall",
+   "setting": "the bookcase",
    "video": "scripted",
    "posts": {
     "tiktok": {
@@ -63,37 +62,6 @@
     },
     "youtube": {
      "time": "15:00",
-     "state": "planned"
-    }
-   }
-  },
-  {
-   "id": "CRA-V203",
-   "date": "2027-01-04",
-   "title": "He forgets him every single night",
-   "teaser": "He can't remember his name. Watch what he does remember.",
-   "characters": [
-    "Mr Frost",
-    "The Admiral",
-    "Pinky"
-   ],
-   "setting": "the bookcase",
-   "video": "ready",
-   "posts": {
-    "tiktok": {
-     "time": "17:40",
-     "state": "planned"
-    },
-    "instagram": {
-     "time": "17:55",
-     "state": "planned"
-    },
-    "facebook": {
-     "time": "18:10",
-     "state": "planned"
-    },
-    "youtube": {
-     "time": "17:30",
      "state": "planned"
     }
    }
